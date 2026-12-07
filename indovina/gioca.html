@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Indovina la canzone · Gioca</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+body{display:flex;flex-direction:column;min-height:100dvh}
+.wrap{flex:1;display:flex;flex-direction:column;gap:16px;padding:16px;max-width:520px;width:100%;margin:0 auto}
+.cover{border-radius:18px;overflow:hidden}
+.tlist{display:grid;gap:8px}
+.tbtn{display:flex;justify-content:space-between;align-items:center;background:#fff;color:var(--ink);border:2px solid var(--line);border-left:10px solid var(--c);text-align:left}
+.tbtn.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,#fff)}
+.tbtn small{font-weight:400;color:var(--mute);font-size:13px}
+.head{border-radius:18px;padding:14px 16px;background:var(--c);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.head .nm{font-family:"Baloo 2",Nunito,system-ui,sans-serif;font-size:26px;line-height:1.05}.head .sc{font-family:"Baloo 2",Nunito,system-ui,sans-serif;font-size:34px}
+.head button{background:rgba(255,255,255,.22);min-height:40px;padding:6px 12px;font-size:14px}
+.zone{flex:1;display:grid;place-items:center;text-align:center;gap:10px;min-height:340px}
+.buzz{width:min(78vw,300px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a73,var(--red) 60%,#c8301f);color:#fff;font-family:"Baloo 2",Nunito,system-ui,sans-serif;font-size:44px;box-shadow:0 14px 0 #a5251a,0 24px 40px rgba(0,0,0,.25);border:0}
+.buzz:active:not(:disabled){transform:translateY(10px);box-shadow:0 4px 0 #a5251a}
+.buzz:disabled{background:#d9d2cb;box-shadow:0 14px 0 #bfb6ad;opacity:1;color:#fff}
+.buzz.mine{background:radial-gradient(circle at 35% 30%,#ffe08a,var(--sun) 60%,#d9a400);box-shadow:0 14px 0 #b38a00;color:var(--ink)}
+.msg{font-family:"Baloo 2",Nunito,system-ui,sans-serif;font-size:28px;line-height:1.1}
+.big{font-family:"Baloo 2",Nunito,system-ui,sans-serif;font-size:88px;line-height:1;color:var(--red)}
+.ans .t{font-family:"Baloo 2",Nunito,system-ui,sans-serif;font-size:30px;color:var(--violet)}.ans .a{font-size:19px;color:var(--mute)}
+.scores{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.scores span{background:#fff;border:2px solid var(--line);border-bottom:5px solid var(--c);border-radius:12px;padding:4px 10px;font-weight:800;font-size:15px}
+.net{font-size:13px;color:var(--mute);text-align:center}
+label{font-weight:800;display:block;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- codice -->
+  <section id="sCode" class="hidden">
+    <div class="cover" id="cover1"></div>
+    <h2 style="margin:16px 0 8px">Entra nella partita</h2>
+    <label for="code">Codice stanza</label>
+    <div class="row" style="flex-wrap:nowrap"><input id="code" maxlength="4" autocomplete="off" style="text-transform:uppercase;letter-spacing:4px;font-weight:800"><button class="red" id="bCode">Entra</button></div>
+  </section>
+
+  <!-- iscrizione -->
+  <section id="sJoin" class="hidden">
+    <div class="cover" id="cover2"></div>
+    <h2 style="margin:16px 0 12px">Chi sei?</h2>
+    <label for="name">Il tuo nome</label>
+    <input id="name" maxlength="20" autocomplete="given-name" placeholder="Es. Giulia">
+    <label style="margin-top:16px">Scegli la squadra</label>
+    <div class="tlist" id="tlist"></div>
+    <div class="row" style="flex-wrap:nowrap;margin-top:10px"><input id="newTeam" maxlength="24" placeholder="Oppure crea una squadra nuova"><button class="teal" id="bNew">Crea</button></div>
+    <p class="mute small" id="joinMsg" style="margin-top:8px"></p>
+  </section>
+
+  <!-- gioco -->
+  <section id="sGame" class="hidden" style="display:flex;flex-direction:column;gap:14px;flex:1">
+    <div class="head" id="head">
+      <div><div class="small" style="opacity:.85" id="me"></div><div class="nm" id="tName"></div></div>
+      <div style="text-align:right"><div class="sc" id="tScore">0</div></div>
+    </div>
+    <div class="row" id="editRow">
+      <button class="ghost small" id="bRename" style="min-height:40px;padding:6px 12px">Cambia nome squadra</button>
+      <button class="ghost small" id="bSwitch" style="min-height:40px;padding:6px 12px">Cambia squadra</button>
+    </div>
+    <div class="row hidden" id="renameRow" style="flex-wrap:nowrap"><input id="rnInput" maxlength="24"><button class="teal" id="bRnOk">Salva</button></div>
+    <div class="zone" id="zone"></div>
+    <div class="scores" id="scores"></div>
+  </section>
+  <p class="net" id="net">Connessione…</p>
+</div>
+
+<script src="cover.js"></script>
+<script src="net.js"></script>
+<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>(Math.round(n*10)/10).toLocaleString("it-IT");
+const store={get(k,d){try{const v=localStorage.getItem("idcp_"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("idcp_"+k,JSON.stringify(v))}catch(e){}}};
+const qs=new URLSearchParams(location.search);
+let room=(qs.get("r")||"").toUpperCase(),broker=+(qs.get("b")||0)||0;
+let me=store.get("id",null);if(!me){me=Math.random().toString(36).slice(2,12);store.set("id",me)}
+let S=null,net=null,pick=null,switching=false,ansTimer=null,ansDeadline=0;
+$("name").value=store.get("name","");
+$("cover1").innerHTML=coverSVG();$("cover2").innerHTML=coverSVG();
+
+function show(id){["sCode","sJoin","sGame"].forEach(s=>$(s).classList.toggle("hidden",s!==id))}
+function start(){
+  if(!/^[A-Z]{4}$/.test(room)){show("sCode");$("net").textContent="";return}
+  if(!window.mqtt){$("net").textContent="Impossibile collegarsi: controlla la connessione e ricarica.";return}
+  net=Net(broker,room,"p",onState,s=>{$("net").textContent=s==="on"?"Collegato alla stanza "+room:"Connessione…";if(s==="on")net.send("h",{t:"hello",id:me})});
+  render();
+}
+$("bCode").onclick=()=>{room=$("code").value.trim().toUpperCase();history.replaceState(null,"","?r="+room+"&b="+broker);start()};
+
+function onState(s){
+  S=s;
+  if(S.ans){ansDeadline=Date.now()+S.ans.left}
+  render();
+}
+function myTeam(){return S&&S.pt&&S.pt[me]?S.teams.find(t=>t.id===S.pt[me]):null}
+function render(){
+  if(!S){show(room?"sJoin":"sCode");$("tlist").innerHTML='<p class="mute">In attesa della regia…</p>';return}
+  const t=myTeam();
+  if(!t||switching){show("sJoin");drawTeams();return}
+  show("sGame");
+  $("head").style.setProperty("--c",t.c);$("tName").textContent=t.name;$("tScore").textContent=fmt(t.score);$("me").textContent=store.get("name","");
+  $("editRow").classList.toggle("hidden",S.phase==="game"&&S.state!=="idle"&&S.state!=="revealed");
+  $("scores").innerHTML=S.teams.map(x=>`<span style="--c:${x.c}">${esc(x.name)} ${fmt(x.score)}</span>`).join("");
+  zone(t);
+}
+function drawTeams(){
+  $("tlist").innerHTML=S.teams.map(t=>`<button class="tbtn ${pick===t.id?"on":""}" style="--c:${t.c}" data-t="${t.id}"><span>${esc(t.name)}<br><small>${t.m.length?esc(t.m.join(", ")):"Ancora vuota"}</small></span><span>${pick===t.id?"✓":""}</span></button>`).join("");
+  $("bNew").disabled=S.phase==="game"||S.teams.length>=8;
+}
+$("tlist").onclick=e=>{const b=e.target.closest(".tbtn");if(!b)return;pick=b.dataset.t;join(pick)};
+$("bNew").onclick=()=>{const n=$("newTeam").value.trim();if(!n){$("joinMsg").textContent="Scrivi il nome della nuova squadra";return}join("new:"+n);$("newTeam").value=""};
+function join(team){
+  const name=$("name").value.trim();
+  if(!name){$("joinMsg").textContent="Prima scrivi il tuo nome";$("name").focus();return}
+  store.set("name",name);switching=false;
+  net&&net.send("h",{t:"join",id:me,name,team});
+  $("joinMsg").textContent="Ti sto aggiungendo…";
+}
+$("bSwitch").onclick=()=>{switching=true;pick=null;render()};
+$("bRename").onclick=()=>{$("renameRow").classList.toggle("hidden");$("rnInput").value=myTeam()?.name||"";$("rnInput").focus()};
+$("bRnOk").onclick=()=>{const n=$("rnInput").value.trim();if(n){net.send("h",{t:"rename",id:me,name:n})}$("renameRow").classList.add("hidden")};
+
+function zone(t){
+  clearInterval(ansTimer);
+  const z=$("zone");
+  if(S.phase==="end"){
+    const r=[...S.teams].sort((a,b)=>b.score-a.score);
+    z.innerHTML=`<div><div class="msg">${r[0].id===t.id?"Avete vinto!":"Partita finita"}</div><p class="mute">Siete arrivati ${r.findIndex(x=>x.id===t.id)+1}° con ${fmt(t.score)} punti</p></div>`;return;
+  }
+  if(S.phase!=="game"){z.innerHTML=`<div><div class="msg">Siete in squadra!</div><p class="mute">Aspettate che la regia avvii la partita.</p></div>`;return}
+  const st=S.state,out=S.out.includes(t.id),qpos=S.queue.indexOf(t.id),mine=S.ans&&S.ans.team===t.id;
+  if(st==="revealed"&&S.rev){z.innerHTML=`<div class="ans"><p class="mute">La canzone era</p><div class="t">${esc(S.rev.t)}</div><div class="a">${esc(S.rev.a)}</div></div>`;return}
+  if(st==="loading"){z.innerHTML=`<div class="msg">Arriva la canzone…</div>`;return}
+  if(st==="idle"||!S.round){z.innerHTML=`<div class="msg">Preparatevi…</div>`;return}
+  if(mine){
+    z.innerHTML=`<div><div class="msg">Tocca a voi! Rispondete ad alta voce</div><div class="big" id="cd"></div></div>`;
+    const tick=()=>{const l=Math.max(0,Math.ceil((ansDeadline-Date.now())/1000));const c=$("cd");if(c)c.textContent=l};tick();ansTimer=setInterval(tick,250);
+    if(navigator.vibrate)try{navigator.vibrate(200)}catch(e){}
+    return;
+  }
+  if(qpos>=0){z.innerHTML=`<div><button class="buzz mine" disabled>Prenotati</button><p class="msg" style="margin-top:22px">Siete ${qpos+1+(S.ans?1:0)}° in coda</p><p class="mute">Dovrete rispondere quando tocca a voi.</p></div>`;return}
+  if(out){z.innerHTML=`<div><button class="buzz" disabled>Fuori</button><p class="mute" style="margin-top:22px">Avete già sbagliato: aspettate la prossima canzone.</p></div>`;return}
+  z.innerHTML=`<div><button class="buzz" id="bz">PRENOTA</button><p class="mute" style="margin-top:22px">${S.ans?"Un'altra squadra sta rispondendo: potete mettervi in coda.":st==="playing"?"Ascoltate e prenotatevi!":"Chi la sa?"}</p></div>`;
+  $("bz").onclick=()=>{net.send("h",{t:"buzz",id:me});const b=$("bz");b.disabled=true;b.classList.add("mine");b.textContent="Inviata";if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}};
+}
+start();
+}
+</script>
+</body>
+</html>

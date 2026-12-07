@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Indovina la canzone</title>
+<meta name="description" content="Gioco a squadre per serate tra amici: si ascoltano pochi secondi di una canzone e ci si prenota dal telefono per indovinare titolo e cantante.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px max(4vw,16px);border-bottom:2px solid var(--line);background:#fff}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Baloo 2",Nunito,system-ui,sans-serif;font-weight:800;font-size:22px}
+.brand i{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle,var(--red) 0 30%,var(--ink) 32%)}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.steps span{padding:6px 12px;border-radius:999px;font-weight:800;font-size:14px;color:var(--mute);background:#f3ece4}
+.steps span.on{background:var(--red);color:#fff}.steps span.done{background:#ffe3dd;color:var(--red)}
+main{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,36px) max(4vw,16px) 110px}
+.foot{position:fixed;left:0;right:0;bottom:0;background:rgba(255,248,240,.94);backdrop-filter:blur(6px);border-top:2px solid var(--line);padding:12px max(4vw,16px);display:flex;justify-content:space-between;gap:10px;z-index:5}
+.foot .msg{color:var(--ko);font-weight:700;align-self:center}
+/* copertina */
+.hero{display:grid;gap:22px;justify-items:center;text-align:center}
+.hero h1{font-size:clamp(40px,7vw,76px);color:var(--violet)}
+.hero .cover{width:100%;max-width:1100px;box-shadow:0 24px 60px rgba(42,27,92,.25);border-radius:22px}
+/* regole */
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.card h3{margin-bottom:10px}.card+.card{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:8px 14px;min-height:42px;font-weight:700;font-size:15px}
+.chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.pts{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:8px 12px;align-items:center}
+.pts input{text-align:right}
+/* squadre */
+.lobby{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;align-items:start}
+.qr{text-align:center}.qr #qr{display:grid;place-items:center;margin:12px auto;padding:12px;background:#fff;border-radius:14px;width:max-content}
+.code{font-family:"Baloo 2",Nunito,system-ui,sans-serif;font-size:44px;letter-spacing:6px;color:var(--red)}
+.link{word-break:break-all;font-size:14px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#bbb;margin-right:6px}.dot.on{background:var(--ok)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.tcard{border-radius:18px;padding:14px;border:2px solid var(--line);background:#fff;border-top:10px solid var(--c)}
+.tcard .row{flex-wrap:nowrap}
+.tcard input{font-weight:800}
+.members{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;min-height:28px}
+.members span{background:#f3ece4;border-radius:999px;padding:2px 10px;font-size:14px}
+.x{min-height:44px;width:44px;padding:0;background:#f3ece4;color:var(--ink)}
+/* gioco */
+.gtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.play{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+.stage{text-align:center;background:var(--violet);color:#fff;border:0;position:relative;overflow:hidden}
+.disc{width:min(240px,50vw);aspect-ratio:1;margin:8px auto 12px;border-radius:50%;background:repeating-radial-gradient(circle,#15102a 0 2px,#2a2346 3px 5px);display:grid;place-items:center;position:relative;box-shadow:0 0 0 8px rgba(255,255,255,.06)}
+.disc::after{content:"";position:absolute;width:34%;height:34%;border-radius:50%;background:var(--red);border:7px solid var(--sun)}
+.disc img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;opacity:0;transition:opacity .4s;z-index:1}
+.disc.rev img{opacity:1}
+.disc.spin{animation:sp 1.8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.count{font-family:"Baloo 2",Nunito,system-ui,sans-serif;font-size:72px;line-height:1;color:var(--sun);min-height:72px}
+.status{font-family:"Baloo 2",Nunito,system-ui,sans-serif;font-size:clamp(26px,3.4vw,40px);min-height:1.2em}
+.answer{min-height:84px;margin-top:6px}.answer .t{font-family:"Baloo 2",Nunito,system-ui,sans-serif;font-size:clamp(28px,3.6vw,44px);color:var(--sun);line-height:1.1}.answer .a{font-size:22px;opacity:.85}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.ctrl .ghost{color:#fff;border-color:rgba(255,255,255,.3)}
+.queue h3{margin-bottom:8px}
+.qitem{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:#f8f2ea;margin-bottom:8px;font-weight:800}
+.qitem b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font-size:14px;flex:none}
+.qitem.now{background:#fff3cf;border:2px solid var(--sun)}
+.timer{margin:8px 0 4px;height:14px;background:#f3ece4;border-radius:999px;overflow:hidden}
+.timer i{display:block;height:100%;background:var(--red);width:100%;transition:width .25s linear}
+.tleft{font-family:"Baloo 2",Nunito,system-ui,sans-serif;font-size:38px;color:var(--red);text-align:center}
+.judge{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}
+.judge button{padding:10px 8px;font-size:15px}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}
+.team{border-radius:18px;padding:12px;text-align:center;background:#fff;border:2px solid var(--line);border-bottom:8px solid var(--c);cursor:pointer;user-select:none;transition:transform .12s}
+.team .n{font-weight:800}.team .sc{font-family:"Baloo 2",Nunito,system-ui,sans-serif;font-size:46px;line-height:1.05}.team .k{font-size:13px;color:var(--mute)}
+.team.q{box-shadow:0 0 0 4px var(--sun)}.team.now{transform:translateY(-6px);box-shadow:0 0 0 5px var(--red)}.team.out{opacity:.4}
+.log{max-height:180px;overflow:auto;font-size:14px;color:var(--mute);margin-top:12px}.log div{padding:3px 0;border-bottom:1px solid var(--line)}
+/* classifica */
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:14px;margin:20px 0}
+.pod{width:min(200px,28vw);text-align:center}
+.pod .bar{border-radius:16px 16px 0 0;background:var(--c);color:#fff;font-family:"Baloo 2",Nunito,system-ui,sans-serif;font-size:44px;display:grid;place-items:center}
+.pod .nm{font-weight:800;margin-bottom:6px}
+.rank{max-width:620px;margin:0 auto}.rank div{display:flex;justify-content:space-between;padding:10px 4px;border-bottom:2px solid var(--line);font-weight:800}
+@media(max-width:900px){.grid2,.lobby,.play{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="brand"><i></i>Indovina la canzone</div>
+  <div class="steps" id="steps"></div>
+</div>
+
+<main>
+<!-- 0 COPERTINA -->
+<section data-step="0" class="hero">
+  <div class="cover" id="cover"></div>
+  <h1>Indovina la canzone</h1>
+  <p class="mute" style="max-width:640px">Pochi secondi di musica, le squadre si prenotano dal telefono e hanno 15 secondi per rispondere. Vince chi riconosce più canzoni.</p>
+  <button class="red" id="bStart" style="font-size:20px;padding:16px 34px">Prepara la partita</button>
+</section>
+
+<!-- 1 REGOLE -->
+<section data-step="1" class="hidden">
+  <h2 style="margin-bottom:6px">Regole della partita</h2>
+  <p class="mute" style="margin-bottom:18px">Le canzoni escono in ordine completamente casuale, mescolando generi e difficoltà.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>Modalità</h3>
+      <div class="seg" id="mode">
+        <button data-v="n">Numero di canzoni</button><button data-v="pts">Prima squadra a…</button><button data-v="free">Libera</button>
+      </div>
+      <div class="seg" id="nSel" style="margin-top:10px"><button data-v="10">10 canzoni</button><button data-v="20">20</button><button data-v="30">30</button><button data-v="50">50</button></div>
+      <div class="seg hidden" id="pSel" style="margin-top:10px"><button data-v="10">10 punti</button><button data-v="15">15</button><button data-v="20">20</button><button data-v="30">30</button></div>
+      <p class="mute small hidden" id="freeTxt">Si gioca finché volete, poi chiudete voi la partita.</p>
+      <h3 style="margin-top:20px">Ascolto</h3>
+      <div class="seg" id="secs"><button data-v="2">2 secondi</button><button data-v="3">3 secondi</button><button data-v="5">5 secondi</button><button data-v="8">8 secondi</button></div>
+      <div class="seg" id="from" style="margin-top:10px"><button data-v="0">Dall'inizio</button><button data-v="rnd">Punto a caso</button></div>
+      <h3 style="margin-top:20px">Tempo per rispondere</h3>
+      <div class="seg" id="ans"><button data-v="10">10 secondi</button><button data-v="15">15 secondi</button><button data-v="20">20 secondi</button></div>
+    </div>
+    <div class="card">
+      <h3>Punteggi</h3>
+      <div class="pts">
+        <label for="pBoth">Titolo e cantante</label><input id="pBoth" type="number" step="0.5">
+        <label for="pTitle">Solo titolo</label><input id="pTitle" type="number" step="0.5">
+        <label for="pArtist">Solo cantante</label><input id="pArtist" type="number" step="0.5">
+        <label for="pWrong">Errore o tempo scaduto</label><input id="pWrong" type="number" step="0.5">
+      </div>
+      <h3 style="margin-top:20px">Generi</h3>
+      <div class="chips" id="genres"></div>
+      <div class="row" style="margin-top:10px"><button class="ghost" id="gAll">Tutti</button><button class="ghost" id="gNone">Nessuno</button><span class="mute small" id="gCount"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 SQUADRE -->
+<section data-step="2" class="hidden">
+  <h2 style="margin-bottom:6px">Squadre</h2>
+  <p class="mute" style="margin-bottom:18px">Ogni giocatore inquadra il QR, scrive il proprio nome e sceglie la squadra. Il nome della squadra si può cambiare dal telefono o da qui.</p>
+  <div class="lobby">
+    <div class="card qr">
+      <h3>Entra nella partita</h3>
+      <div id="qr"></div>
+      <div class="mute small">Codice stanza</div>
+      <div class="code" id="room"></div>
+      <div class="link mute" id="link"></div>
+      <p class="small" style="margin-top:10px"><span class="dot" id="netDot"></span><span id="netTxt">Connessione…</span></p>
+      <button class="ghost small" id="newRoom" style="margin-top:6px">Nuovo codice</button>
+    </div>
+    <div>
+      <div class="tgrid" id="tEdit"></div>
+      <div class="row" style="margin-top:12px"><button class="teal" id="addTeam">+ Aggiungi squadra</button><span class="mute small">Senza telefono si può usare il tasto indicato su ogni squadra.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 GIOCO -->
+<section data-step="3" class="hidden">
+  <div class="gtop">
+    <h2 id="roundInfo">Canzone 1</h2>
+    <div class="row"><span class="mute small" id="genreInfo"></span><span class="mute small">Stanza <b id="room2"></b></span><button class="ghost" id="bEnd">Termina partita</button></div>
+  </div>
+  <div class="play">
+    <div class="card stage">
+      <div class="disc" id="disc"><img id="art" alt=""></div>
+      <div class="count" id="count"></div>
+      <div class="status" id="status">Pronti?</div>
+      <div class="answer" id="answer"></div>
+      <div class="ctrl">
+        <button class="red" id="bNext">Nuova canzone</button>
+        <button class="ghost" id="bReplay">Riascolta</button>
+        <button class="ghost" id="bMore">Altri secondi</button>
+        <button class="ghost" id="bReveal">Rivela</button>
+      </div>
+      <p class="small" style="opacity:.6;margin-top:10px">Tastiera: Spazio nuova · R riascolta · A altri secondi · V rivela · 1 2 3 0 per giudicare</p>
+    </div>
+    <div class="card queue">
+      <h3>Prenotazioni</h3>
+      <div id="qList"><p class="mute">Nessuna squadra prenotata.</p></div>
+      <div id="judgeBox" class="hidden">
+        <div class="tleft" id="tleft">15</div>
+        <div class="timer"><i id="tbar"></i></div>
+        <div class="judge">
+          <button class="ok" data-j="both">Titolo e cantante</button>
+          <button class="ok" data-j="title">Solo titolo</button>
+          <button class="teal" data-j="artist">Solo cantante</button>
+          <button class="ko" data-j="wrong">Sbagliato</button>
+        </div>
+      </div>
+      <div class="row" style="margin-top:12px"><button class="ghost" id="bUndo">Annulla ultimo punteggio</button></div>
+      <div class="log" id="log"></div>
+    </div>
+  </div>
+  <div class="board" id="board"></div>
+</section>
+
+<!-- 4 CLASSIFICA -->
+<section data-step="4" class="hidden" style="text-align:center">
+  <h1>Classifica finale</h1>
+  <div class="podium" id="podium"></div>
+  <div class="rank" id="rank"></div>
+  <div class="row" style="justify-content:center;margin-top:24px"><button class="red" id="bAgain">Nuova partita, stesse squadre</button><button class="ghost" id="bHome">Torna alla copertina</button></div>
+</section>
+</main>
+
+<div class="foot hidden" id="foot">
+  <button class="ghost" id="bBack">Indietro</button>
+  <span class="msg" id="footMsg"></span>
+  <button class="red" id="bFwd">Avanti</button>
+</div>
+<audio id="player" preload="auto"></audio>
+
+<script src="songs.js"></script>
+<script src="cover.js"></script>
+<script src="net.js"></script>
+<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>(Math.round(n*10)/10).toLocaleString("it-IT");
+const COLORS=["#ff4f3b","#00a6a6","#7b5cff","#f29e0c","#e0457b","#2f80ed","#17a673","#8a5a44"];
+const KEYS=["Q","P","Z","M","X","N","B","Y"];
+const STEPS=["Copertina","Regole","Squadre","Partita","Classifica"];
+const store={get(k,d){try{const v=localStorage.getItem("idc2_"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("idc2_"+k,JSON.stringify(v))}catch(e){}}};
+const audio=$("player");
+
+let cfg=Object.assign({mode:"n",n:20,target:15,secs:3,from:"0",ans:15,pts:{both:2,title:1,artist:.5,wrong:-1},genres:Object.keys(SONGS)},store.get("cfg",{}));
+cfg.genres=cfg.genres.filter(g=>SONGS[g]);
+let teams=store.get("teams",[{id:"t1",name:"Squadra 1"},{id:"t2",name:"Squadra 2"}]).map(t=>({id:t.id,name:t.name,score:0}));
+let players={};               // id -> {name, team}
+let step=0, room=store.get("room",null), broker=0, net=null;
+let pool=[],cur=null,nextUp=null,round=0,phase="idle",queue=[],answering=null,deadline=0,out=new Set(),hist=[],playFrom=0;
+let tPlay=null,tTick=null,tAns=null;
+
+/* ---------- navigazione a passi ---------- */
+function go(n){
+  step=n;
+  document.querySelectorAll("[data-step]").forEach(s=>s.classList.toggle("hidden",+s.dataset.step!==n));
+  $("steps").innerHTML=STEPS.map((s,i)=>`<span class="${i===n?"on":i<n?"done":""}">${i+1}. ${s}</span>`).join("");
+  $("foot").classList.toggle("hidden",!(n===1||n===2));
+  $("bFwd").textContent=n===2?"Inizia la partita":"Avanti";
+  $("footMsg").textContent="";
+  if(n===2)lobby();
+  window.scrollTo(0,0);broadcast();
+}
+$("bStart").onclick=()=>go(1);
+$("bBack").onclick=()=>go(step-1);
+$("bFwd").onclick=()=>{
+  if(step===1){ if(!cfg.genres.length){$("footMsg").textContent="Scegli almeno un genere";return} readPts();store.set("cfg",cfg);go(2);}
+  else if(step===2){ if(teams.length<2){$("footMsg").textContent="Servono almeno due squadre";return} startGame(); }
+};
+
+/* ---------- regole ---------- */
+function seg(id,key,parse=String){
+  const el=$(id);
+  const draw=()=>el.querySelectorAll("button").forEach(b=>b.classList.toggle("on",String(cfg[key])===b.dataset.v));
+  el.onclick=e=>{const b=e.target.closest("button");if(!b)return;cfg[key]=parse(b.dataset.v);draw();modeUI()};draw();
+}
+function modeUI(){$("nSel").classList.toggle("hidden",cfg.mode!=="n");$("pSel").classList.toggle("hidden",cfg.mode!=="pts");$("freeTxt").classList.toggle("hidden",cfg.mode!=="free")}
+seg("mode","mode");seg("nSel","n",Number);seg("pSel","target",Number);seg("secs","secs",Number);seg("from","from");seg("ans","ans",Number);modeUI();
+[["pBoth","both"],["pTitle","title"],["pArtist","artist"],["pWrong","wrong"]].forEach(([id,k])=>$(id).value=cfg.pts[k]);
+function readPts(){cfg.pts={both:+$("pBoth").value||0,title:+$("pTitle").value||0,artist:+$("pArtist").value||0,wrong:+$("pWrong").value||0}}
+function drawGenres(){
+  $("genres").innerHTML=Object.keys(SONGS).map(g=>`<button class="chip ${cfg.genres.includes(g)?"on":""}" data-g="${esc(g)}">${esc(g)}</button>`).join("");
+  $("gCount").textContent=cfg.genres.reduce((a,g)=>a+SONGS[g].length,0)+" canzoni";
+}
+$("genres").onclick=e=>{const g=e.target.closest(".chip")?.dataset.g;if(!g)return;cfg.genres=cfg.genres.includes(g)?cfg.genres.filter(x=>x!==g):[...cfg.genres,g];drawGenres()};
+$("gAll").onclick=()=>{cfg.genres=Object.keys(SONGS);drawGenres()};
+$("gNone").onclick=()=>{cfg.genres=[];drawGenres()};
+
+/* ---------- rete e squadre ---------- */
+function newRoom(){room=Array.from({length:4},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ"[Math.random()*24|0]).join("");store.set("room",room)}
+if(!room)newRoom();
+function joinUrl(){return new URL("gioca.html?r="+room+"&b="+broker,location.href).href}
+function connect(){
+  if(net)net.end();
+  let ok=false;
+  net=Net(broker,room,"h",onPhone,s=>{
+    if(s==="on"){ok=true;broadcast()}
+    $("netDot").classList.toggle("on",s==="on");
+    $("netTxt").textContent=s==="on"?"Collegato: i telefoni possono entrare":"Connessione in corso…";
+  });
+  setTimeout(()=>{if(!ok&&broker===0){broker=1;connect();lobby()}},7000);
+}
+function lobby(){
+  $("room").textContent=room;$("room2").textContent=room;$("link").textContent=joinUrl();
+  $("qr").innerHTML="";
+  if(window.QRCode)new QRCode($("qr"),{text:joinUrl(),width:240,height:240,correctLevel:QRCode.CorrectLevel.M});
+  else $("qr").innerHTML='<p class="mute small">QR non disponibile: usa il link qui sotto.</p>';
+  drawTeamsEdit();
+}
+$("newRoom").onclick=()=>{newRoom();players={};connect();lobby()};
+function col(i){return COLORS[i%COLORS.length]}
+function members(id){return Object.values(players).filter(p=>p.team===id).map(p=>p.name)}
+function drawTeamsEdit(){
+  $("tEdit").innerHTML=teams.map((t,i)=>`<div class="tcard" style="--c:${col(i)}">
+    <div class="row"><input value="${esc(t.name)}" data-i="${i}" aria-label="Nome squadra" maxlength="24"><button class="x" data-del="${i}" aria-label="Elimina squadra">✕</button></div>
+    <div class="members">${members(t.id).map(n=>`<span>${esc(n)}</span>`).join("")||'<span class="mute" style="background:none">Nessun giocatore ancora</span>'}</div>
+    <div class="mute small" style="margin-top:8px">Tasto sul PC: ${KEYS[i]}</div></div>`).join("");
+}
+$("tEdit").oninput=e=>{const i=e.target.dataset.i;if(i!==undefined){teams[+i].name=e.target.value;saveTeams();broadcast()}};
+$("tEdit").onclick=e=>{const d=e.target.dataset.del;if(d!==undefined&&teams.length>2){const id=teams[+d].id;teams.splice(+d,1);for(const p of Object.values(players))if(p.team===id)p.team=null;saveTeams();drawTeamsEdit();broadcast()}};
+$("addTeam").onclick=()=>{if(teams.length>=8)return;addTeam("Squadra "+(teams.length+1));drawTeamsEdit();broadcast()};
+function addTeam(name){const t={id:"t"+Date.now().toString(36)+(Math.random()*99|0),name:name.slice(0,24),score:0};teams.push(t);saveTeams();return t}
+function saveTeams(){store.set("teams",teams.map(t=>({id:t.id,name:t.name})))}
+
+function onPhone(m){
+  if(!m||!m.id)return;
+  const p=players[m.id];
+  if(m.t==="join"){
+    let team=m.team;
+    if(typeof team==="string"&&team.startsWith("new:")){if(teams.length>=8||step>=3)return;team=addTeam(team.slice(4).trim()||"Squadra "+(teams.length+1)).id}
+    if(!teams.find(t=>t.id===team))return;
+    players[m.id]={name:String(m.name||"Giocatore").slice(0,20),team};
+  }else if(m.t==="rename"&&p){
+    const t=teams.find(t=>t.id===p.team);if(t&&m.name&&String(m.name).trim()){t.name=String(m.name).trim().slice(0,24);saveTeams()}
+  }else if(m.t==="buzz"&&p&&p.team){buzz(p.team);return}
+  else if(m.t!=="hello")return;
+  if(step===2)drawTeamsEdit();
+  if(step===3)drawBoard();
+  broadcast();
+}
+let bTimer=null;
+function broadcast(){
+  clearTimeout(bTimer);
+  bTimer=setTimeout(()=>{
+    if(!net||!net.on)return;
+    const pt={};for(const[k,v]of Object.entries(players))pt[k]=v.team;
+    net.send("p",{phase:["cover","rules","lobby","game","end"][step],teams:teams.map((t,i)=>({id:t.id,name:t.name,score:t.score,c:col(i),m:members(t.id)})),pt,
+      round,total:cfg.mode==="n"?cfg.n:0,state:phase,queue,ans:answering?{team:answering,left:Math.max(0,deadline-Date.now())}:null,out:[...out],
+      rev:phase==="revealed"&&cur?{t:cur.t,a:cur.a}:null,secs:cfg.ans},true);
+  },60);
+}
+
+/* ---------- iTunes (JSONP) ---------- */
+let cbN=0;
+function itunes(term){
+  return new Promise((res,rej)=>{
+    const name="itcb"+(++cbN)+"_"+Date.now(),s=document.createElement("script");
+    const to=setTimeout(()=>{clean();rej(new Error("timeout"))},9000);
+    function clean(){clearTimeout(to);delete window[name];s.remove()}
+    window[name]=d=>{clean();res(d.results||[])};
+    s.onerror=()=>{clean();rej(new Error("rete"))};
+    s.src="https://itunes.apple.com/search?media=music&entity=song&limit=15&country=IT&term="+encodeURIComponent(term)+"&callback="+name;
+    document.head.appendChild(s);
+  });
+}
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]/g,"");
+async function resolve(song){
+  const r=(await itunes(song.a+" "+song.t)).filter(x=>x.previewUrl);
+  const na=norm(song.a).slice(0,5),nt=norm(song.t).slice(0,6);
+  const hit=r.find(x=>norm(x.artistName).includes(na)&&norm(x.trackName).includes(nt))||r.find(x=>norm(x.trackName).includes(nt)&&norm(x.artistName).slice(0,3)===na.slice(0,3));
+  if(!hit)return null;
+  return Object.assign({},song,{url:hit.previewUrl,art:(hit.artworkUrl100||"").replace("100x100bb","600x600bb")});
+}
+async function fetchNext(){
+  for(let i=0;i<6&&pool.length;i++){
+    const s=pool.pop();
+    try{const r=await resolve(s);if(r)return r}catch(e){if(e.message!=="timeout"){pool.push(s);throw e}}
+  }
+  return null;
+}
+function prefetch(){nextUp=fetchNext().catch(()=>null)}
+
+/* ---------- partita ---------- */
+function startGame(){
+  const all=cfg.genres.flatMap(g=>SONGS[g].map(s=>{const[a,t]=s.split("|");return{a,t,g}}));
+  for(let i=all.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[all[i],all[j]]=[all[j],all[i]]}
+  pool=all;teams.forEach(t=>t.score=0);round=0;cur=null;hist=[];out.clear();queue=[];answering=null;phase="idle";
+  $("log").innerHTML="";$("answer").innerHTML="";$("disc").classList.remove("rev");$("status").textContent="Pronti?";
+  try{audio.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";audio.play().catch(()=>{})}catch(e){}
+  prefetch();go(3);ui();
+}
+function stopAudio(){audio.pause();clearTimeout(tPlay);clearInterval(tTick);$("count").textContent=""}
+function play(from,secs){
+  stopAudio();
+  try{audio.currentTime=from}catch(e){}
+  audio.play().catch(()=>{phase="ready";$("status").textContent="Audio bloccato: premi Riascolta";ui()});
+  phase="playing";let left=secs;$("count").textContent=left;$("status").textContent="Ascoltate…";
+  tTick=setInterval(()=>{left--;$("count").textContent=left>0?left:""},1000);
+  tPlay=setTimeout(()=>{stopAudio();if(phase==="playing"){phase="ready";$("status").textContent="Chi si prenota?"}ui()},secs*1000);
+  playFrom=from;ui();
+}
+function over(){
+  if(cfg.mode==="n")return round>=cfg.n;
+  if(cfg.mode==="pts")return teams.some(t=>t.score>=cfg.target);
+  return false;
+}
+async function next(){
+  if(phase==="loading")return;
+  if(over()){finish();return}
+  stopAudio();clearInterval(tAns);queue=[];answering=null;out.clear();
+  $("answer").innerHTML="";$("disc").classList.remove("rev");$("art").removeAttribute("src");
+  phase="loading";$("status").textContent="Arriva la canzone…";ui();
+  let s=null;
+  try{s=await (nextUp||fetchNext());if(!s)s=await fetchNext()}catch(e){s=null}
+  nextUp=null;
+  if(!s){phase="idle";$("status").textContent=pool.length?"Connessione assente, riprova":"Canzoni finite";cur=null;ui();return}
+  cur=s;round++;
+  audio.src=cur.url;
+  await new Promise(r=>{if(audio.readyState>=1)return r();audio.onloadedmetadata=()=>r();setTimeout(r,4000)});
+  let from=cfg.from==="rnd"?Math.floor(Math.random()*20):0;
+  if(audio.duration&&from>audio.duration-cfg.secs-1)from=0;
+  play(from,cfg.secs);
+  prefetch();
+}
+function buzz(teamId){
+  if(!cur||!["playing","ready","answer"].includes(phase))return;
+  if(out.has(teamId)||queue.includes(teamId)||answering===teamId)return;
+  if(phase==="playing")stopAudio();
+  queue.push(teamId);beep();
+  if(!answering)startAnswer();else ui();
+}
+function startAnswer(){
+  answering=queue.shift();phase="answer";deadline=Date.now()+cfg.ans*1000;
+  $("status").textContent=team(answering).name+" risponde";
+  clearInterval(tAns);
+  tAns=setInterval(()=>{const l=deadline-Date.now();drawTimer();if(l<=0){clearInterval(tAns);judge("wrong",true)}},200);
+  ui();
+}
+function team(id){return teams.find(t=>t.id===id)||{name:"?"}}
+function judge(kind,timeout){
+  if(phase!=="answer"||!answering)return;
+  clearInterval(tAns);
+  const t=team(answering),pts=cfg.pts[kind];
+  t.score=Math.round((t.score+pts)*10)/10;hist.push({id:t.id,pts});
+  const lbl={both:"titolo e cantante",title:"solo titolo",artist:"solo cantante",wrong:timeout?"tempo scaduto":"errore"}[kind];
+  log(`${t.name}: ${lbl} (${pts>0?"+":""}${fmt(pts)})`);
+  if(kind==="wrong"){
+    out.add(answering);answering=null;
+    if(queue.length){startAnswer();return}
+    if(out.size>=teams.length){reveal();return}
+    phase="ready";$("status").textContent=timeout?"Tempo scaduto! Altre prenotazioni?":"Sbagliato! Altre prenotazioni?";ui();
+  }else{queue=[];answering=null;reveal()}
+}
+function reveal(){
+  if(!cur)return;
+  stopAudio();clearInterval(tAns);phase="revealed";answering=null;queue=[];
+  $("answer").innerHTML=`<div class="t">${esc(cur.t)}</div><div class="a">${esc(cur.a)}</div>`;
+  if(cur.art){$("art").src=cur.art;$("disc").classList.add("rev")}
+  $("status").textContent="Era…";
+  try{audio.currentTime=0}catch(e){}audio.play().catch(()=>{});
+  tPlay=setTimeout(()=>audio.pause(),15000);
+  ui();
+}
+function finish(){
+  stopAudio();clearInterval(tAns);phase="idle";
+  const r=[...teams].map((t,i)=>({...t,c:col(i)})).sort((a,b)=>b.score-a.score);
+  const order=[r[1],r[0],r[2]].filter(Boolean),hts={0:200,1:140,2:100};
+  $("podium").innerHTML=order.map(t=>{const pos=r.indexOf(t);return`<div class="pod" style="--c:${t.c}"><div class="nm">${pos+1}° ${esc(t.name)}</div><div class="bar" style="height:${hts[pos]}px">${fmt(t.score)}</div></div>`}).join("");
+  $("rank").innerHTML=r.map((t,i)=>`<div><span>${i+1}. ${esc(t.name)}</span><span>${fmt(t.score)} punti</span></div>`).join("");
+  go(4);
+}
+function log(t){const d=document.createElement("div");d.textContent=t;$("log").prepend(d)}
+function beep(){try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.type="triangle";o.frequency.value=880;g.gain.value=.2;o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+.22)}catch(e){}}
+function drawTimer(){
+  const l=Math.max(0,deadline-Date.now());
+  $("tleft").textContent=Math.ceil(l/1000);$("tbar").style.width=(l/(cfg.ans*1000)*100)+"%";
+}
+function drawBoard(){
+  $("board").innerHTML=teams.map((t,i)=>`<div class="team ${answering===t.id?"now":""} ${queue.includes(t.id)?"q":""} ${out.has(t.id)?"out":""}" style="--c:${col(i)}" data-t="${t.id}">
+    <div class="n">${esc(t.name)}</div><div class="sc">${fmt(t.score)}</div><div class="k">tasto ${KEYS[i]} · ${members(t.id).length} al telefono</div></div>`).join("");
+}
+function ui(){
+  const has=!!cur;
+  $("roundInfo").textContent=round?(cfg.mode==="n"?`Canzone ${round} di ${cfg.n}`:`Canzone ${round}`):"Si comincia";
+  $("genreInfo").textContent=cur&&phase==="revealed"?cur.g:"";
+  $("bNext").textContent=over()&&phase==="revealed"?"Classifica finale":"Nuova canzone";
+  $("bNext").disabled=phase==="loading"||phase==="answer";
+  $("bReplay").disabled=!has||!["ready","revealed"].includes(phase);
+  $("bMore").disabled=!has||phase!=="ready";
+  $("bReveal").disabled=!has||phase==="revealed"||phase==="loading";
+  $("bUndo").disabled=!hist.length;
+  $("disc").classList.toggle("spin",phase==="playing");
+  $("judgeBox").classList.toggle("hidden",phase!=="answer");
+  const items=(answering?[answering]:[]).concat(queue);
+  $("qList").innerHTML=items.length?items.map((id,k)=>{const i=teams.findIndex(t=>t.id===id);return`<div class="qitem ${k===0&&answering?"now":""}" style="--c:${col(i)}"><b>${k+1}</b>${esc(team(id).name)}${k===0&&answering?' <span class="mute small">risponde</span>':' <span class="mute small">in attesa</span>'}</div>`}).join(""):'<p class="mute">Nessuna squadra prenotata.</p>';
+  if(phase==="answer")drawTimer();
+  drawBoard();broadcast();
+}
+$("bNext").onclick=next;
+$("bReplay").onclick=()=>{if(phase==="revealed"){try{audio.currentTime=0}catch(e){}audio.play().catch(()=>{});return}play(playFrom,cfg.secs)};
+$("bMore").onclick=()=>{const t=audio.currentTime||playFrom;play(Math.min(t,(audio.duration||30)-cfg.secs),cfg.secs)};
+$("bReveal").onclick=()=>{if(cur&&phase!=="revealed"){log("Nessuno: "+cur.a+" - "+cur.t);reveal()}};
+$("bUndo").onclick=()=>{const h=hist.pop();if(!h)return;const t=team(h.id);t.score=Math.round((t.score-h.pts)*10)/10;log("Annullato: "+t.name);ui()};
+$("bEnd").onclick=()=>{if($("bEnd").dataset.c){finish();$("bEnd").textContent="Termina partita";delete $("bEnd").dataset.c}else{$("bEnd").dataset.c=1;$("bEnd").textContent="Sicuro? Clicca ancora";setTimeout(()=>{$("bEnd").textContent="Termina partita";delete $("bEnd").dataset.c},3000)}};
+$("judgeBox").onclick=e=>{const j=e.target.dataset.j;if(j)judge(j)};
+$("board").onclick=e=>{const t=e.target.closest(".team");if(t)buzz(t.dataset.t)};
+$("bAgain").onclick=()=>startGame();
+$("bHome").onclick=()=>go(0);
+document.addEventListener("keydown",e=>{
+  if(step!==3||e.target.matches("input,select"))return;
+  const k=e.key.toUpperCase();
+  if(phase==="answer"){const m={"1":"both","2":"title","3":"artist","0":"wrong"}[k];if(m){e.preventDefault();judge(m);return}}
+  const ti=KEYS.indexOf(k);
+  if(ti>=0&&teams[ti]){e.preventDefault();buzz(teams[ti].id);return}
+  if(e.code==="Space"){e.preventDefault();if(!$("bNext").disabled)$("bNext").click()}
+  else if(k==="R"&&!$("bReplay").disabled)$("bReplay").click();
+  else if(k==="A"&&!$("bMore").disabled)$("bMore").click();
+  else if(k==="V"&&!$("bReveal").disabled)$("bReveal").click();
+});
+
+$("cover").innerHTML=coverSVG();
+drawGenres();go(0);
+if(window.mqtt)connect();else{$("netTxt").textContent="Collegamento telefoni non disponibile";}
+}
+</script>
+</body>
+</html>

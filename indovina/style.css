@@ -1,0 +1,29 @@
+/* VOICE: serata tra amici, allegra ma ordinata, leggibile da lontano
+   IDEA: la scaletta di una serata karaoke, un passo alla volta
+   PICTURE: la copertina con gli amici che cantano; in gioco il disco e il conto alla rovescia
+   COLOUR and TYPE: bianco caldo, rosso pomodoro, verde acqua, giallo girasole; Baloo 2 per titoli, Nunito per testo
+   LAYOUT: un passo per schermata, barra dei passi in alto, pulsante Avanti sempre in basso a destra */
+:root{--bg:#fff8f0;--card:#fff;--ink:#1f1a33;--mute:#6b6480;--line:#eadfd3;--red:#ff4f3b;--teal:#00a6a6;--sun:#ffc533;--ok:#17a673;--ko:#e5383b;--violet:#2a1b5c}
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+h1,h2,h3,.disp{font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3vw,34px)}h3{font-size:21px}
+p{margin:.4em 0}
+.mute{color:var(--mute)}.small{font-size:14px}
+.hidden{display:none!important}
+button{font:800 17px Nunito,sans-serif;border:0;border-radius:14px;padding:12px 20px;min-height:48px;cursor:pointer;background:var(--ink);color:#fff;transition:transform .08s}
+button:active{transform:scale(.97)}
+button.red{background:var(--red)}button.teal{background:var(--teal)}button.sun{background:var(--sun);color:var(--ink)}
+button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+button.ok{background:var(--ok)}button.ko{background:var(--ko)}
+button:disabled{opacity:.35;cursor:not-allowed;transform:none}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+input,select{font:17px Nunito,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:48px;width:100%}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(16px,2.4vw,26px)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{background:#fff;color:var(--ink);border:2px solid var(--line);font-weight:700}
+.seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cover svg{display:block;width:100%;height:auto;border-radius:22px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
