@@ -1,78 +1,200 @@
-// Copertina: amici che cantano con i microfoni, luci da festa, coriandoli e note.
+// Copertina: soggiorno dopo cena. Amici sul divano abbracciati, due cantano in piedi con i microfoni,
+// sullo sfondo la tavola ancora apparecchiata.
 window.coverSVG = function () {
-  const W = 1200, H = 620;
-  // persona: x, scala, pelle, capelli, tipo capelli, maglia, pantaloni, specchiata, barba
-  const P = [
-    [170, .92, "#f1c7a3", "#3b2417", "long", "#00a6a6", "#2b2d42", false, false],
-    [380, 1.02, "#8d5a3b", "#1b1b1b", "short", "#ffc533", "#3d405b", true, true],
-    [600, 1.0, "#f6d2b8", "#c8742c", "bun", "#ff4f3b", "#2b2d42", false, false],
-    [815, 1.05, "#c68a5f", "#2a1a12", "curly", "#7b5cff", "#1f2235", true, false],
-    [1030, .9, "#f3c9a8", "#e8b04a", "pony", "#ff7aa8", "#3d405b", false, false]
-  ];
-  function person([x, s, skin, hc, ht, shirt, pants, mirror, beard], i) {
+  const W = 1200, H = 700;
+  const ln = (p, w, c, extra = "") => `<path d="M${p.map(q => q.join(",")).join(" L")}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
+
+  // ---------- volto ----------
+  function face(o) {
+    const sk = o.skin, sd = o.skinD, hc = o.hair;
     const back = {
-      long: `<path d="M-40,-268 C-46,-320 46,-320 40,-268 L46,-198 C30,-188 -30,-188 -46,-198 Z" fill="${hc}"/>`,
-      pony: `<path d="M30,-292 C70,-292 78,-240 58,-205 C52,-230 44,-250 28,-262 Z" fill="${hc}"/>`,
-      bun: `<circle cx="0" cy="-310" r="20" fill="${hc}"/>`,
-      curly: [-34, -20, 0, 20, 34, -40, 40].map((d, k) => `<circle cx="${d}" cy="${k > 4 ? -268 : -296 + Math.abs(d) * .35}" r="16" fill="${hc}"/>`).join(""),
-      short: ""
-    }[ht];
+      long: `<path d="M-25,-8 C-31,-36 -16,-40 0,-40 C16,-40 31,-36 25,-8 C31,16 32,40 24,56 C10,62 -10,62 -24,56 C-32,40 -31,16 -25,-8Z" fill="${hc}"/>`,
+      bob: `<path d="M-25,-8 C-31,-36 -16,-40 0,-40 C16,-40 31,-36 25,-8 C28,8 28,20 24,26 L-24,26 C-28,20 -28,8 -25,-8Z" fill="${hc}"/>`,
+      curly: [[-22, -22], [-12, -34], [2, -38], [16, -33], [25, -20], [-27, -4], [28, -4], [-26, 12], [27, 12], [-22, 26], [23, 26]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="11" fill="${hc}"/>`).join(""),
+      pony: `<path d="M14,-30 C40,-28 42,8 30,34 C28,14 24,-6 12,-20Z" fill="${hc}"/>`,
+      short: "", buzz: ""
+    }[o.style];
     const front = {
-      long: `<path d="M-36,-262 C-34,-300 34,-300 36,-262 C20,-280 -10,-284 -36,-262 Z" fill="${hc}"/>`,
-      pony: `<path d="M-35,-262 C-34,-302 36,-302 36,-264 C16,-284 -12,-282 -35,-262 Z" fill="${hc}"/>`,
-      bun: `<path d="M-35,-262 C-34,-302 36,-302 36,-262 C18,-280 -18,-280 -35,-262 Z" fill="${hc}"/>`,
-      curly: `<path d="M-34,-266 C-30,-296 30,-296 34,-266 C14,-280 -14,-280 -34,-266 Z" fill="${hc}"/>`,
-      short: `<path d="M-35,-260 C-38,-300 38,-302 35,-262 C28,-276 10,-282 -6,-276 C-18,-272 -28,-270 -35,-260 Z" fill="${hc}"/>`
-    }[ht];
-    const sleeve = shirt;
-    return `<g transform="translate(${x},${H - 20}) scale(${mirror ? -s : s},${s})">
-      <g class="bob" style="animation-delay:${i * -0.37}s">
+      long: `<path d="M-23,-4 C-26,-30 -10,-38 4,-36 C19,-35 27,-24 23,-2 C18,-18 8,-25 -4,-24 C-13,-22 -19,-14 -23,-4Z" fill="${hc}"/><path d="M-4,-33 C6,-30 14,-26 18,-18" stroke="#fff" stroke-opacity=".18" stroke-width="3" fill="none"/>`,
+      bob: `<path d="M-23,-4 C-26,-30 -10,-38 4,-36 C19,-35 27,-24 23,-2 C14,-20 2,-24 -8,-20 C-16,-17 -20,-12 -23,-4Z" fill="${hc}"/>`,
+      curly: [[-14, -26], [-2, -30], [10, -28], [19, -20], [-20, -16]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="${hc}"/>`).join(""),
+      pony: `<path d="M-22,-6 C-24,-30 -8,-37 4,-36 C18,-35 26,-26 22,-6 C16,-22 4,-26 -6,-25 C-14,-23 -19,-16 -22,-6Z" fill="${hc}"/>`,
+      short: `<path d="M-22,-6 C-25,-28 -12,-37 2,-37 C17,-37 25,-28 22,-6 C21,-17 15,-25 4,-27 C-6,-28 -16,-22 -22,-6Z" fill="${hc}"/><path d="M-10,-35 C0,-41 14,-38 18,-30" stroke="${hc}" stroke-width="6" stroke-linecap="round"/>`,
+      buzz: `<path d="M-21,-8 C-23,-28 -10,-35 1,-35 C14,-35 23,-28 21,-8 C16,-22 -16,-22 -21,-8Z" fill="${hc}" opacity=".85"/>`
+    }[o.style];
+    const eye = x => ({
+      open: `<ellipse cx="${x}" cy="-2" rx="4.3" ry="2.8" fill="#fff"/><circle cx="${x + .4}" cy="-1.8" r="2.2" fill="${o.iris || "#4a2f1f"}"/><circle cx="${x + .4}" cy="-1.8" r="1" fill="#120b07"/><circle cx="${x + 1.2}" cy="-2.7" r=".6" fill="#fff"/><path d="M${x - 4.8},-2.4 Q${x},-6.2 ${x + 4.8},-2.4" stroke="#2a1a12" stroke-width="1.5" fill="none"/>`,
+      closed: `<path d="M${x - 4.5},-1.5 Q${x},1.8 ${x + 4.5},-1.5" stroke="#2a1a12" stroke-width="1.7" fill="none" stroke-linecap="round"/>`,
+      happy: `<path d="M${x - 4.5},-.5 Q${x},-4.5 ${x + 4.5},-.5" stroke="#2a1a12" stroke-width="1.8" fill="none" stroke-linecap="round"/>`
+    })[o.eyes];
+    const lash = o.f && o.eyes !== "open" ? `<path d="M-12,-1 l-2,2 M12,-1 l2,2" stroke="#2a1a12" stroke-width="1.2"/>` : o.f ? `<path d="M-13,-3 l-2,-1.5 M13,-3 l2,-1.5" stroke="#2a1a12" stroke-width="1.2"/>` : "";
+    const brow = (x, d) => `<path d="M${x - 5 * d},-${o.eyes === "closed" ? 10 : 9} Q${x},-${o.eyes === "closed" ? 14 : 12.5} ${x + 5 * d},-${o.eyes === "closed" ? 11 : 9.5}" stroke="${o.brow || hc}" stroke-width="${o.f ? 1.8 : 2.6}" fill="none" stroke-linecap="round"/>`;
+    const lip = o.f ? "#b8434f" : sd;
+    const mouth = {
+      sing: `<path d="M-6,14 Q0,11 6,14 Q5.5,25 0,26 Q-5.5,25 -6,14Z" fill="#5c1d1d" stroke="${lip}" stroke-width="1.6"/><path d="M-4.6,14.6 Q0,12.6 4.6,14.6 L4,16.4 Q0,15 -4,16.4Z" fill="#fff"/><ellipse cx="0" cy="22.5" rx="3.4" ry="2" fill="#d96a6a"/>`,
+      laugh: `<path d="M-9,12.5 Q0,13.5 9,12.5 Q7,24 0,24.5 Q-7,24 -9,12.5Z" fill="#5c1d1d" stroke="${lip}" stroke-width="1.4"/><path d="M-7.5,13.2 Q0,14.2 7.5,13.2 L7,15.8 Q0,16.6 -7,15.8Z" fill="#fff"/><ellipse cx="0" cy="21.5" rx="4" ry="2" fill="#d96a6a"/>`,
+      smile: `<path d="M-7,14 Q0,21 7,14 Q0,17.5 -7,14Z" fill="#fff" stroke="${lip}" stroke-width="1.6" stroke-linejoin="round"/>`
+    }[o.mouth];
+    return `<g transform="translate(${o.x},${o.y}) rotate(${o.tilt || 0}) scale(${o.s || 1})">
       ${back}
-      <ellipse cx="0" cy="2" rx="62" ry="10" fill="#000" opacity=".12"/>
-      <rect x="-30" y="-118" width="27" height="118" rx="12" fill="${pants}"/>
-      <rect x="3" y="-118" width="27" height="118" rx="12" fill="${pants}"/>
-      <ellipse cx="-18" cy="-2" rx="20" ry="9" fill="#fff"/><ellipse cx="18" cy="-2" rx="20" ry="9" fill="#fff"/>
-      <path d="M-46,-206 C-48,-226 48,-226 46,-206 L40,-112 C20,-104 -20,-104 -40,-112 Z" fill="${shirt}"/>
-      <path d="M-46,-206 C-48,-226 48,-226 46,-206 L44,-186 C20,-196 -20,-196 -44,-186 Z" fill="#fff" opacity=".18"/>
-      <rect x="-9" y="-232" width="18" height="18" rx="6" fill="${skin}"/>
-      <circle cx="0" cy="-262" r="36" fill="${skin}"/>
-      ${beard ? `<path d="M-30,-258 C-28,-218 28,-218 30,-258 C20,-238 -20,-238 -30,-258 Z" fill="${hc}"/>` : ""}
+      <path d="M-8,20 L-8,36 Q0,40 8,36 L8,20Z" fill="${sd}"/>
+      <ellipse cx="-20.5" cy="2" rx="4" ry="6.5" fill="${sk}"/><ellipse cx="20.5" cy="2" rx="4" ry="6.5" fill="${sk}"/>
+      <path d="M0,-27 C14,-27 21.5,-17 21.5,-2 C21.5,14 13,27 0,29 C-13,27 -21.5,14 -21.5,-2 C-21.5,-17 -14,-27 0,-27Z" fill="${sk}"/>
+      <path d="M8,-25 C22,-18 24,12 6,28 C16,10 17,-10 8,-25Z" fill="#000" opacity=".09"/>
+      ${o.beard ? `<path d="M-21,2 C-20,22 -10,30 0,30 C10,30 20,22 21,2 C17,16 10,20 0,20 C-10,20 -17,16 -21,2Z" fill="${hc}" opacity=".55"/><path d="M-8,11 Q0,8 8,11" stroke="${hc}" stroke-width="3" opacity=".6" fill="none"/>` : ""}
+      <circle cx="-13" cy="8" r="4.5" fill="#e0706a" opacity=".22"/><circle cx="13" cy="8" r="4.5" fill="#e0706a" opacity=".22"/>
+      ${brow(-8, 1)}${brow(8, -1)}${eye(-8)}${eye(8)}${lash}
+      <path d="M-.5,0 Q-3.4,8 -2,10 Q0,11.6 3,10.2" stroke="${sd}" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      ${mouth}
       ${front}
-      <path d="M-20,-266 q7,-7 14,0" stroke="#2b1d16" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-      <path d="M6,-266 q7,-7 14,0" stroke="#2b1d16" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-      <circle cx="-22" cy="-252" r="6" fill="#ff7a7a" opacity=".45"/><circle cx="22" cy="-252" r="6" fill="#ff7a7a" opacity=".45"/>
-      <ellipse cx="0" cy="-242" rx="9" ry="11" fill="#5a1d1d"/><ellipse cx="0" cy="-236" rx="6" ry="4" fill="#ff8a8a"/>
-      <path d="M-40,-204 Q-80,-170 -44,-236" stroke="${sleeve}" stroke-width="22" fill="none" stroke-linecap="round"/>
-      <circle cx="-40" cy="-240" r="11" fill="${skin}"/>
-      <g transform="rotate(-35 -36 -244)"><rect x="-43" y="-262" width="13" height="44" rx="5" fill="#26232f"/><circle cx="-36.5" cy="-266" r="12" fill="#9aa0ab"/><circle cx="-40" cy="-270" r="4" fill="#fff" opacity=".6"/></g>
-      <path d="M40,-204 Q88,-236 88,-300" stroke="${sleeve}" stroke-width="22" fill="none" stroke-linecap="round"/>
-      <circle cx="88" cy="-306" r="12" fill="${skin}"/>
-      </g></g>`;
+      ${o.ear ? `<circle cx="-20" cy="10" r="2" fill="#ffd36b"/><circle cx="20" cy="10" r="2" fill="#ffd36b"/>` : ""}
+    </g>`;
   }
-  const bulbs = Array.from({ length: 19 }, (_, i) => {
-    const x = 20 + i * 64, y = 50 + Math.sin(i / 18 * Math.PI) * 60;
-    const c = ["#ffc533", "#ff4f3b", "#00a6a6", "#ff7aa8", "#7b5cff"][i % 5];
-    return `<circle cx="${x}" cy="${y + 14}" r="10" fill="${c}" class="tw" style="animation-delay:${i * .21}s"/><circle cx="${x}" cy="${y + 14}" r="22" fill="${c}" opacity=".18"/>`;
+
+  // ---------- pezzi del corpo ----------
+  const torsoStand = (c, f) => `<path d="M-38,-262 C-44,-232 -${f ? 30 : 34},-196 -${f ? 28 : 31},-158 L${f ? 28 : 31},-158 C${f ? 30 : 34},-196 44,-232 38,-262 C20,-273 -20,-273 -38,-262Z" fill="${c}"/>
+    <path d="M-38,-262 C-44,-232 -34,-196 -31,-158 L-14,-158 C-20,-200 -24,-236 -20,-268Z" fill="#000" opacity=".08"/>`;
+  const legsStand = (c, shoe) => `<path d="M-31,-162 L-3,-162 L-6,-6 L-25,-6Z" fill="${c}"/><path d="M3,-162 L31,-162 L26,-6 L7,-6Z" fill="${c}"/>
+    <path d="M-1,-150 L1,-150 L1,-40" stroke="#000" opacity=".15" stroke-width="2"/>
+    <ellipse cx="-17" cy="-3" rx="17" ry="7" fill="${shoe}"/><ellipse cx="18" cy="-3" rx="17" ry="7" fill="${shoe}"/>`;
+  const torsoSeat = c => `<path d="M-34,-128 C-39,-98 -33,-44 -31,-6 L31,-6 C33,-44 39,-98 34,-128 C18,-137 -18,-137 -34,-128Z" fill="${c}"/>
+    <path d="M-34,-128 C-39,-98 -33,-44 -31,-6 L-16,-6 C-20,-50 -22,-100 -18,-134Z" fill="#000" opacity=".08"/>`;
+  // gambe sedute: cosce che vengono avanti (più larghe verso chi guarda), ginocchia in evidenza, polpacci corti
+  const legsSeat = (c, shoe) => `
+    <rect x="-28" y="44" width="22" height="50" rx="9" fill="${c}"/><rect x="6" y="44" width="22" height="50" rx="9" fill="${c}"/>
+    <rect x="-28" y="44" width="22" height="50" rx="9" fill="#000" opacity=".22"/><rect x="6" y="44" width="22" height="50" rx="9" fill="#000" opacity=".22"/>
+    <ellipse cx="-19" cy="96" rx="17" ry="7" fill="${shoe}"/><ellipse cx="19" cy="96" rx="17" ry="7" fill="${shoe}"/>
+    <path d="M-30,-10 L-3,-10 L-1,40 Q-17,52 -35,40Z" fill="${c}"/><path d="M3,-10 L30,-10 L35,40 Q17,52 1,40Z" fill="${c}"/>
+    <path d="M-30,-10 L-3,-10 L-2,14 L-32,14Z" fill="#fff" opacity=".1"/><path d="M3,-10 L30,-10 L32,14 L2,14Z" fill="#fff" opacity=".1"/>
+    <ellipse cx="-18" cy="40" rx="17" ry="9" fill="${c}"/><ellipse cx="18" cy="40" rx="17" ry="9" fill="${c}"/>
+    <ellipse cx="-18" cy="37" rx="11" ry="5" fill="#fff" opacity=".14"/><ellipse cx="18" cy="37" rx="11" ry="5" fill="#fff" opacity=".14"/>`;
+  // braccio: spalla, gomito, mano; manica corta o lunga
+  const arm = (S, E, Hh, sleeve, skin, long) => ln([S, E], 17, sleeve) + (long ? ln([E, Hh], 14, sleeve) : ln([E, Hh], 12.5, skin)) + `<circle cx="${Hh[0]}" cy="${Hh[1]}" r="7.5" fill="${skin}"/>`;
+  function mic(Hh, toward) {
+    const dx = toward[0] - Hh[0], dy = toward[1] - Hh[1], d = Math.hypot(dx, dy), ux = dx / d, uy = dy / d;
+    const head = [Hh[0] + ux * 20, Hh[1] + uy * 20], tail = [Hh[0] - ux * 16, Hh[1] - uy * 16];
+    return ln([tail, head], 7, "#1d1b22") + `<circle cx="${head[0]}" cy="${head[1]}" r="8.5" fill="#8f96a1"/><circle cx="${head[0]}" cy="${head[1]}" r="8.5" fill="none" stroke="#5c626c" stroke-dasharray="2 2"/><circle cx="${head[0] - 2.5}" cy="${head[1] - 3}" r="2.4" fill="#fff" opacity=".7"/>`;
+  }
+  const wine = (x, y, s, lvl) => `<g transform="translate(${x},${y}) scale(${s})"><path d="M-9,-30 L9,-30 C10,-16 6,-6 0,-5 C-6,-6 -10,-16 -9,-30Z" fill="#fff" opacity=".45" stroke="#fff" stroke-opacity=".8"/>${lvl ? `<path d="M-8,${-30 + 25 * (1 - lvl)} L8,${-30 + 25 * (1 - lvl)} C8,-14 5,-7 0,-6 C-5,-7 -8,-14 -8,${-30 + 25 * (1 - lvl)}Z" fill="#7d1430"/>` : ""}<path d="M0,-5 L0,8" stroke="#fff" stroke-width="2" opacity=".8"/><ellipse cx="0" cy="9" rx="7" ry="2" fill="#fff" opacity=".7"/></g>`;
+  const plate = (x, y, food) => `<ellipse cx="${x}" cy="${y}" rx="30" ry="9" fill="#fbfbf8" stroke="#d9d4c7"/><ellipse cx="${x}" cy="${y}" rx="19" ry="5.5" fill="#efece4"/>${food}`;
+
+  // ---------- persone ----------
+  const SK = { a: ["#f2c9a6", "#c98f68"], b: ["#d9a27a", "#a8704c"], c: ["#8a5a3c", "#5f3a24"], d: ["#f6d7bd", "#d1a080"], e: ["#c18a62", "#8d5b3a"] };
+
+  // in piedi dietro la tavola, balla
+  const back6 = (() => {
+    const [sk, sd] = SK.d;
+    return `<g transform="translate(1092,560) scale(.74)">
+      ${torsoStand("#2f80ed", true)}
+      ${arm([-34, -252], [-74, -300], [-64, -352], "#2f80ed", sk)}${arm([34, -252], [72, -298], [58, -350], "#2f80ed", sk)}
+      ${face({ x: 0, y: -304, skin: sk, skinD: sd, hair: "#d9a441", style: "pony", eyes: "happy", mouth: "sing", f: 1, tilt: 6, ear: 1 })}
+    </g>`;
+  })();
+
+  // trio sul divano (origine: centro anche sulla seduta)
+  const sofaPeople = (() => {
+    const s = .92, X = [222, 352, 482], Y = 478;
+    const P1 = SK.a, P2 = SK.c, P3 = SK.b;
+    const g = (x, inner) => `<g transform="translate(${x},${Y}) scale(${s})">${inner}</g>`;
+    const bodies =
+      g(X[0], legsSeat("#3c5a8a", "#f3f1ea") + torsoSeat("#e8576b")) +
+      g(X[2], legsSeat("#2e2b38", "#7a4a2a") + torsoSeat("#f2b134")) +
+      g(X[1], legsSeat("#5b6b3a", "#222") + torsoSeat("#ece6dc") + `<path d="M-14,-132 L0,-110 L14,-132" stroke="#d6cdbf" stroke-width="3" fill="none"/>`);
+    const d = 130 / s;
+    const hugs = g(X[1],
+      arm([-32, -122], [-86, -140], [-d - 26, -120], "#ece6dc", P2[0], true) +
+      arm([32, -122], [86, -140], [d + 26, -120], "#ece6dc", P2[0], true));
+    const heads =
+      g(X[0], face({ x: 0, y: -172, skin: P1[0], skinD: P1[1], hair: "#3a2318", style: "long", eyes: "happy", mouth: "laugh", f: 1, tilt: 10, ear: 1 })) +
+      g(X[1], face({ x: 0, y: -172, skin: P2[0], skinD: P2[1], hair: "#16110e", style: "short", eyes: "happy", mouth: "laugh", beard: 1, tilt: -3 })) +
+      g(X[2], face({ x: 0, y: -172, skin: P3[0], skinD: P3[1], hair: "#2a1a12", style: "curly", eyes: "open", mouth: "sing", f: 1, tilt: -9, iris: "#3a2516" }));
+    const hands =
+      g(X[0], arm([34, -120], [42, -62], [6, -92], "#e8576b", P1[0]) + arm([-34, -120], [-44, -62], [-6, -96], "#e8576b", P1[0])) +
+      g(X[2], arm([-34, -120], [-42, -58], [-84, -16], "#f2b134", P3[0], true) + arm([34, -120], [62, -150], [54, -204], "#f2b134", P3[0], true) + wine(54, -214, 1.1, .55));
+    return bodies + hugs + heads + hands;
+  })();
+
+  // due che cantano abbracciati
+  const singers = (() => {
+    const s = 1.12, XA = 728, XB = 876, Y = 688, d = (XB - XA) / s;
+    const A = SK.e, B = SK.d;
+    const g = (x, inner) => `<g transform="translate(${x},${Y}) scale(${s})">${inner}</g>`;
+    return (
+      g(XB, legsStand("#2b3550", "#f4f2ec") + torsoStand("#11888f")) +
+      g(XB, arm([-34, -252], [-60, -206], [-d - 18, -196], "#11888f", B[0])) +
+      g(XA, legsStand("#1e2233", "#c8432f") + torsoStand("#c8243c", true) + `<path d="M-20,-268 Q0,-246 20,-268" stroke="#9a1a2e" stroke-width="3" fill="none"/>`) +
+      g(XA, arm([34, -254], [92, -276], [d + 28, -258], "#c8243c", A[0])) +
+      g(XB, face({ x: 0, y: -306, skin: B[0], skinD: B[1], hair: "#6b4226", style: "short", eyes: "closed", mouth: "sing", beard: 1, tilt: -8 })) +
+      g(XA, face({ x: 0, y: -306, skin: A[0], skinD: A[1], hair: "#1d1410", style: "long", eyes: "closed", mouth: "sing", f: 1, tilt: 7, ear: 1 })) +
+      g(XA, arm([-36, -254], [-58, -200], [-20, -268], "#c8243c", A[0]) + mic([-20, -268], [-2, -288])) +
+      g(XB, arm([36, -252], [62, -196], [22, -266], "#11888f", B[0]) + mic([22, -266], [2, -288]))
+    );
+  })();
+
+  const bulbs = Array.from({ length: 21 }, (_, i) => {
+    const x = 10 + i * 59, y = 34 + Math.sin(i / 20 * Math.PI) * 46;
+    return `<line x1="${x}" y1="${y}" x2="${x}" y2="${y + 10}" stroke="#2b2016" stroke-width="2"/><ellipse cx="${x}" cy="${y + 16}" rx="5.5" ry="7.5" fill="#ffe2a0" class="tw" style="animation-delay:${(i * .37) % 2}s"/><circle cx="${x}" cy="${y + 16}" r="20" fill="#ffd27a" opacity=".2"/>`;
   }).join("");
-  const conf = Array.from({ length: 70 }, (_, i) => {
-    const x = (i * 173) % W, y = 110 + (i * 97) % 330, c = ["#ffc533", "#ff4f3b", "#00a6a6", "#ff7aa8", "#7b5cff"][i % 5];
-    return `<rect x="${x}" y="${y}" width="9" height="5" rx="1.5" fill="${c}" transform="rotate(${(i * 47) % 180} ${x} ${y})" opacity=".8"/>`;
-  }).join("");
-  const notes = [[110, 200], [300, 150], [520, 120], [730, 165], [960, 135], [1120, 230]].map(([x, y], i) =>
-    `<g class="nt" style="animation-delay:${i * .6}s" fill="${["#ff4f3b", "#00a6a6", "#7b5cff"][i % 3]}"><ellipse cx="${x}" cy="${y + 26}" rx="11" ry="8" transform="rotate(-20 ${x} ${y + 26})"/><rect x="${x + 8}" y="${y - 14}" width="4" height="40"/><path d="M${x + 12},${y - 14} q18,6 14,24 q-2,-12 -14,-12z"/></g>`).join("");
-  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Amici che cantano con i microfoni a una festa">
-    <defs>
-      <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1b5c"/><stop offset="1" stop-color="#5b2a86"/></linearGradient>
-      <radialGradient id="sp" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#fff6c8" stop-opacity=".55"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></radialGradient>
-    </defs>
-    <style>.tw{animation:tw 1.8s ease-in-out infinite alternate}.bob{animation:bob 1.1s ease-in-out infinite alternate}.nt{animation:nt 3s ease-in-out infinite}
-    @keyframes tw{to{opacity:.45}}@keyframes bob{to{transform:translateY(-8px)}}@keyframes nt{50%{transform:translateY(-14px)}}
-    @media (prefers-reduced-motion:reduce){.tw,.bob,.nt{animation:none}}</style>
-    <rect width="${W}" height="${H}" fill="url(#cg)"/>
-    <path d="M300,0 L120,${H} L520,${H} Z" fill="url(#sp)"/><path d="M900,0 L700,${H} L1100,${H} Z" fill="url(#sp)"/>
-    <path d="M0,40 Q600,170 1200,40" stroke="#1a1238" stroke-width="3" fill="none"/>
-    ${bulbs}${conf}${notes}
-    <rect y="${H - 26}" width="${W}" height="26" fill="#1a1238"/>
-    ${P.map(person).join("")}
+  const city = Array.from({ length: 40 }, (_, i) => `<rect x="${152 + (i * 37) % 172}" y="${200 + (i * 53) % 90}" width="4" height="5" fill="#ffd98a" opacity="${.4 + (i % 3) * .2}"/>`).join("");
+
+  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Amici in soggiorno dopo cena: tre sul divano abbracciati, due cantano con il microfono, sullo sfondo la tavola apparecchiata">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b3f2a"/><stop offset="1" stop-color="#a8653d"/></linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a321c"/><stop offset="1" stop-color="#2e170c"/></linearGradient>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1633"/><stop offset="1" stop-color="#28305e"/></linearGradient>
+    <radialGradient id="lamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd890" stop-opacity=".75"/><stop offset="1" stop-color="#ffd890" stop-opacity="0"/></radialGradient>
+    <radialGradient id="vig" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1a0b04" stop-opacity=".55"/></radialGradient>
+    <linearGradient id="sofa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6f6c"/><stop offset="1" stop-color="#1f4c4a"/></linearGradient>
+  </defs>
+  <style>.tw{animation:tw 2s ease-in-out infinite alternate}@keyframes tw{to{opacity:.55}}@media (prefers-reduced-motion:reduce){.tw{animation:none}}</style>
+  <rect width="${W}" height="${H}" fill="url(#wall)"/>
+  <rect y="470" width="${W}" height="16" fill="#3d2214"/>
+  <rect y="486" width="${W}" height="${H - 486}" fill="url(#floor)"/>
+  ${Array.from({ length: 9 }, (_, i) => `<line x1="0" y1="${500 + i * 24}" x2="${W}" y2="${500 + i * 24}" stroke="#000" opacity=".12"/>`).join("")}
+  <!-- finestra -->
+  <rect x="140" y="104" width="196" height="210" rx="6" fill="#3d2214"/><rect x="150" y="114" width="176" height="190" fill="url(#night)"/>${city}
+  <circle cx="290" cy="150" r="14" fill="#f4efd8" opacity=".9"/>
+  <path d="M238,114 L238,304 M150,210 L326,210" stroke="#3d2214" stroke-width="6"/>
+  <path d="M118,96 C150,180 140,260 126,330 L170,330 C160,250 166,170 150,96Z" fill="#8a2a2a"/><path d="M358,96 C326,180 336,260 350,330 L306,330 C316,250 310,170 326,96Z" fill="#8a2a2a"/>
+  <!-- quadri -->
+  <rect x="420" y="130" width="120" height="86" fill="#e9dcc3" stroke="#2b1a10" stroke-width="7"/><path d="M430,200 L460,160 L486,190 L504,172 L530,200Z" fill="#6f8f7a"/><circle cx="512" cy="152" r="9" fill="#e9a23b"/>
+  <rect x="560" y="150" width="64" height="64" fill="#2b4a6b" stroke="#2b1a10" stroke-width="6"/><circle cx="592" cy="182" r="18" fill="#d9573b"/>
+  <!-- lampada -->
+  <circle cx="58" cy="250" r="170" fill="url(#lamp)"/>
+  <path d="M30,230 L86,230 L74,190 L42,190Z" fill="#f3d9a6"/><line x1="58" y1="230" x2="58" y2="560" stroke="#2b1a10" stroke-width="5"/><ellipse cx="58" cy="562" rx="26" ry="6" fill="#2b1a10"/>
+  ${bulbs}
+  <!-- tavola dopo cena -->
+  <circle cx="960" cy="380" r="200" fill="url(#lamp)" opacity=".6"/>
+  ${[860, 960, 1060, 1160].map(x => `<rect x="${x - 26}" y="330" width="52" height="100" rx="8" fill="#4a2a17"/><rect x="${x - 18}" y="340" width="36" height="12" rx="4" fill="#6a3d22"/>`).join("")}
+  ${back6}
+  <path d="M790,424 L1200,424 L1200,446 L780,446Z" fill="#f5f0e4"/>
+  <path d="M780,446 L1200,446 L1200,512 L786,512Z" fill="#e8dfcc"/>
+  ${[820, 880, 940, 1000, 1060, 1120, 1180].map(x => `<path d="M${x},448 Q${x + 6},480 ${x - 2},512" stroke="#cfc3aa" stroke-width="2" fill="none"/>`).join("")}
+  ${plate(850, 432, `<path d="M838,430 q6,-4 12,0 q6,-3 10,1" stroke="#c0392b" stroke-width="3" fill="none"/>`)}
+  ${plate(1000, 438, `<circle cx="992" cy="436" r="3" fill="#7a9a3a"/><circle cx="1004" cy="434" r="2.5" fill="#d35400"/>`)}
+  ${plate(1140, 432, `<path d="M1128,431 l18,-3" stroke="#a5642f" stroke-width="4" stroke-linecap="round"/>`)}
+  <path d="M1088,430 l26,10" stroke="#b9bcc2" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M1040,404 L1040,368 C1040,362 1052,362 1052,368 L1052,404 C1060,412 1060,436 1052,440 L1040,440 C1032,436 1032,412 1040,404Z" fill="#1f4a2c"/><rect x="1035" y="412" width="22" height="16" fill="#efe3c4"/>
+  ${[[930, 432], [1092, 434]].map(([x, y]) => `<rect x="${x - 3}" y="${y - 34}" width="6" height="34" fill="#f8f2df"/><ellipse cx="${x}" cy="${y - 40}" rx="3.5" ry="7" fill="#ffcc4d" class="tw"/><circle cx="${x}" cy="${y - 40}" r="16" fill="#ffcc4d" opacity=".25"/>`).join("")}
+  ${wine(900, 438, 1, .3)}${wine(1070, 438, 1, .6)}${wine(1180, 436, 1, 0)}
+  <path d="M960,432 c8,-10 20,-4 16,4 c10,2 4,12 -6,8 c-6,6 -16,0 -10,-6z" fill="#fff" opacity=".9"/>
+  <ellipse cx="1112" cy="420" rx="22" ry="8" fill="#c48a3e"/><path d="M1094,418 q18,-14 36,0" fill="#e0b46a"/>
+  <!-- divano -->
+  <ellipse cx="360" cy="640" rx="330" ry="46" fill="#7a2f2f" opacity=".55"/>
+  <rect x="96" y="356" width="530" height="132" rx="26" fill="url(#sofa)"/>
+  ${[0, 1, 2].map(i => `<rect x="${112 + i * 170}" y="372" width="162" height="104" rx="20" fill="#3a807d"/>`).join("")}
+  <rect x="96" y="466" width="530" height="80" rx="18" fill="#245957"/>
+  <rect x="104" y="458" width="514" height="30" rx="14" fill="#2f6f6c"/>
+  <rect x="66" y="410" width="62" height="140" rx="24" fill="#2a6461"/><rect x="594" y="410" width="62" height="140" rx="24" fill="#2a6461"/>
+  <rect x="96" y="546" width="12" height="18" fill="#2b1a10"/><rect x="614" y="546" width="12" height="18" fill="#2b1a10"/>
+  ${sofaPeople}
+  <!-- tavolino -->
+  <path d="M190,604 L520,604 L540,626 L170,626Z" fill="#6b3f22"/><rect x="170" y="626" width="370" height="12" fill="#4a2a17"/>
+  <rect x="186" y="638" width="10" height="36" fill="#4a2a17"/><rect x="514" y="638" width="10" height="36" fill="#4a2a17"/>
+  <ellipse cx="270" cy="606" rx="34" ry="10" fill="#e9e2d0"/><path d="M244,604 q8,-12 16,-2 q8,-10 14,0 q8,-10 16,2" fill="#e8b24a"/>
+  ${wine(330, 612, .9, .4)}${wine(470, 612, .9, .2)}
+  <g transform="translate(392,606) rotate(-8)"><rect x="-18" y="-10" width="36" height="20" rx="4" fill="#111"/><circle cx="0" cy="0" r="6" fill="#ff4f3b"/></g>
+  ${singers}
+  <rect width="${W}" height="${H}" fill="url(#vig)"/>
   </svg>`;
 };

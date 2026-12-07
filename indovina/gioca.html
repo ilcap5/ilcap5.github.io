@@ -30,6 +30,8 @@ body{display:flex;flex-direction:column;min-height:100dvh}
 .scores span{background:#fff;border:2px solid var(--line);border-bottom:5px solid var(--c);border-radius:12px;padding:4px 10px;font-weight:800;font-size:15px}
 .net{font-size:13px;color:var(--mute);text-align:center}
 label{font-weight:800;display:block;margin-bottom:6px}
+.aform{display:grid;gap:10px;width:100%;text-align:center}.aform .big{font-size:64px}
+.verdict{display:inline-block;margin-top:14px;padding:8px 18px;border-radius:999px;font-weight:800;color:#fff}.verdict.good{background:var(--ok)}.verdict.bad{background:var(--ko)}
 </style>
 </head>
 <body>
@@ -83,7 +85,7 @@ const store={get(k,d){try{const v=localStorage.getItem("idcp_"+k);return v===nul
 const qs=new URLSearchParams(location.search);
 let room=(qs.get("r")||"").toUpperCase(),broker=+(qs.get("b")||0)||0;
 let me=store.get("id",null);if(!me){me=Math.random().toString(36).slice(2,12);store.set("id",me)}
-let S=null,net=null,pick=null,switching=false,ansTimer=null,ansDeadline=0;
+let S=null,net=null,pick=null,switching=false,ansTimer=null,ansDeadline=0,answerFor=null;
 $("name").value=store.get("name","");
 $("cover1").innerHTML=coverSVG();$("cover2").innerHTML=coverSVG();
 
@@ -138,15 +140,27 @@ function zone(t){
   }
   if(S.phase!=="game"){z.innerHTML=`<div><div class="msg">Siete in squadra!</div><p class="mute">Aspettate che la regia avvii la partita.</p></div>`;return}
   const st=S.state,out=S.out.includes(t.id),qpos=S.queue.indexOf(t.id),mine=S.ans&&S.ans.team===t.id;
-  if(st==="revealed"&&S.rev){z.innerHTML=`<div class="ans"><p class="mute">La canzone era</p><div class="t">${esc(S.rev.t)}</div><div class="a">${esc(S.rev.a)}</div></div>`;return}
+  if(st==="revealed"&&S.rev){
+    const L=S.last&&S.last.team===t.id?S.last:null;
+    z.innerHTML=`<div class="ans"><p class="mute">La canzone era</p><div class="t">${esc(S.rev.t)}</div><div class="a">${esc(S.rev.a)}</div>${L?`<div class="verdict ${L.kind==="wrong"?"bad":"good"}">${esc(L.lbl)} ${L.pts>0?"+":""}${fmt(L.pts)}</div>`:""}</div>`;return}
   if(st==="loading"){z.innerHTML=`<div class="msg">Arriva la canzone…</div>`;return}
   if(st==="idle"||!S.round){z.innerHTML=`<div class="msg">Preparatevi…</div>`;return}
   if(mine){
-    z.innerHTML=`<div><div class="msg">Tocca a voi! Rispondete ad alta voce</div><div class="big" id="cd"></div></div>`;
-    const tick=()=>{const l=Math.max(0,Math.ceil((ansDeadline-Date.now())/1000));const c=$("cd");if(c)c.textContent=l};tick();ansTimer=setInterval(tick,250);
+    const tick=()=>{const l=Math.max(0,Math.ceil((ansDeadline-Date.now())/1000));const c=$("cd");if(c)c.textContent=l};
+    if(answerFor===S.round+":"+t.id&&$("cd")){tick();ansTimer=setInterval(tick,250);return}
+    answerFor=S.round+":"+t.id;
+    z.innerHTML=`<form class="aform" id="aform"><div class="msg">Tocca a voi!</div><div class="big" id="cd"></div>
+      <p class="mute" style="margin:0">Rispondete a voce oppure scrivete qui</p>
+      <input id="fT" placeholder="Titolo" autocomplete="off" enterkeyhint="next">
+      <input id="fA" placeholder="Cantante" autocomplete="off" enterkeyhint="send">
+      <button class="red" id="fSend" type="submit">Invia risposta</button></form>`;
+    $("aform").onsubmit=e=>{e.preventDefault();const T=$("fT").value.trim(),A=$("fA").value.trim();if(!T&&!A)return;net.send("h",{t:"answer",id:me,title:T,artist:A});$("fSend").disabled=true;$("fSend").textContent="Risposta inviata"};
+    tick();ansTimer=setInterval(tick,250);
     if(navigator.vibrate)try{navigator.vibrate(200)}catch(e){}
+    setTimeout(()=>$("fT")&&$("fT").focus(),50);
     return;
   }
+  answerFor=null;
   if(qpos>=0){z.innerHTML=`<div><button class="buzz mine" disabled>Prenotati</button><p class="msg" style="margin-top:22px">Siete ${qpos+1+(S.ans?1:0)}° in coda</p><p class="mute">Dovrete rispondere quando tocca a voi.</p></div>`;return}
   if(out){z.innerHTML=`<div><button class="buzz" disabled>Fuori</button><p class="mute" style="margin-top:22px">Avete già sbagliato: aspettate la prossima canzone.</p></div>`;return}
   z.innerHTML=`<div><button class="buzz" id="bz">PRENOTA</button><p class="mute" style="margin-top:22px">${S.ans?"Un'altra squadra sta rispondendo: potete mettervi in coda.":st==="playing"?"Ascoltate e prenotatevi!":"Chi la sa?"}</p></div>`;
