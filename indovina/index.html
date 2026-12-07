@@ -7,7 +7,7 @@
 <meta name="description" content="Gioco a squadre per serate tra amici: si ascoltano pochi secondi di una canzone e ci si prenota dal telefono per indovinare titolo e cantante.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=8">
 <style>
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px max(4vw,16px);background:var(--violet);color:#fff;position:relative}
 .top::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:var(--rainbow)}
@@ -46,19 +46,27 @@ main{max-width:1240px;margin:0 auto;padding:clamp(22px,3vw,36px) max(4vw,16px) 1
 .prow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:2px dashed var(--line);font-weight:800;font-size:16px}
 .prow b{font-family:var(--D);font-weight:400;font-size:22px;min-width:64px;text-align:center;padding:1px 12px;border-radius:999px;background:#e3faf1;color:#05936d}
 .prow.m b{background:#ffe6ea;color:var(--ko)}.prow.z b{background:#f1ecf7;color:var(--mute)}
-.golden{list-style:none;counter-reset:g;margin:0;padding:0;display:grid;gap:11px}
-.golden li{counter-increment:g;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start;font-size:16px;line-height:1.45}
-.golden li::before{content:counter(g);width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;font-family:var(--D);font-size:17px;display:grid;place-items:center}
-.spec{margin-top:30px;border-radius:28px;background:radial-gradient(circle at 12% 10%,#7b2cbf 0,#3c096c 45%,#240046 100%);color:#fff;padding:24px 24px 18px;position:relative;overflow:hidden;box-shadow:0 10px 0 #12002a}
+.rcard{display:flex;flex-direction:column}
+.golden{list-style:none;counter-reset:g;margin:0;padding:0;display:flex;flex-direction:column;justify-content:space-around;flex:1;gap:8px}
+.golden li{counter-increment:g;display:flex;align-items:center;gap:14px;font-size:17px;line-height:1.35;padding:10px 14px;border-radius:16px;background:color-mix(in srgb,var(--c) 7%,#fff)}
+.golden li::before{content:counter(g);flex:none;width:32px;height:32px;border-radius:50%;background:var(--c);color:#fff;font-family:var(--D);font-size:18px;display:grid;place-items:center}
+.golden b{color:var(--c)}
+.spec{margin-top:24px;border-radius:28px;background:radial-gradient(circle at 10% 0%,#7b2cbf 0,#3c096c 45%,#240046 100%);color:#fff;padding:26px 26px 20px;position:relative;overflow:hidden;box-shadow:0 10px 0 #12002a}
 .spec::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--rainbow)}
-.spechead h3{font-size:32px;color:#fff}.spechead p{opacity:.8;margin:2px 0 16px}
-.spgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.sp{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.14);border-radius:22px;padding:16px 14px;text-align:center;display:grid;align-content:start;justify-items:center}
-.sp svg{width:104px;height:104px;display:block;margin:0 auto 6px}
-.sp strong{font-family:var(--D);font-weight:400;font-size:24px}.sp span{font-size:15px;opacity:.88;line-height:1.4;margin-top:4px}
-.sp .tag{margin-top:10px;font-style:normal;font-size:12px;font-weight:900;padding:3px 10px;border-radius:999px;background:var(--sun);color:var(--ink)}
-.sp:first-child{background:rgba(255,190,11,.14);border-color:rgba(255,190,11,.55)}
-.specnote{text-align:center;opacity:.75;font-size:14px;margin:14px 0 0}
+.spec::after{content:"";position:absolute;width:420px;height:420px;right:-120px;top:-160px;border-radius:50%;background:radial-gradient(circle,rgba(255,190,11,.28),transparent 65%);pointer-events:none}
+.eyebrow.dark{background:rgba(255,255,255,.14);color:var(--sun)}
+.spechead h3{font-size:34px;color:#fff}.spechead p{opacity:.82;margin:4px 0 20px}
+.spgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;position:relative;z-index:1}
+.sp{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.05));border:2px solid rgba(255,255,255,.16);border-radius:24px;padding:30px 16px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;transition:transform .25s,border-color .25s}
+.sp:hover{transform:translateY(-6px);border-color:rgba(255,190,11,.6)}
+.sp .spa svg{width:118px;height:118px;display:block;margin:0 auto 8px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35));animation:float 3.2s ease-in-out infinite}
+.sp:nth-child(2) .spa svg{animation-delay:-.8s}.sp:nth-child(3) .spa svg{animation-delay:-1.6s}.sp:nth-child(4) .spa svg{animation-delay:-2.4s}
+@keyframes float{50%{transform:translateY(-8px) rotate(-3deg)}}
+.sp strong{font-family:var(--D);font-weight:400;font-size:26px;line-height:1.1}.sp span{font-size:15px;opacity:.88;line-height:1.4;margin-top:6px}
+.sp .tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);white-space:nowrap;font-style:normal;font-size:12px;font-weight:900;letter-spacing:.04em;padding:4px 12px;border-radius:999px;background:#fff;color:var(--purple);box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.sp.jok{background:linear-gradient(180deg,rgba(255,190,11,.28),rgba(255,190,11,.08));border-color:rgba(255,190,11,.7)}.sp.jok .tag{background:var(--sun);color:var(--ink)}
+.specnote{text-align:center;opacity:.72;font-size:14px;margin:18px 0 0;position:relative}
+@media(prefers-reduced-motion:reduce){.sp .spa svg{animation:none}}
 .mem{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fbf1f7;border-radius:14px;padding:10px 14px;font-size:15px}
 .mem button{min-height:40px;font-size:14px}
 @media(max-width:1000px){.howrow{grid-template-columns:minmax(0,1fr)}.spgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -285,16 +293,6 @@ main{max-width:1240px;margin:0 auto;padding:clamp(22px,3vw,36px) max(4vw,16px) 1
       <ol class="golden" id="golden"></ol>
     </div>
   </div>
-  <div class="spec">
-    <div class="spechead"><h3>Jolly e sorprese</h3><p>Le carte che cambiano la partita.</p></div>
-    <div class="spgrid">
-      <div class="sp"><div id="artJk"></div><strong>Jolly</strong><span>Uno a partita per squadra. Si gioca tra una canzone e l'altra: la successiva vale doppio, anche negli errori.</span><i class="tag">Lo decidete voi</i></div>
-      <div class="sp"><div id="artDbl"></div><strong>Punti doppi</strong><span>La canzone vale il doppio per tutti, anche negli errori.</span><i class="tag">A sorpresa</i></div>
-      <div class="sp"><div id="artVs"></div><strong>Testa a testa</strong><span>Si estrae un giocatore per squadra: risponde solo lui, senza suggerimenti.</span><i class="tag">A sorpresa</i></div>
-      <div class="sp"><div id="artTb"></div><strong>Spareggio</strong><span>In caso di parità: un secondo di musica, poi due, poi tre. Vince il primo titolo giusto.</span><i class="tag">Solo in parità</i></div>
-    </div>
-    <p class="specnote">Punti doppi e testa a testa li sceglie il gioco: da una a tre volte a partita, mai due di fila.</p>
-  </div>
 </section>
 
 <!-- 2 LA SFIDA -->
@@ -322,6 +320,16 @@ main{max-width:1240px;margin:0 auto;padding:clamp(22px,3vw,36px) max(4vw,16px) 1
       <div class="body" style="gap:0"><div id="pts"></div>
       <p class="note" style="margin-top:12px">Più cantanti: i punti del cantante si dividono tra loro, il punteggio pieno arriva con titolo e tutti i cantanti. Chi completa una risposta a metà prende i punti della parte mancante.</p></div>
     </div>
+  </div>
+  <div class="spec">
+    <div class="spechead"><span class="eyebrow dark">Sempre attivi</span><h3>Jolly e sorprese</h3><p>Le carte che ribaltano la classifica. Raddoppiano anche gli errori.</p></div>
+    <div class="spgrid">
+      <div class="sp jok"><i class="tag">Lo giocate voi</i><div class="spa" id="artJk"></div><strong>Jolly</strong><span>Uno a partita per squadra: raddoppia la canzone successiva.</span></div>
+      <div class="sp"><i class="tag">A sorpresa</i><div class="spa" id="artDbl"></div><strong>Punti doppi</strong><span>La canzone vale doppio per tutte le squadre.</span></div>
+      <div class="sp"><i class="tag">A sorpresa</i><div class="spa" id="artVs"></div><strong>Testa a testa</strong><span>Un giocatore estratto per squadra, senza suggerimenti.</span></div>
+      <div class="sp"><i class="tag">Solo in parità</i><div class="spa" id="artTb"></div><strong>Spareggio</strong><span>Un secondo di musica: vince il primo titolo giusto.</span></div>
+    </div>
+    <p class="specnote">Punti doppi e testa a testa li sceglie il gioco, da una a tre volte a partita.</p>
   </div>
 </section>
 
@@ -441,13 +449,13 @@ main{max-width:1240px;margin:0 auto;padding:clamp(22px,3vw,36px) max(4vw,16px) 1
 </div>
 <audio id="player" preload="auto"></audio>
 
-<script src="songs.js"></script>
-<script src="songs2.js"></script>
-<script src="cover.js"></script>
-<script src="match.js"></script>
-<script src="fx.js"></script>
-<script src="art.js"></script>
-<script src="net.js"></script>
+<script src="songs.js?v=8"></script>
+<script src="songs2.js?v=8"></script>
+<script src="cover.js?v=8"></script>
+<script src="match.js?v=8"></script>
+<script src="fx.js?v=8"></script>
+<script src="art.js?v=8"></script>
+<script src="net.js?v=8"></script>
 <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
@@ -510,13 +518,12 @@ function drawHow(){
   const row=(l,v,c)=>`<div class="prow ${c}"><span>${l}</span><b>${v}</b></div>`;
   $("ptsList").innerHTML=row("Titolo e cantante",sgn(cfg.pts.both),"")+row("Solo titolo",sgn(cfg.pts.title),"")+row("Solo cantante",sgn(cfg.pts.artist),"")+row("Risposta sbagliata",sgn(cfg.pts.wrong),"m")+row("Passo o tempo scaduto","0","z");
   $("golden").innerHTML=[
-    `<b>Chi si prenota risponde</b> entro ${cfg.ans} secondi, a voce o dal telefono.`,
-    `<b>Chi sbaglia o risponde a metà è fuori</b> per quella canzone. Le altre squadre possono prenotarsi e, se serve, chiedere altri ${sec(cfg.more)}.`,
-    `<b>Risposta a metà?</b> Chi completa prende i punti della parte mancante.`,
-    `<b>Non siete sicuri?</b> Passate: zero punti, come quando scade il tempo.`,
-    `<b>Accenti, apostrofi e piccoli errori</b> di battitura non contano.`,
-    `<b>Ogni canzone esce una volta sola</b>, anche tra una serata e l'altra.`
-  ].map(x=>`<li><span>${x}</span></li>`).join("");
+    `<b>Chi si prenota risponde</b> entro ${cfg.ans} secondi`,
+    `<b>Sbagliato o a metà?</b> Si è fuori per quel brano`,
+    `<b>Le altre squadre</b> possono completare e chiedere altri ${sec(cfg.more)}`,
+    `<b>Passare</b> non costa punti`,
+    `<b>Accenti e piccoli errori</b> non contano`
+].map(x=>`<li><span>${x}</span></li>`).join("");
 }
 /* ---------- regole: cursori, scelte, interruttori ---------- */
 function slider(id,key,o){

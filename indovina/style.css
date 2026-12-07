@@ -13,9 +13,17 @@
 *{box-sizing:border-box;min-width:0}
 html{color-scheme:light}
 body{margin:0;color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;min-height:100vh;overflow-x:clip;
-  background:var(--bg) radial-gradient(circle at 12% 18%,#ff006e22 0 3px,transparent 4px) 0 0/120px 120px,
-  radial-gradient(circle at 70% 60%,#3a86ff22 0 3px,transparent 4px) 0 0/140px 140px,
-  radial-gradient(circle at 40% 85%,#ffbe0b33 0 3px,transparent 4px) 0 0/110px 110px}
+  background:radial-gradient(circle at 12% 18%,#ff006e2e 0 3px,transparent 4px) 0 0/120px 120px,
+  radial-gradient(circle at 70% 60%,#3a86ff2e 0 3px,transparent 4px) 0 0/140px 140px,
+  radial-gradient(circle at 40% 85%,#ffbe0b40 0 3px,transparent 4px) 0 0/110px 110px,
+  linear-gradient(160deg,#ffeef7 0%,#f4ecff 45%,#e8f3ff 100%) fixed}
+body::before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;
+  background:radial-gradient(32% 28% at 18% 22%,rgba(255,0,110,.20),transparent 70%),radial-gradient(30% 26% at 84% 16%,rgba(255,190,11,.26),transparent 70%),
+  radial-gradient(34% 30% at 80% 84%,rgba(58,134,255,.20),transparent 70%),radial-gradient(30% 26% at 22% 88%,rgba(6,214,160,.18),transparent 70%),
+  radial-gradient(26% 22% at 50% 50%,rgba(131,56,236,.12),transparent 70%);
+  animation:bgdrift 26s ease-in-out infinite alternate}
+@keyframes bgdrift{to{transform:translate(5%,-4%) rotate(8deg) scale(1.06)}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}}
 h1,h2,h3,.disp{font-family:var(--D);font-weight:400;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:.3px}
 h1{font-size:clamp(36px,5vw,56px)}h2{font-size:clamp(28px,3vw,38px)}h3{font-size:22px}
 p{margin:.4em 0}
