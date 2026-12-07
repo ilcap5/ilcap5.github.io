@@ -20,11 +20,29 @@ main{max-width:1240px;margin:0 auto;padding:clamp(22px,3vw,36px) max(4vw,16px) 1
 .foot{position:fixed;left:0;right:0;bottom:0;background:rgba(255,246,250,.95);backdrop-filter:blur(6px);border-top:2px solid var(--line);padding:12px max(4vw,16px);display:flex;justify-content:space-between;gap:10px;z-index:5}
 .foot .msg{color:var(--ko);font-weight:800;align-self:center}
 /* copertina */
-.hero{display:grid;gap:14px;justify-items:center;text-align:center}
-.hero .cover{width:100%;max-width:1100px;box-shadow:0 26px 60px rgba(60,9,108,.3);border-radius:28px;overflow:hidden;border:6px solid #fff}
-.hero h1{font-size:clamp(48px,8vw,92px);color:var(--pink);text-shadow:4px 4px 0 var(--sun),8px 8px 0 var(--purple);margin-top:8px}
-.hero .sub{font-family:var(--D);font-size:clamp(22px,2.8vw,32px);color:var(--violet)}
-.hero .go{font-size:22px;padding:18px 40px;border-radius:999px}
+.hero{position:fixed;inset:0;z-index:30;background:#1a0b04;overflow:hidden}
+.hero .cover{position:absolute;inset:0}
+.hero .cover svg,.hero .cover img{width:100%;height:100%;display:block;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,4,40,0) 50%,rgba(20,4,40,.7) 74%,rgba(20,4,40,.95) 100%);pointer-events:none}
+.heroTxt{position:absolute;left:0;right:0;bottom:0;z-index:2;display:grid;justify-items:center;gap:6px;text-align:center;padding:0 20px clamp(24px,5vh,56px)}
+.hero h1{font-size:clamp(42px,6.4vw,84px);color:#fff;text-shadow:4px 4px 0 var(--pink),8px 8px 0 var(--purple);line-height:1}
+.hero .sub{font-family:Nunito,sans-serif;font-weight:800;font-size:clamp(16px,1.6vw,20px);color:#ffe9b0;margin:4px 0 12px;letter-spacing:.3px}
+.hero .go{font-size:22px;padding:18px 44px;border-radius:999px;box-shadow:0 6px 0 #9e0045,0 16px 40px rgba(255,0,110,.45)}
+/* pagine */
+.phead{margin-bottom:20px}.phead p{color:var(--mute);margin:4px 0 0;font-size:17px}
+.how .howgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px}
+.hw{position:relative;background:#fff;border-radius:26px;padding:22px 20px 24px;text-align:center;border:3px solid color-mix(in srgb,var(--c) 30%,#fff);box-shadow:0 8px 0 color-mix(in srgb,var(--c) 35%,#fff)}
+.hw .n{position:absolute;top:-18px;left:50%;transform:translateX(-50%);width:38px;height:38px;border-radius:50%;background:var(--c);color:#fff;font-family:var(--D);font-size:21px;display:grid;place-items:center;border:4px solid #fff}
+.hw .ha svg{width:100%;max-width:170px;height:140px;display:block;margin:8px auto 6px}
+.hw h3{font-size:28px;color:var(--c)}.hw p{margin:6px 0 0;font-size:16px;line-height:1.4}
+.ptsbar{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:30px 0 10px}
+.ptsbar span{background:#fff;border:3px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:800}
+.ptsbar b{font-family:var(--D);font-weight:400;font-size:20px;margin-left:6px}
+.ptsbar .p b{color:var(--ok)}.ptsbar .m b{color:var(--ko)}
+.howfoot{text-align:center;color:var(--mute);font-size:16px}
+.surps{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1000px){.how .howgrid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}.surps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.how .howgrid{grid-template-columns:minmax(0,1fr)}.hero h1{text-shadow:2px 2px 0 var(--pink),4px 4px 0 var(--purple)}}
 /* regole */
 .rules{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
 .sec{border-radius:24px;background:#fff;overflow:hidden;box-shadow:0 6px 0 color-mix(in srgb,var(--c) 30%,#fff)}
@@ -57,16 +75,18 @@ main{max-width:1240px;margin:0 auto;padding:clamp(22px,3vw,36px) max(4vw,16px) 1
 .switch{width:60px;height:34px;border-radius:999px;background:#ddd0dc;position:relative;flex:none;transition:background .2s}
 .switch::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
 .on>.switch,.switch.on{background:var(--c)}.on>.switch::after,.switch.on::after{left:30px}
-.ggrp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.ggrp h4{margin:0 0 8px;color:var(--mute);font-size:15px}
-.gl{display:grid;gap:8px}
-.g{word-break:break-word;hyphens:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;color:var(--ink);border:3px solid var(--line);border-radius:14px;padding:10px 12px;font-weight:800;text-align:left;min-height:48px}
-.g span{min-width:0}
+.ggrp{display:grid;gap:20px}
+.gg h4{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:17px;color:var(--ink);font-weight:900}
+.gg h4 i{width:14px;height:14px;border-radius:50%;background:var(--gc)}
+.gg h4 button{margin-left:auto;background:none;color:var(--gc);min-height:34px;padding:2px 8px;font-size:14px;font-weight:900;box-shadow:none}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.g{display:flex;align-items:center;gap:12px;background:#fff;color:var(--ink);border:3px solid var(--line);border-radius:16px;padding:10px 14px;font-weight:800;text-align:left;min-height:56px;font-size:16px;line-height:1.2;hyphens:none;box-shadow:none}
+.g i{width:26px;height:26px;border-radius:50%;border:3px solid var(--line);flex:none;display:grid;place-items:center;font-style:normal;color:#fff;font-size:14px}
+.g span{flex:1;min-width:0}
+.g small{flex:none;background:#f6ecf3;color:var(--mute);font-weight:900;border-radius:999px;padding:2px 9px;font-size:13px}
+.g.on{border-color:var(--gc);background:color-mix(in srgb,var(--gc) 8%,#fff)}.g.on i{background:var(--gc);border-color:var(--gc)}.g.on small{background:var(--gc);color:#fff}
 .typed .row input{min-width:0;flex:1}
 .typed .row button{flex:none}
-.g small{color:var(--mute);font-weight:700}
-.g i{width:26px;height:26px;border-radius:8px;border:3px solid var(--line);flex:none;display:grid;place-items:center;font-style:normal;color:#fff;font-size:14px}
-.g.on{border-color:var(--c)}.g.on i{background:var(--c);border-color:var(--c)}
 .note{font-size:14px;color:var(--mute);background:#fbf1f7;border-radius:12px;padding:10px 12px}
 /* squadre */
 .lobby{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;align-items:start}
@@ -195,9 +215,8 @@ main{max-width:1240px;margin:0 auto;padding:clamp(22px,3vw,36px) max(4vw,16px) 1
 .pod .bar{border-radius:16px 16px 0 0;background:var(--c);color:#fff;font-family:var(--D);font-size:40px;display:grid;place-items:center}
 .pod .pn{font-weight:900;margin-bottom:6px;font-size:17px;color:#fff}
 .rank{max-width:560px;margin:0 auto}.rank div{display:flex;justify-content:space-between;padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.2);font-weight:800}
-@media(max-width:1000px){.ggrp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:900px){.rules,.lobby,.play{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.ggrp{grid-template-columns:minmax(0,1fr)}.deck{grid-template-columns:1fr 1fr}.deck .main-btn{grid-column:1/-1;grid-row:1}}
+@media(max-width:560px){.deck{grid-template-columns:1fr 1fr}.deck .main-btn{grid-column:1/-1;grid-row:1}}
 </style>
 </head>
 <body>
@@ -210,49 +229,72 @@ main{max-width:1240px;margin:0 auto;padding:clamp(22px,3vw,36px) max(4vw,16px) 1
 <!-- 0 COPERTINA -->
 <section data-step="0" class="hero">
   <div class="cover" id="cover"></div>
-  <h1>Indovina la canzone</h1>
-  <p class="sub">Bastano tre note. Chi la canta per primo?</p>
-  <button class="pink go" id="bStart">Prepara la partita</button>
+  <div class="heroTxt">
+    <h1>Indovina la canzone</h1>
+    <p class="sub">Bastano tre note. Chi la canta per primo?</p>
+    <button class="pink go" id="bStart">Comincia la partita</button>
+  </div>
 </section>
 
-<!-- 1 REGOLE -->
-<section data-step="1" class="hidden">
-  <div class="rhead">
-    <h2>Regole della partita</h2>
-    <div class="rtabs" role="tablist">
-      <button role="tab" data-tab="0"><b>1</b><span>La partita<small>Vittoria, durata, ascolto, risposta</small></span></button>
-      <button role="tab" data-tab="1"><b>2</b><span>Musica e punti<small>Canzoni, punteggi, sorprese, generi</small></span></button>
-    </div>
+<!-- 1 COME SI GIOCA -->
+<section data-step="1" class="hidden how">
+  <div class="phead"><h2>Come si gioca</h2><p>Quattro mosse, poi si parte.</p></div>
+  <div class="howgrid">
+    <div class="hw" style="--c:#8338ec"><span class="n">1</span><div class="ha" id="hw1"></div><h3>Ascoltate</h3><p id="hwT1"></p></div>
+    <div class="hw" style="--c:#ff006e"><span class="n">2</span><div class="ha" id="hw2"></div><h3>Prenotatevi</h3><p>Premete il pulsante sul telefono: risponde la squadra più veloce.</p></div>
+    <div class="hw" style="--c:#06b386"><span class="n">3</span><div class="ha" id="hw3"></div><h3>Rispondete</h3><p id="hwT3"></p></div>
+    <div class="hw" style="--c:#e8a400"><span class="n">4</span><div class="ha" id="hw4"></div><h3>Vincete</h3><p id="hwT4"></p></div>
   </div>
-  <div class="rules" data-tab-panel="0">
+  <div class="ptsbar" id="ptsbar"></div>
+  <p class="howfoot"><b>Occhio alle sorprese:</b> punti doppi e testa a testa arrivano quando meno ve lo aspettate.</p>
+</section>
+
+<!-- 2 LA SFIDA -->
+<section data-step="2" class="hidden">
+  <div class="phead"><h2>La sfida</h2><p>Come si vince, quanto dura, quanto vale ogni risposta.</p></div>
+  <div class="rules">
     <div class="sec" style="--c:#ff006e">
       <header><b data-ico="win"></b><div><h3>Come si vince</h3><p>Il tipo di sfida</p></div></header>
       <div class="body"><div class="tiles" id="mode">
-        <button class="tile" data-v="n"><strong>A canzoni</strong><span>Vince chi ha più punti alla fine delle canzoni</span></button>
-        <button class="tile" data-v="pts"><strong>A punteggio</strong><span>Vince la prima squadra che arriva alla quota</span></button>
-        <button class="tile" data-v="free"><strong>Libera</strong><span>Si gioca finché volete, poi chiudete voi</span></button>
+        <button class="tile" data-v="n"><strong>A canzoni</strong><span>Vince chi ha più punti alla fine</span></button>
+        <button class="tile" data-v="pts"><strong>A punteggio</strong><span>Vince chi arriva prima alla quota</span></button>
+        <button class="tile" data-v="free"><strong>Libera</strong><span>Finché volete, poi chiudete voi</span></button>
       </div></div>
     </div>
     <div class="sec" style="--c:#fb5607">
-      <header><b data-ico="len"></b><div><h3 id="lenTitle">Quante canzoni</h3><p>Trascinate il cursore o scegliete un valore classico</p></div></header>
+      <header><b data-ico="len"></b><div><h3 id="lenTitle">Quante canzoni</h3><p>Trascinate il cursore o scegliete un valore</p></div></header>
       <div class="body"><div id="slN"></div><div id="slP"></div><p class="note hidden" id="freeTxt">Nessun limite: la partita finisce quando premete "Termina partita". In caso di parità si va allo spareggio.</p></div>
-    </div>
-    <div class="sec" style="--c:#ffbe0b;--hc:#22113f">
-      <header><b data-ico="ear"></b><div><h3>Ascolto</h3><p>Quanta musica si sente</p></div></header>
-      <div class="body"><div class="sub"><h4>Primo ascolto</h4><div id="slSecs"></div></div><div class="sub"><h4>Ogni volta che chiedete "altri secondi"</h4><div id="slMore"></div></div></div>
     </div>
     <div class="sec" style="--c:#06d6a0;--hc:#22113f">
       <header><b data-ico="time"></b><div><h3>Tempo per rispondere</h3><p>Chi si prenota deve rispondere</p></div></header>
-      <div class="body"><div id="slAns"></div><p class="note">Si risponde a voce o scrivendo dal telefono. Allo scadere vale come errore.</p></div>
+      <div class="body"><div id="slAns"></div><p class="note">A voce o scrivendo dal telefono. Allo scadere vale come errore.</p></div>
+    </div>
+    <div class="sec" style="--c:#3a86ff">
+      <header><b data-ico="pts"></b><div><h3>Punteggi</h3><p>Con + e − li cambiate</p></div></header>
+      <div class="body" style="gap:0"><div id="pts"></div>
+      <p class="note" style="margin-top:12px">Più cantanti: i punti del cantante si dividono tra loro, il punteggio pieno arriva con titolo e tutti i cantanti. Chi completa una risposta a metà prende i punti della parte mancante.</p></div>
+    </div>
+    <div class="sec full" style="--c:#8338ec">
+      <header><b data-ico="gift"></b><div><h3>Sorprese della serata</h3><p>Le inserisce il gioco: da una a tre per partita, mai due di fila</p></div></header>
+      <div class="body surps">
+        <div class="surp"><div class="sa" id="artDbl"></div><div><strong>Punti doppi</strong><span>La canzone vale il doppio, anche negli errori.</span></div></div>
+        <div class="surp"><div class="sa" id="artVs"></div><div><strong>Testa a testa</strong><span>Un giocatore estratto per squadra, senza suggerimenti.</span></div></div>
+        <div class="surp"><div class="sa" id="artTb"></div><div><strong>Spareggio</strong><span>In caso di parità: un secondo di musica, vince il primo titolo giusto.</span></div></div>
+      </div>
     </div>
   </div>
-  <div class="rules hidden" data-tab-panel="1">
+</section>
+
+<!-- 3 LA MUSICA -->
+<section data-step="3" class="hidden">
+  <div class="phead"><h2>La musica</h2><p>Da dove arrivano le canzoni, quanto si ascolta, quali generi.</p></div>
+  <div class="rules">
     <div class="sec" style="--c:#8338ec">
-      <header><b data-ico="src"></b><div><h3>Musica e partenza</h3><p>Da dove arrivano le canzoni</p></div></header>
+      <header><b data-ico="src"></b><div><h3>Da dove arriva</h3><p>Anteprime pronte o la vostra musica</p></div></header>
       <div class="body">
         <div class="tiles" id="src">
-          <button class="tile" data-v="web"><strong>Anteprime online</strong><span>Oltre 370 brani pronti. Partono dal tratto scelto da Apple, spesso il ritornello</span></button>
-          <button class="tile" data-v="files"><strong>La tua musica</strong><span>File MP3 dal PC: partono esattamente dalla prima nota</span></button>
+          <button class="tile" data-v="web"><strong>Anteprime online</strong><span>Oltre 370 brani pronti, spesso dal ritornello</span></button>
+          <button class="tile" data-v="files"><strong>La tua musica</strong><span>MP3 dal PC: partono dalla prima nota</span></button>
         </div>
         <div class="hidden" id="fileBox" style="display:grid;gap:8px">
           <label class="tile on" style="--c:#8338ec;cursor:pointer;text-align:center"><strong>Scegli la cartella con la musica</strong><input type="file" id="folder" webkitdirectory multiple accept="audio/*" class="hidden"></label>
@@ -261,23 +303,12 @@ main{max-width:1240px;margin:0 auto;padding:clamp(22px,3vw,36px) max(4vw,16px) 1
         <div class="sub"><h4>Punto di partenza</h4><div class="presets" id="from" style="--c:#8338ec"><button data-v="0">Dall'inizio</button><button data-v="rnd">Punto a caso</button></div></div>
       </div>
     </div>
-    <div class="sec" style="--c:#3a86ff">
-      <header><b data-ico="pts"></b><div><h3>Punteggi</h3><p>Con + e − li cambiate</p></div></header>
-      <div class="body" style="gap:0"><div id="pts"></div>
-      <p class="note" style="margin-top:12px">Più cantanti: i punti del cantante si dividono tra loro. Con "Mahmood &amp; Blanco", chi nomina solo Mahmood prende metà dei punti del cantante; il punteggio pieno arriva solo con titolo e tutti i cantanti.</p>
-      <p class="note" style="margin-top:8px">Risposta a metà: le altre squadre possono completare e prendono i punti della sola parte mancante.</p></div>
+    <div class="sec" style="--c:#ffbe0b;--hc:#22113f">
+      <header><b data-ico="ear"></b><div><h3>Ascolto</h3><p>Quanta musica si sente</p></div></header>
+      <div class="body"><div class="sub"><h4>Primo ascolto</h4><div id="slSecs"></div></div><div class="sub"><h4>Ogni volta che chiedete "altri secondi"</h4><div id="slMore"></div></div></div>
     </div>
-    <div class="sec" style="--c:#ff006e">
-      <header><b data-ico="gift"></b><div><h3>Sorprese della serata</h3><p>Arrivano a caso, senza avviso</p></div></header>
-      <div class="body">
-        <div class="surp"><div class="sa" id="artDbl"></div><div><strong>Punti doppi</strong><span>La canzone vale il doppio, anche negli errori.</span></div></div>
-        <div class="surp"><div class="sa" id="artVs"></div><div><strong>Testa a testa</strong><span>Si estrae un giocatore per squadra: rispondono solo loro, senza suggerimenti.</span></div></div>
-        <div class="surp"><div class="sa" id="artTb"></div><div><strong>Spareggio "Un secondo solo"</strong><span>In caso di parità: un secondo di musica, vince chi dice per primo il titolo.</span></div></div>
-        <p class="note">Il gioco decide da solo quando: da una a tre sorprese per partita, mai due di fila.</p>
-      </div>
-    </div>
-    <div class="sec" style="--c:#fb5607">
-      <header><b data-ico="gen"></b><div><h3>Generi</h3><p>Le canzoni escono a caso, senza ordine di difficoltà</p></div></header>
+    <div class="sec full" style="--c:#fb5607">
+      <header><b data-ico="gen"></b><div><h3>Generi</h3><p>Le canzoni escono a caso dai generi scelti</p></div></header>
       <div class="body">
         <div class="tog" id="allG" role="switch" tabindex="0"><div><strong>Tutti i generi</strong><br><span id="gCount"></span></div><div class="switch"></div></div>
         <div class="ggrp" id="ggrp"></div>
@@ -286,8 +317,8 @@ main{max-width:1240px;margin:0 auto;padding:clamp(22px,3vw,36px) max(4vw,16px) 1
   </div>
 </section>
 
-<!-- 2 SQUADRE -->
-<section data-step="2" class="hidden">
+<!-- 4 SQUADRE -->
+<section data-step="4" class="hidden">
   <h2 style="margin-bottom:6px">Squadre</h2>
   <p class="mute" style="margin-bottom:18px">Ogni giocatore inquadra il QR, scrive il proprio nome e sceglie la squadra. Il nome della squadra si può cambiare dal telefono o da qui.</p>
   <div class="lobby">
@@ -307,8 +338,8 @@ main{max-width:1240px;margin:0 auto;padding:clamp(22px,3vw,36px) max(4vw,16px) 1
   </div>
 </section>
 
-<!-- 3 PARTITA -->
-<section data-step="3" class="hidden">
+<!-- 5 PARTITA -->
+<section data-step="5" class="hidden">
   <div class="gtop">
     <h2 id="roundInfo">Si comincia</h2>
     <div class="row"><span class="mute small">Stanza <b id="room2"></b></span><button class="ghost" id="bEnd">Termina partita</button></div>
@@ -386,7 +417,8 @@ const sgn=n=>(n>0?"+":"")+fmt(n);
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const COLORS=["#ff006e","#3a86ff","#fb5607","#8338ec","#06b386","#e8a400","#00b4c6","#c2185b"];
 const KEYS=["Q","P","Z","M","X","N","B","Y"];
-const STEPS=["Copertina","Regole","Squadre","Partita","Vincitore"];
+const STEPS=["Copertina","Regole","Sfida","Musica","Squadre","Partita","Vincitore"];
+const GCOL={"Italiana":"#06b386","Internazionale":"#3a86ff","Da ballare e da ridere":"#ff006e"};
 const GROUPS={"Italiana":["Italiana anni 60 e 70","Italiana anni 80","Italiana anni 90","Italiana anni 2000","Italiana di oggi","Rap italiano"],
   "Internazionale":["Pop internazionale","Rock","Rap e hip hop internazionale","Reggaeton e latina"],
   "Da ballare e da ridere":["Dance ed elettronica","Disco e funk","Sigle TV e cartoni"]};
@@ -409,26 +441,29 @@ function go(n){
   step=n;
   document.querySelectorAll("[data-step]").forEach(s=>s.classList.toggle("hidden",+s.dataset.step!==n));
   $("steps").innerHTML=STEPS.map((s,i)=>`<span class="${i===n?"on":i<n?"done":""}">${i+1}. ${s}</span>`).join("");
-  $("foot").classList.toggle("hidden",!(n===1||n===2));
-  $("bFwd").textContent=n===2?"Inizia la partita":"Avanti";
+  $("foot").classList.toggle("hidden",!(n>=1&&n<=4));
+  $("bFwd").textContent=["","Imposta la partita","Avanti: la musica","Avanti: le squadre","Inizia la partita"][n]||"Avanti";
   $("footMsg").textContent="";
-  if(n===2)lobby();
-  if(n===1)setTab(0);
+  if(n===1)drawHow();
+  if(n===4)lobby();
   window.scrollTo(0,0);broadcast();
 }
 $("bStart").onclick=()=>{FX.unlock();go(1)};
-function setTab(n){rtab=n;document.querySelectorAll("[data-tab-panel]").forEach(p=>p.classList.toggle("hidden",+p.dataset.tabPanel!==n));document.querySelectorAll(".rtabs button").forEach(b=>{b.classList.toggle("on",+b.dataset.tab===n);b.setAttribute("aria-selected",+b.dataset.tab===n)});if(step===1)$("bFwd").textContent=n===0?"Avanti: musica e punti":"Avanti: squadre";window.scrollTo(0,0)}
-document.querySelector(".rtabs").onclick=e=>{const b=e.target.closest("button");if(b)setTab(+b.dataset.tab)};
-$("bBack").onclick=()=>{if(step===1&&rtab===1){setTab(0);return}if(step===2){go(1);setTab(1);return}go(step-1)};
+$("bBack").onclick=()=>go(step-1);
 $("bFwd").onclick=()=>{
-  if(step===1&&rtab===0){setTab(1);return}
-  if(step===1){
+  if(step===1||step===2){store.set("cfg4",cfg);go(step+1);return}
+  if(step===3){
     if(cfg.src==="web"&&!cfg.genres.length){$("footMsg").textContent="Scegli almeno un genere";return}
     if(cfg.src==="files"&&!files.length){$("footMsg").textContent="Scegli la cartella con la musica";return}
-    store.set("cfg4",cfg);go(2);
-  }else if(step===2){if(teams.length<2){$("footMsg").textContent="Servono almeno due squadre";return}startGame()}
+    store.set("cfg4",cfg);go(4);
+  }else if(step===4){if(teams.length<2){$("footMsg").textContent="Servono almeno due squadre";return}startGame()}
 };
-
+function drawHow(){
+  $("hwT1").textContent=`Partono ${cfg.secs} second${cfg.secs>1?"i":"o"} di una canzone. Se serve, se ne aggiungono altri.`;
+  $("hwT3").textContent=`Titolo e cantante, a voce o scritti, entro ${cfg.ans} secondi. Valgono anche piccoli errori.`;
+  $("hwT4").textContent={n:`Dopo ${cfg.n} canzoni vince la squadra con più punti.`,pts:`Vince la prima squadra che arriva a ${cfg.target} punti.`,free:"Quando decidete di chiudere, vince chi ha più punti."}[cfg.mode];
+  $("ptsbar").innerHTML=PTS.map(([k,l])=>`<span class="${cfg.pts[k]<0?"m":"p"}">${l}<b>${sgn(cfg.pts[k])}</b></span>`).join("");
+}
 /* ---------- regole: cursori, scelte, interruttori ---------- */
 function slider(id,key,o){
   const el=$(id);
@@ -464,10 +499,14 @@ $("pts").onclick=e=>{const b=e.target.closest("button[data-k]");if(!b)return;cfg
 function drawGenres(){
   const tot=Object.values(SONGS).reduce((a,l)=>a+l.length,0),sel=cfg.genres.reduce((a,g)=>a+SONGS[g].length,0);
   $("gCount").textContent=sel===tot?`${tot} canzoni da tutti i generi`:`${sel} canzoni selezionate su ${tot}`;
-  $("ggrp").innerHTML=Object.entries(GROUPS).map(([h,gs])=>`<div><h4>${h}</h4><div class="gl">${gs.filter(g=>SONGS[g]).map(g=>`<button class="g ${cfg.genres.includes(g)?"on":""}" data-g="${esc(g)}"><span>${esc(g)} <small>${SONGS[g].length}</small></span><i>${cfg.genres.includes(g)?"✓":""}</i></button>`).join("")}</div></div>`).join("");
+  $("ggrp").innerHTML=Object.entries(GROUPS).map(([h,gs])=>{gs=gs.filter(g=>SONGS[g]);const allOn=gs.every(g=>cfg.genres.includes(g));
+    return `<div class="gg" style="--gc:${GCOL[h]}"><h4><i></i>${h}<button data-grp="${esc(h)}">${allOn?"Togli il gruppo":"Tutto il gruppo"}</button></h4><div class="gl">${gs.map(g=>{const on=cfg.genres.includes(g);return `<button class="g ${on?"on":""}" data-g="${esc(g)}" aria-pressed="${on}"><i>${on?"✓":""}</i><span>${esc(g)}</span><small>${SONGS[g].length}</small></button>`}).join("")}</div></div>`}).join("");
   drawAll&&drawAll();
 }
-$("ggrp").onclick=e=>{const g=e.target.closest(".g")?.dataset.g;if(!g)return;cfg.genres=cfg.genres.includes(g)?cfg.genres.filter(x=>x!==g):[...cfg.genres,g];drawGenres()};
+$("ggrp").onclick=e=>{
+  const gr=e.target.closest("[data-grp]")?.dataset.grp;
+  if(gr){const gs=GROUPS[gr].filter(g=>SONGS[g]),allOn=gs.every(g=>cfg.genres.includes(g));cfg.genres=allOn?cfg.genres.filter(g=>!gs.includes(g)):[...new Set([...cfg.genres,...gs])];drawGenres();return}
+  const g=e.target.closest(".g")?.dataset.g;if(!g)return;cfg.genres=cfg.genres.includes(g)?cfg.genres.filter(x=>x!==g):[...cfg.genres,g];drawGenres()};
 $("folder").onchange=e=>{
   files=[...e.target.files].filter(f=>/^audio\//.test(f.type)||/\.(mp3|m4a|wav|ogg|aac|flac)$/i.test(f.name)).map(f=>{
     const base=f.name.replace(/\.[^.]+$/,"").replace(/^\d{1,3}[\s._-]+/,"").replace(/_/g," ");
@@ -522,7 +561,7 @@ function onPhone(m){
   const p=players[m.id];
   if(m.t==="join"){
     let tm=m.team;
-    if(typeof tm==="string"&&tm.startsWith("new:")){if(teams.length>=8||step>=3)return;tm=addTeam(tm.slice(4).trim()||"Squadra "+(teams.length+1)).id}
+    if(typeof tm==="string"&&tm.startsWith("new:")){if(teams.length>=8||step>=5)return;tm=addTeam(tm.slice(4).trim()||"Squadra "+(teams.length+1)).id}
     if(!teams.find(t=>t.id===tm))return;
     players[m.id]={name:String(m.name||"Giocatore").slice(0,20),team:tm};
   }else if(m.t==="rename"&&p){
@@ -530,8 +569,8 @@ function onPhone(m){
   }else if(m.t==="buzz"&&p&&p.team){buzz(p.team,m.id);return}
   else if(m.t==="answer"&&p&&p.team===answering){if(!canAct(p.team,m.id))return;typedAnswer(String(m.title||"").slice(0,80),String(m.artist||"").slice(0,80));return}
   else if(m.t!=="hello")return;
-  if(step===2)drawTeamsEdit();
-  if(step===3)drawBoard();
+  if(step===4)drawTeamsEdit();
+  if(step===5)drawBoard();
   broadcast();
 }
 let bTimer=null;
@@ -540,7 +579,7 @@ function broadcast(){
   bTimer=setTimeout(()=>{
     if(!net||!net.on)return;
     const pt={};for(const[k,v]of Object.entries(players))pt[k]=v.team;
-    net.send("p",{phase:fin?"end":["cover","rules","lobby","game","end"][step],teams:teams.map((t,i)=>({id:t.id,name:t.name,score:t.score,c:col(i),m:members(t.id)})),pt,
+    net.send("p",{phase:fin?"end":["cover","rules","rules","rules","lobby","game","end"][step],teams:teams.map((t,i)=>({id:t.id,name:t.name,score:t.score,c:col(i),m:members(t.id)})),pt,
       round,total:cfg.mode==="n"?cfg.n:0,state:phase,queue,ans:answering?{team:answering,left:Math.max(0,deadline-Date.now())}:null,out:[...out],
       rev:phase==="revealed"&&cur?{t:cur.t,a:cur.a}:null,last,found:found?{t:found.t,a:found.a.size,n:found.arts.length}:null,special:special&&{type:special.type,pick:special.pick||null,teams:special.teams||null},fin},true);
   },60);
@@ -602,7 +641,7 @@ function startGame(){
   $("log").innerHTML="";$("answer").innerHTML="";$("found").innerHTML="";$("disc").classList.remove("rev");$("status").textContent="Pronti?";stageTheme();
   FX.unlock();
   try{audio.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";audio.play().catch(()=>{})}catch(e){}
-  prefetch();go(3);ui();
+  prefetch();go(5);ui();
 }
 function stopAudio(){audio.pause();clearTimeout(tPlay);clearInterval(tTick);$("count").textContent="";$("stage").classList.remove("on")}
 function listen(secs,from){
@@ -772,7 +811,7 @@ async function startTiebreak(ids){
 async function finale(winId){
   stopAudio();clearInterval(tAns);phase="idle";
   const r=[...teams].sort((a,b)=>(b.id===winId)-(a.id===winId)||b.score-a.score);
-  fin={stage:"wait",winner:null};go(4);broadcast();
+  fin={stage:"wait",winner:null};go(6);broadcast();
   const F=$("fin");F.classList.remove("hidden","boom");
   F.innerHTML=`<div class="spot"></div><div style="position:relative"><div class="lines" id="fLines"></div><div class="ask hidden" id="fAsk">E la squadra vincitrice è…</div><div class="win hidden" id="fWin"></div></div>`;
   for(let i=r.length-1;i>=1;i--){
@@ -846,7 +885,7 @@ $("judge").addEventListener("click",e=>{
 });
 $("board").onclick=e=>{const t=e.target.closest(".team");if(t)buzz(t.dataset.t)};
 document.addEventListener("keydown",e=>{
-  if(step!==3||e.target.matches("input,select"))return;
+  if(step!==5||e.target.matches("input,select"))return;
   const k=e.key.toUpperCase();
   if(phase==="answer"){
     if(k==="1"){e.preventDefault();judgeAll();return}
@@ -862,7 +901,9 @@ document.addEventListener("keydown",e=>{
   else if(k==="V"&&!$("bReveal").disabled)$("bReveal").click();
 });
 
-$("cover").innerHTML=coverSVG();
+$("cover").innerHTML=coverSVG();$("cover").querySelector("svg").setAttribute("preserveAspectRatio","xMidYMid slice");
+{const im=new Image();im.onload=()=>{im.alt="Amici che cantano dopo cena";$("cover").replaceChildren(im)};im.src="copertina.jpg"}
+$("hw1").innerHTML=ART.listen();$("hw2").innerHTML=ART.phone();$("hw3").innerHTML=ART.answer();$("hw4").innerHTML=ART.trophy();
 if(location.hash==="#test")window.__T={get cur(){return cur},get found(){return found},noSurprise(){makePlan=()=>({k:0,rounds:new Set(),done:0})}};
 document.querySelectorAll("[data-ico]").forEach(b=>b.innerHTML=ART.icons[b.dataset.ico]);
 $("artDbl").innerHTML=ART.double();$("artVs").innerHTML=ART.versus();$("artTb").innerHTML=ART.stopwatch();

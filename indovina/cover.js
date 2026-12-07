@@ -148,7 +148,7 @@ window.coverSVG = function () {
     return i % 3 ? `<rect x="${x}" y="${y}" width="10" height="5" rx="1.5" fill="${c}" transform="rotate(${(i * 53) % 180} ${x} ${y})" opacity=".9"/>` : `<circle cx="${x}" cy="${y}" r="3.5" fill="${c}"/>`;
   }).join("");
 
-  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Amici in soggiorno dopo cena: tre sul divano abbracciati, due cantano con il microfono, sullo sfondo la tavola apparecchiata">
+  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Giovani amici in soggiorno dopo cena tra vino e dolci: tre sul divano abbracciati, due cantano con il microfono, sullo sfondo la tavola con la torta">
   <defs>
     <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b3f2a"/><stop offset="1" stop-color="#a8653d"/></linearGradient>
     <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a321c"/><stop offset="1" stop-color="#2e170c"/></linearGradient>
@@ -194,7 +194,13 @@ window.coverSVG = function () {
   <path d="M1040,404 L1040,368 C1040,362 1052,362 1052,368 L1052,404 C1060,412 1060,436 1052,440 L1040,440 C1032,436 1032,412 1040,404Z" fill="#1f4a2c"/><rect x="1035" y="412" width="22" height="16" fill="#efe3c4"/>
   ${[[930, 432], [1092, 434]].map(([x, y]) => `<rect x="${x - 3}" y="${y - 34}" width="6" height="34" fill="#f8f2df"/><ellipse cx="${x}" cy="${y - 40}" rx="3.5" ry="7" fill="#ffcc4d" class="tw"/><circle cx="${x}" cy="${y - 40}" r="16" fill="#ffcc4d" opacity=".25"/>`).join("")}
   ${wine(900, 438, 1, .3)}${wine(1070, 438, 1, .6)}${wine(1180, 436, 1, 0)}
-  <path d="M960,432 c8,-10 20,-4 16,4 c10,2 4,12 -6,8 c-6,6 -16,0 -10,-6z" fill="#fff" opacity=".9"/>
+  <ellipse cx="968" cy="434" rx="44" ry="9" fill="#e6e1d6"/><rect x="966" y="420" width="4" height="14" fill="#b9bcc2"/>
+  <path d="M932,430 L932,398 Q968,390 1004,398 L1004,430 Q968,438 932,430Z" fill="#f3d3a6"/>
+  <path d="M932,410 Q968,402 1004,410 L1004,416 Q968,408 932,416Z" fill="#7a3b1e"/>
+  <path d="M932,398 Q968,390 1004,398 Q968,406 932,398Z" fill="#fff4e6"/>
+  <path d="M984,394 L1004,398 L1004,430 L984,426Z" fill="#c9a074"/><path d="M984,410 L1004,410 L1004,416 L984,416Z" fill="#5a2a14"/>
+  ${[944,958,972].map(x=>`<circle cx="${x}" cy="396" r="4.5" fill="#d62839"/><path d="M${x},391 l2,-3" stroke="#3a7d2c" stroke-width="2"/>`).join("")}
+  <g transform="translate(1016,436)"><ellipse rx="16" ry="4" fill="#e6e1d6"/><path d="M-10,-2 L8,-2 L8,-14 Z" fill="#f3d3a6"/><path d="M-10,-2 L8,-14 L8,-10 L-4,-2Z" fill="#7a3b1e" opacity=".7"/></g>
   <ellipse cx="1112" cy="420" rx="22" ry="8" fill="#c48a3e"/><path d="M1094,418 q18,-14 36,0" fill="#e0b46a"/>
   </g>
   <!-- divano -->
@@ -209,9 +215,12 @@ window.coverSVG = function () {
   <!-- tavolino -->
   <path d="M190,604 L520,604 L540,626 L170,626Z" fill="#6b3f22"/><rect x="170" y="626" width="370" height="12" fill="#4a2a17"/>
   <rect x="186" y="638" width="10" height="36" fill="#4a2a17"/><rect x="514" y="638" width="10" height="36" fill="#4a2a17"/>
-  <ellipse cx="270" cy="606" rx="34" ry="10" fill="#e9e2d0"/><path d="M244,604 q8,-12 16,-2 q8,-10 14,0 q8,-10 16,2" fill="#e8b24a"/>
+  <rect x="206" y="592" width="62" height="18" rx="4" fill="#f1ece0"/><rect x="210" y="590" width="54" height="10" rx="2" fill="#7a4a2a"/><rect x="210" y="590" width="54" height="3" fill="#5a3218"/>
+  ${[220,236,252].map(x=>`<rect x="${x-4}" y="592" width="8" height="6" fill="#efe1c2"/>`).join("")}
+  <ellipse cx="296" cy="608" rx="24" ry="7" fill="#e9e2d0"/>${[[284,600,"#f2c14e"],[296,598,"#c24d6b"],[308,600,"#8a5a3a"],[290,594,"#f7e1b5"],[302,593,"#e88aa0"]].map(([x,y,c])=>`<ellipse cx="${x}" cy="${y}" rx="6" ry="4.5" fill="${c}"/>`).join("")}
+  <g transform="translate(436,612)"><path d="M-8,0 L-8,-44 C-8,-50 -4,-54 -3,-62 L-3,-74 L3,-74 L3,-62 C4,-54 8,-50 8,-44 L8,0Z" fill="#5a1020"/><rect x="-8" y="-34" width="16" height="16" fill="#efe3c4"/><rect x="-3" y="-78" width="6" height="6" fill="#c9a24a"/><path d="M-5,-44 L-5,-8" stroke="#fff" stroke-opacity=".25" stroke-width="2"/></g>
   ${wine(330, 612, .9, .4)}${wine(470, 612, .9, .2)}
-  <g transform="translate(392,606) rotate(-8)"><rect x="-18" y="-10" width="36" height="20" rx="4" fill="#111"/><circle cx="0" cy="0" r="6" fill="#ff4f3b"/></g>
+  <g transform="translate(386,616) rotate(-8)"><rect x="-18" y="-10" width="36" height="20" rx="4" fill="#111"/><circle cx="0" cy="0" r="6" fill="#ff4f3b"/></g>
   <path d="M650,0 L560,700 L1000,700 L910,0Z" fill="url(#beam)" opacity=".75" filter="url(#bk)" style="mix-blend-mode:screen"/>
   <g filter="url(#sh)">${singers}</g>
   ${[[60,640,38,"#ffbe0b"],[150,690,26,"#ff006e"],[1140,620,44,"#3a86ff"],[1060,690,30,"#06d6a0"],[600,40,30,"#ffbe0b"],[980,30,24,"#ff006e"]].map(([x,y,r,c])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity=".45" filter="url(#bk)"/>`).join("")}
