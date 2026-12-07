@@ -1,15 +1,20 @@
-// Confronto tollerante tra la risposta scritta e il brano: accetta piccoli errori di battitura,
-// accenti mancanti, articoli e parti tra parentesi.
+// Confronto tollerante tra risposta scritta e brano.
+// - accetta errori di battitura (circa una lettera sbagliata ogni quattro), accenti, articoli, parti tra parentesi
+// - accetta titoli scritti a metà se si riconosce la maggior parte delle parole
+// - gestisce i brani con più cantanti: dice quali sono stati indovinati
 (function () {
   const ART = /^(il|lo|la|i|gli|le|l|un|una|uno|the|a|an|el|los|las)\s+/;
-  function clean(s, isTitle) {
-    s = String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
-    s = s.replace(/[\(\[].*?[\)\]]/g, " ");
-    if (isTitle) s = s.replace(/\s-\s.*$/, "");
-    s = s.replace(/\b(feat|ft|featuring)\b.*$/, "").replace(/&/g, " e ").replace(/'/g, " ");
-    s = s.replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
-    return s.replace(ART, "").replace(/ /g, "");
+  // nomi di gruppo che contengono "&" o "," ma sono un solo artista
+  const ONE = ["earth, wind & fire", "simon & garfunkel", "hall & oates", "kool & the gang", "mumford & sons", "florence + the machine", "sly & the family stone", "crosby, stills & nash"];
+  function base(s) {
+    return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+      .replace(/[\(\[].*?[\)\]]/g, " ").replace(/&/g, " e ").replace(/'/g, " ").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
   }
+  const squash = (s, isTitle) => {
+    let b = base(isTitle ? String(s || "").replace(/\s-\s.*$/, "") : s);
+    b = b.replace(/\b(feat|ft|featuring)\b.*$/, "").trim();
+    return b.replace(ART, "").replace(/ /g, "");
+  };
   function lev(a, b) {
     const m = a.length, n = b.length; if (!m) return n; if (!n) return m;
     let prev = Array.from({ length: n + 1 }, (_, j) => j);
@@ -20,27 +25,54 @@
     }
     return prev[n];
   }
+  const tol = len => len <= 3 ? 0 : len <= 5 ? 1 : Math.max(2, Math.floor(len * .25));
   function close(ans, real) {
     if (!ans || !real) return false;
     if (ans === real) return true;
-    if (ans.length >= 4 && real.includes(ans) && ans.length / real.length >= .55) return true;
-    if (real.length >= 4 && ans.includes(real)) return true;
-    const tol = real.length <= 4 ? 0 : real.length <= 8 ? 1 : real.length <= 14 ? 2 : 3;
-    return lev(ans, real) <= tol;
+    if (lev(ans, real) <= tol(real.length)) return true;
+    // scritto a metà o con parole in più
+    if (ans.length >= 5 && real.startsWith(ans.slice(0, Math.max(5, Math.floor(real.length * .7)))) && ans.length >= real.length * .7) return true;
+    if (real.length >= 5 && ans.includes(real)) return true;
+    return false;
   }
-  function artistOk(ans, real) {
-    const a = clean(ans);
-    if (!a) return false;
-    if (close(a, clean(real))) return true;
-    const parts = String(real).split(/\s*(?:&|,|\bx\b|\be\b|\band\b|\bfeat\.?|\bft\.?)\s*/i).map(p => clean(p)).filter(p => p.length > 1);
-    if (parts.some(p => close(a, p) || a.includes(p))) return true;
+  // confronto parola per parola: basta riconoscere i 2/3 delle parole significative
+  function wordsClose(ans, real) {
+    const rw = base(real).split(" ").filter(w => w.length > 2), aw = base(ans).split(" ").filter(w => w.length > 1);
+    if (rw.length < 2 || !aw.length) return false;
+    const hit = rw.filter(w => aw.some(a => lev(a, w) <= tol(w.length))).length;
+    return hit / rw.length >= .67;
+  }
+  function titleOk(ans, real) {
+    const a = squash(ans, true), r = squash(real, true);
+    return close(a, r) || wordsClose(String(ans).replace(/\s-\s.*$/, ""), String(real).replace(/\s-\s.*$/, "").replace(/[\(\[].*?[\)\]]/g, ""));
+  }
+  function splitArtists(a) {
+    const s = String(a || "").trim();
+    if (!s) return [];
+    if (ONE.includes(s.toLowerCase())) return [s];
+    return s.split(/\s*&\s*|\s*,\s*|\s+feat\.?\s+|\s+ft\.?\s+|\s+x\s+|\s+\+\s+/i).map(x => x.trim()).filter(Boolean);
+  }
+  function oneArtistOk(chunk, artist) {
+    const c = squash(chunk), r = squash(artist);
+    if (!c) return false;
+    if (close(c, r)) return true;
     // basta il cognome o il nome d'arte (parola di almeno 4 lettere)
-    const words = String(real).split(/[\s&,.]+/).map(w => clean(w)).filter(w => w.length >= 4);
-    return words.some(w => close(a, w));
+    const words = base(artist).split(" ").filter(w => w.length >= 4);
+    const cw = base(chunk).split(" ");
+    return words.some(w => cw.some(x => x.length >= 3 && lev(x, w) <= tol(w.length)));
   }
+  // quali cantanti (indici) sono stati nominati nella risposta
+  function artistsHit(ans, artists) {
+    if (!String(ans || "").trim()) return [];
+    const chunks = String(ans).split(/\s*&\s*|\s*,\s*|\s+e\s+|\s+and\s+|\s+feat\.?\s+|\s+x\s+|\s+\+\s+|\s+con\s+/i).filter(Boolean);
+    chunks.push(ans);
+    return artists.map((a, i) => chunks.some(c => oneArtistOk(c, a)) ? i : -1).filter(i => i >= 0);
+  }
+  window.Match = { splitArtists, titleOk, artistsHit };
+  // compatibilità: verdetto semplice
   window.judgeAnswer = function (t, a, realT, realA) {
-    const okT = close(clean(t, true), clean(realT, true));
-    const okA = !!realA && artistOk(a, realA);
-    return okT && okA ? "both" : okT ? "title" : okA ? "artist" : "wrong";
+    const okT = titleOk(t, realT), arts = splitArtists(realA), hit = artistsHit(a, arts);
+    const okA = arts.length && hit.length === arts.length;
+    return okT && okA ? "both" : okT ? "title" : hit.length ? "artist" : "wrong";
   };
 })();

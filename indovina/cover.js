@@ -156,8 +156,14 @@ window.coverSVG = function () {
     <radialGradient id="lamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd890" stop-opacity=".75"/><stop offset="1" stop-color="#ffd890" stop-opacity="0"/></radialGradient>
     <radialGradient id="vig" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1a0b04" stop-opacity=".55"/></radialGradient>
     <linearGradient id="sofa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6f6c"/><stop offset="1" stop-color="#1f4c4a"/></linearGradient>
+    <filter id="dof" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.8"/></filter>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#1a0b04" flood-opacity=".45"/></filter>
+    <filter id="bk" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2c4" stop-opacity=".55"/><stop offset="1" stop-color="#fff2c4" stop-opacity="0"/></linearGradient>
+    <linearGradient id="grade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a3c" stop-opacity=".22"/><stop offset=".55" stop-color="#ff006e" stop-opacity=".06"/><stop offset="1" stop-color="#3a0ca3" stop-opacity=".28"/></linearGradient>
   </defs>
   <style>.tw{animation:tw 2s ease-in-out infinite alternate}@keyframes tw{to{opacity:.55}}@media (prefers-reduced-motion:reduce){.tw{animation:none}}</style>
+  <g filter="url(#dof)">
   <rect width="${W}" height="${H}" fill="url(#wall)"/>
   <rect y="470" width="${W}" height="16" fill="#3d2214"/>
   <rect y="486" width="${W}" height="${H - 486}" fill="url(#floor)"/>
@@ -190,6 +196,7 @@ window.coverSVG = function () {
   ${wine(900, 438, 1, .3)}${wine(1070, 438, 1, .6)}${wine(1180, 436, 1, 0)}
   <path d="M960,432 c8,-10 20,-4 16,4 c10,2 4,12 -6,8 c-6,6 -16,0 -10,-6z" fill="#fff" opacity=".9"/>
   <ellipse cx="1112" cy="420" rx="22" ry="8" fill="#c48a3e"/><path d="M1094,418 q18,-14 36,0" fill="#e0b46a"/>
+  </g>
   <!-- divano -->
   <ellipse cx="360" cy="640" rx="330" ry="46" fill="#7a2f2f" opacity=".55"/>
   <rect x="96" y="356" width="530" height="132" rx="26" fill="url(#sofa)"/>
@@ -198,14 +205,17 @@ window.coverSVG = function () {
   <rect x="104" y="458" width="514" height="30" rx="14" fill="#2f6f6c"/>
   <rect x="66" y="410" width="62" height="140" rx="24" fill="#2a6461"/><rect x="594" y="410" width="62" height="140" rx="24" fill="#2a6461"/>
   <rect x="96" y="546" width="12" height="18" fill="#2b1a10"/><rect x="614" y="546" width="12" height="18" fill="#2b1a10"/>
-  ${sofaPeople}
+  <g filter="url(#sh)">${sofaPeople}</g>
   <!-- tavolino -->
   <path d="M190,604 L520,604 L540,626 L170,626Z" fill="#6b3f22"/><rect x="170" y="626" width="370" height="12" fill="#4a2a17"/>
   <rect x="186" y="638" width="10" height="36" fill="#4a2a17"/><rect x="514" y="638" width="10" height="36" fill="#4a2a17"/>
   <ellipse cx="270" cy="606" rx="34" ry="10" fill="#e9e2d0"/><path d="M244,604 q8,-12 16,-2 q8,-10 14,0 q8,-10 16,2" fill="#e8b24a"/>
   ${wine(330, 612, .9, .4)}${wine(470, 612, .9, .2)}
   <g transform="translate(392,606) rotate(-8)"><rect x="-18" y="-10" width="36" height="20" rx="4" fill="#111"/><circle cx="0" cy="0" r="6" fill="#ff4f3b"/></g>
-  ${singers}
+  <path d="M650,0 L560,700 L1000,700 L910,0Z" fill="url(#beam)" opacity=".75" filter="url(#bk)" style="mix-blend-mode:screen"/>
+  <g filter="url(#sh)">${singers}</g>
+  ${[[60,640,38,"#ffbe0b"],[150,690,26,"#ff006e"],[1140,620,44,"#3a86ff"],[1060,690,30,"#06d6a0"],[600,40,30,"#ffbe0b"],[980,30,24,"#ff006e"]].map(([x,y,r,c])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity=".45" filter="url(#bk)"/>`).join("")}
+  <rect width="${W}" height="${H}" fill="url(#grade)" style="mix-blend-mode:soft-light"/>
   <rect width="${W}" height="${H}" fill="url(#vig)"/>
   ${conf}
   </svg>`;

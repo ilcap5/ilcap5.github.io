@@ -87,7 +87,7 @@ label{font-weight:800;display:block;margin-bottom:6px}
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const fmt=n=>(Math.round(n*10)/10).toLocaleString("it-IT");
+const fmt=n=>(Math.round(n*100)/100).toLocaleString("it-IT");
 const store={get(k,d){try{const v=localStorage.getItem("idcp_"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("idcp_"+k,JSON.stringify(v))}catch(e){}}};
 const qs=new URLSearchParams(location.search);
 let room=(qs.get("r")||"").toUpperCase(),broker=+(qs.get("b")||0)||0;
@@ -149,7 +149,9 @@ function zone(t){
   const inTb=sp&&sp.type==="tb"?sp.teams.includes(t.id):true;
   const h2hMe=sp&&sp.type==="h2h"&&sp.pick&&sp.pick[t.id];
   const blocked=h2hMe&&h2hMe.id!==me;
-  const miss=S.found&&(S.found.t!==S.found.a)?`<div class="miss">${S.found.t?"Manca il cantante":"Manca il titolo"}: potete completare!</div>`:"";
+  const F=S.found,anyF=F&&(F.t||F.a>0),doneF=F&&F.t&&F.a>=F.n;
+  const missL=[];if(F&&!F.t)missL.push("il titolo");if(F&&F.a<F.n)missL.push(F.n>1?`${F.n-F.a} cantant${F.n-F.a>1?"i":"e"} su ${F.n}`:"il cantante");
+  const miss=anyF&&!doneF&&!(sp&&sp.type==="tb")?`<div class="miss">Manca ${missL.join(" e ")}: potete completare!</div>`:"";
   if(st==="revealed"&&S.rev){
     const L=S.last&&S.last.team===t.id?S.last:null;
     z.innerHTML=`<div class="ans">${badge}<p class="mute">La canzone era</p><div class="t">${esc(S.rev.t)}</div><div class="a">${esc(S.rev.a)}</div>${L?`<div class="verdict ${L.kind}">${esc(L.lbl)} ${L.pts>0?"+":""}${fmt(L.pts)}</div>`:""}</div>`;return}
@@ -161,11 +163,11 @@ function zone(t){
     const tick=()=>{const l=Math.max(0,Math.ceil((ansDeadline-Date.now())/1000));const c=$("cd");if(c)c.textContent=l};
     if(answerFor===S.round+":"+t.id+":"+S.out.length&&$("cd")){tick();ansTimer=setInterval(tick,250);return}
     answerFor=S.round+":"+t.id+":"+S.out.length;
-    const onlyT=S.found&&S.found.a&&!S.found.t,onlyA=S.found&&S.found.t&&!S.found.a,isTb=sp&&sp.type==="tb";
+    const isTb=sp&&sp.type==="tb",needT=!F||!F.t,needA=!isTb&&(!F||F.a<F.n);
     z.innerHTML=`<form class="aform" id="aform">${badge}<div class="msg">Tocca a ${h2hMe?"te":"voi"}!</div><div class="big" id="cd"></div>
       <p class="mute" style="margin:0">Rispondete a voce oppure scrivete qui</p>
-      ${onlyA?"":`<input id="fT" placeholder="Titolo" autocomplete="off">`}
-      ${onlyT||isTb?"":`<input id="fA" placeholder="Cantante" autocomplete="off">`}
+      ${needT?`<input id="fT" placeholder="Titolo" autocomplete="off">`:""}
+      ${needA?`<input id="fA" placeholder="${F&&F.n>1?"Cantanti (anche più di uno)":"Cantante"}" autocomplete="off">`:""}
       <button class="pink" id="fSend" type="submit">Invia risposta</button></form>`;
     $("aform").onsubmit=e=>{e.preventDefault();const T=($("fT")?.value||"").trim(),A=($("fA")?.value||"").trim();if(!T&&!A)return;net.send("h",{t:"answer",id:me,title:T,artist:A});$("fSend").disabled=true;$("fSend").textContent="Risposta inviata"};
     tick();ansTimer=setInterval(tick,250);
