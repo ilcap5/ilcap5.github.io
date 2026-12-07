@@ -40,7 +40,7 @@
     const rw = base(real).split(" ").filter(w => w.length > 2), aw = base(ans).split(" ").filter(w => w.length > 1);
     if (rw.length < 2 || !aw.length) return false;
     const hit = rw.filter(w => aw.some(a => lev(a, w) <= tol(w.length))).length;
-    return hit / rw.length >= .67;
+    return hit / rw.length >= .66;
   }
   function titleOk(ans, real) {
     const a = squash(ans, true), r = squash(real, true);
@@ -52,10 +52,17 @@
     if (ONE.includes(s.toLowerCase())) return [s];
     return s.split(/\s*&\s*|\s*,\s*|\s+feat\.?\s+|\s+ft\.?\s+|\s+x\s+|\s+\+\s+/i).map(x => x.trim()).filter(Boolean);
   }
+  // nomi d'arte con forme alternative (si accettano tutte)
+  const ALIAS = { "gue": ["gue pequeno", "guepequeno"], "jax": ["j ax"], "the weeknd": ["weeknd"], "maneskin": ["i maneskin"], "883": ["max pezzali", "883 max pezzali"], "pooh": ["i pooh"] };
   function oneArtistOk(chunk, artist) {
     const c = squash(chunk), r = squash(artist);
     if (!c) return false;
     if (close(c, r)) return true;
+    const ra = base(artist).replace(ART, ""), ca = base(chunk).replace(ART, "");
+    if ((ALIAS[ra] || []).some(x => close(c, x.replace(/ /g, "")))) return true;
+    // tutte le parole del nome vero compaiono nella risposta (anche con parole in più: "gue pequeno" per "Guè")
+    const rw = ra.split(" ").filter(Boolean), cwa = ca.split(" ");
+    if (rw.length && rw.every(w => cwa.some(x => w.length <= 3 ? x === w : lev(x, w) <= tol(w.length)))) return true;
     // basta il cognome o il nome d'arte (parola di almeno 4 lettere)
     const words = base(artist).split(" ").filter(w => w.length >= 4);
     const cw = base(chunk).split(" ");

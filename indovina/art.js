@@ -69,6 +69,16 @@ window.ART = (function () {
     <rect x="74" y="96" width="70" height="16" rx="8" fill="${P.orange}"/><text x="158" y="110" font-family="Lilita One,Impact,sans-serif" font-size="18" fill="${P.ink}">+1</text>
     <circle cx="200" cy="168" r="26" fill="${P.sun}" stroke="#fff" stroke-width="5"/><text x="200" y="177" text-anchor="middle" font-family="Lilita One,Impact,sans-serif" font-size="24" fill="${P.ink}">+2</text>`, "art-badge");
 
+  const joker = () => sv("0 0 220 220", `
+    ${Array.from({ length: 12 }, (_, i) => `<path d="M110,110 L${110 + Math.cos(i * Math.PI / 6) * 108},${110 + Math.sin(i * Math.PI / 6) * 108} L${110 + Math.cos((i + .45) * Math.PI / 6) * 108},${110 + Math.sin((i + .45) * Math.PI / 6) * 108}Z" fill="${[P.sun, P.pink, P.purple][i % 3]}" opacity=".28"/>`).join("")}
+    <g transform="rotate(-10 110 110)"><rect x="58" y="34" width="104" height="150" rx="14" fill="${P.ink}" opacity=".35" transform="translate(6 8)"/>
+    <rect x="58" y="34" width="104" height="150" rx="14" fill="#fff" stroke="${P.ink}" stroke-width="5"/>
+    <rect x="68" y="44" width="84" height="130" rx="9" fill="none" stroke="${P.pink}" stroke-width="3" stroke-dasharray="6 5"/>
+    <text x="72" y="70" font-family="Lilita One,Impact,sans-serif" font-size="24" fill="${P.pink}">J</text>
+    <text x="148" y="166" text-anchor="end" font-family="Lilita One,Impact,sans-serif" font-size="24" fill="${P.pink}" transform="rotate(180 141 158)">J</text>
+    <path d="M110,82 l9,19 21,3 -15,14 4,21 -19,-10 -19,10 4,-21 -15,-14 21,-3z" fill="${P.sun}" stroke="${P.ink}" stroke-width="4" stroke-linejoin="round"/>
+    <text x="110" y="160" text-anchor="middle" font-family="Lilita One,Impact,sans-serif" font-size="22" fill="${P.purple}">×2</text></g>`, "art-badge");
+
   // icone delle sezioni delle regole (tratto bianco su fondo colorato)
   const I = (d) => sv("0 0 24 24", `<g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}</g>`, "ico");
   const icons = {
@@ -80,7 +90,9 @@ window.ART = (function () {
     pts: I(`<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>`),
     gen: I(`<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>`),
     mus: I(`<path d="M4 15a8 8 0 0 1 16 0"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/>`),
+    rule: I(`<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>`),
+    joker: I(`<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 8l1.2 2.5 2.8.4-2 2 .5 2.7L12 14.3l-2.5 1.3.5-2.7-2-2 2.8-.4z"/>`),
     gift: I(`<rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M12 9v12M3 13h18M12 9c-2-5-7-5-7-2s5 2 7 2c2 0 7 1 7-2s-5-3-7 2"/>`)
   };
-  return { trophy, double, versus, stopwatch, listen, phone, answer, icons };
+  return { trophy, double, versus, stopwatch, listen, phone, answer, joker, icons };
 })();

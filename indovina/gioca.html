@@ -34,7 +34,13 @@ body{display:flex;flex-direction:column;min-height:100dvh}
 .net{font-size:13px;color:var(--mute);text-align:center}
 label{font-weight:800;display:block;margin-bottom:6px}
 .aform{display:grid;gap:10px;width:100%;text-align:center}.aform .big{font-size:64px}
-.verdict{display:inline-block;margin-top:14px;padding:8px 18px;border-radius:999px;font-weight:800;color:#fff}.verdict.good{background:var(--ok)}.verdict.bad{background:var(--ko)}.verdict.half{background:var(--orange)}.verdict.pass{background:#6b5b95}
+.verdict{display:inline-block;margin-top:14px;padding:8px 18px;border-radius:999px;font-weight:800;color:#fff}.verdict.good{background:var(--ok)}.verdict.bad{background:var(--ko)}.verdict.half{background:var(--orange)}
+.jwrap{margin-top:22px;display:grid;gap:6px;justify-items:center}
+.jbtn{width:100%;max-width:340px;background:#fff;color:var(--ink);border:3px dashed var(--sun);border-radius:18px;font-size:17px;box-shadow:none}
+.jbtn.on{background:var(--sun);border-style:solid;animation:jp 1s ease-in-out infinite alternate}@keyframes jp{to{box-shadow:0 0 0 6px rgba(255,190,11,.3)}}
+.jolly{display:inline-block;padding:6px 14px;border-radius:999px;font-weight:800;font-size:14px;background:#fff3cc;color:var(--ink)}
+.jolly.live{background:var(--pink);color:#fff}.jolly.used{background:#eee;color:#888}
+.morep{margin-top:14px;width:100%;max-width:340px}.verdict.pass{background:#6b5b95}
 .badge{display:inline-block;padding:4px 14px;border-radius:999px;font-family:var(--D);font-size:18px;margin-bottom:12px;color:#fff}
 .badge.double{background:var(--sun);color:var(--ink)}.badge.h2h{background:var(--blue)}.badge.tb{background:var(--ko)}
 .miss{display:inline-block;margin-top:10px;padding:6px 14px;border-radius:999px;background:#fff3cc;font-weight:800}
@@ -132,6 +138,16 @@ $("bSwitch").onclick=()=>{switching=true;pick=null;render()};
 $("bRename").onclick=()=>{$("renameRow").classList.toggle("hidden");$("rnInput").value=myTeam()?.name||"";$("rnInput").focus()};
 $("bRnOk").onclick=()=>{const n=$("rnInput").value.trim();if(n)net.send("h",{t:"rename",id:me,name:n});$("renameRow").classList.add("hidden")};
 
+function jollyBlock(t,compact){
+  if(!S.jolly)return"";
+  const v=S.jolly[t.id]||0,live=(S.jollyOn||[]).includes(t.id);
+  if(live)return`<div class="jwrap"><span class="jolly live">Jolly in gioco: questa canzone vale doppio</span></div>`;
+  if(compact)return v===1?`<div class="jwrap"><span class="jolly">Jolly pronto per la prossima</span></div>`:"";
+  if(v===2)return`<div class="jwrap"><span class="jolly used">Jolly già usato</span></div>`;
+  if(S.jw)return`<div class="jwrap"><button class="jbtn ${v?"on":""}" id="bJolly">${v?"Jolly pronto · tocca per annullare":"Gioca il jolly sulla prossima canzone"}</button><p class="mute small" style="margin:0">Raddoppia i punti della prossima canzone, anche gli errori. Uno a partita.</p></div>`;
+  return`<div class="jwrap"><span class="jolly">${v?"Jolly pronto per la prossima canzone":"Jolly disponibile tra una canzone e l'altra"}</span></div>`;
+}
+function bindJolly(){const b=$("bJolly");if(b)b.onclick=()=>{net.send("h",{t:"jolly",id:me});b.disabled=true}}
 function zone(t){
   clearInterval(ansTimer);
   const z=$("zone"),sp=S.special;
@@ -154,9 +170,9 @@ function zone(t){
   const miss=anyF&&!doneF&&!(sp&&sp.type==="tb")?`<div class="miss">Manca ${missL.join(" e ")}: potete completare!</div>`:"";
   if(st==="revealed"&&S.rev){
     const L=S.last&&S.last.team===t.id?S.last:null;
-    z.innerHTML=`<div class="ans">${badge}<p class="mute">La canzone era</p><div class="t">${esc(S.rev.t)}</div><div class="a">${esc(S.rev.a)}</div>${L?`<div class="verdict ${L.kind}">${esc(L.lbl)} ${L.pts>0?"+":""}${fmt(L.pts)}</div>`:""}</div>`;return}
+    z.innerHTML=`<div class="ans">${badge}<p class="mute">La canzone era</p><div class="t">${esc(S.rev.t)}</div><div class="a">${esc(S.rev.a)}</div>${L?`<div class="verdict ${L.kind}">${esc(L.lbl)} ${L.pts>0?"+":""}${fmt(L.pts)}</div>`:""}${jollyBlock(t)}</div>`;bindJolly();return}
   if(st==="loading"){z.innerHTML=`<div>${badge}<div class="msg">Arriva la canzone…</div></div>`;return}
-  if(st==="idle"||!S.round){z.innerHTML=`<div>${badge}<div class="msg">${sp&&sp.type==="tb"?"Spareggio in arrivo!":"Preparatevi…"}</div></div>`;return}
+  if(st==="idle"||!S.round){z.innerHTML=`<div>${badge}<div class="msg">${sp&&sp.type==="tb"?"Spareggio in arrivo!":"Preparatevi…"}</div>${sp&&sp.type==="tb"?"":jollyBlock(t)}</div>`;bindJolly();return}
   if(!inTb){z.innerHTML=`<div>${badge}<div class="msg">Spareggio tra ${sp.teams.map(id=>esc(S.teams.find(x=>x.id===id)?.name)).join(" e ")}</div><p class="mute">Voi fate il tifo!</p></div>`;return}
   if(mine){
     if(blocked){z.innerHTML=`<div>${badge}<div class="msg">Risponde ${esc(h2hMe.name)}</div><p class="mute">Testa a testa: vietato suggerire!</p></div>`;return}
@@ -180,10 +196,12 @@ function zone(t){
   }
   answerFor=null;
   if(qpos>=0){z.innerHTML=`<div>${badge}<button class="buzz mine" disabled>Prenotati</button><p class="msg" style="margin-top:22px">Siete ${qpos+1+(S.ans?1:0)}° in coda</p><p class="mute">Dovrete rispondere quando tocca a voi.</p></div>`;return}
-  if(out){z.innerHTML=`<div>${badge}<button class="buzz" disabled>Fuori</button><p class="mute" style="margin-top:22px">Avete già risposto: aspettate la prossima canzone.</p></div>`;return}
+  if(out){z.innerHTML=`<div>${badge}<button class="buzz" disabled>Fuori</button><p class="mute" style="margin-top:22px">Avete già risposto: ora tocca alle altre squadre. Aspettate la prossima canzone.</p>${jollyBlock(t,true)}</div>`;return}
   if(blocked){z.innerHTML=`<div>${badge}<div class="msg">Testa a testa</div><p style="margin-top:10px">Per la vostra squadra può prenotarsi solo <b>${esc(h2hMe.name)}</b>.</p><p class="mute">Niente suggerimenti!</p></div>`;return}
   const cls=sp?{double:"dbl",tb:"tb",h2h:""}[sp.type]:"";
-  z.innerHTML=`<div>${badge}<button class="buzz ${cls}" id="bz">PRENOTA</button>${miss}<p class="mute" style="margin-top:18px">${S.ans?"Un'altra squadra sta rispondendo: potete mettervi in coda.":st==="playing"?"Ascoltate e prenotatevi!":"Chi la sa?"}</p></div>`;
+  const canMore=st==="ready"&&!S.ans&&!(sp&&sp.type==="tb");
+  z.innerHTML=`<div>${badge}<button class="buzz ${cls}" id="bz">PRENOTA</button>${miss}<p class="mute" style="margin-top:18px">${S.ans?"Un'altra squadra sta rispondendo: potete mettervi in coda.":st==="playing"?"Ascoltate e prenotatevi!":S.out.length?"Chi ha risposto prima è fuori: ora tocca a voi!":"Chi la sa?"}</p>${canMore?`<button class="ghost morep" id="bMoreP">Fate sentire altri ${S.more||3} secondi</button>`:""}${jollyBlock(t,true)}</div>`;
+  if($("bMoreP"))$("bMoreP").onclick=()=>{net.send("h",{t:"more",id:me});$("bMoreP").disabled=true;$("bMoreP").textContent="Richiesta inviata"};
   $("bz").onclick=()=>{net.send("h",{t:"buzz",id:me});const b=$("bz");b.disabled=true;b.classList.add("mine");b.textContent="Inviata";if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}};
 }
 start();
