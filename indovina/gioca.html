@@ -34,7 +34,7 @@ body{display:flex;flex-direction:column;min-height:100dvh}
 .net{font-size:13px;color:var(--mute);text-align:center}
 label{font-weight:800;display:block;margin-bottom:6px}
 .aform{display:grid;gap:10px;width:100%;text-align:center}.aform .big{font-size:64px}
-.verdict{display:inline-block;margin-top:14px;padding:8px 18px;border-radius:999px;font-weight:800;color:#fff}.verdict.good{background:var(--ok)}.verdict.bad{background:var(--ko)}.verdict.half{background:var(--orange)}
+.verdict{display:inline-block;margin-top:14px;padding:8px 18px;border-radius:999px;font-weight:800;color:#fff}.verdict.good{background:var(--ok)}.verdict.bad{background:var(--ko)}.verdict.half{background:var(--orange)}.verdict.pass{background:#6b5b95}
 .badge{display:inline-block;padding:4px 14px;border-radius:999px;font-family:var(--D);font-size:18px;margin-bottom:12px;color:#fff}
 .badge.double{background:var(--sun);color:var(--ink)}.badge.h2h{background:var(--blue)}.badge.tb{background:var(--ko)}
 .miss{display:inline-block;margin-top:10px;padding:6px 14px;border-radius:999px;background:#fff3cc;font-weight:800}
@@ -168,7 +168,10 @@ function zone(t){
       <p class="mute" style="margin:0">Rispondete a voce oppure scrivete qui</p>
       ${needT?`<input id="fT" placeholder="Titolo" autocomplete="off">`:""}
       ${needA?`<input id="fA" placeholder="${F&&F.n>1?"Cantanti (anche più di uno)":"Cantante"}" autocomplete="off">`:""}
-      <button class="pink" id="fSend" type="submit">Invia risposta</button></form>`;
+      <button class="pink" id="fSend" type="submit">Invia risposta</button>
+      <button class="ghost" id="fPass" type="button">Passo, non rispondo</button>
+      <p class="mute small" style="margin:0">Se passate o il tempo scade non perdete punti.</p></form>`;
+    $("fPass").onclick=()=>{net.send("h",{t:"pass",id:me});$("fPass").disabled=true;$("fSend").disabled=true;$("fPass").textContent="Avete passato"};
     $("aform").onsubmit=e=>{e.preventDefault();const T=($("fT")?.value||"").trim(),A=($("fA")?.value||"").trim();if(!T&&!A)return;net.send("h",{t:"answer",id:me,title:T,artist:A});$("fSend").disabled=true;$("fSend").textContent="Risposta inviata"};
     tick();ansTimer=setInterval(tick,250);
     if(navigator.vibrate)try{navigator.vibrate(200)}catch(e){}

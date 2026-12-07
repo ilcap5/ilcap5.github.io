@@ -144,7 +144,7 @@ main{max-width:1240px;margin:0 auto;padding:clamp(22px,3vw,36px) max(4vw,16px) 1
 .found span.y{background:var(--ok)}.found span.n{background:transparent;border:2px dashed rgba(255,255,255,.5)}
 .answer{min-height:30px;margin-top:4px}.answer .t{font-family:var(--D);font-size:clamp(28px,3.6vw,44px);color:var(--sun);line-height:1.1}.answer .a{font-size:22px;opacity:.85}
 .verdict{display:inline-block;margin-top:8px;padding:6px 16px;border-radius:999px;font-weight:800;font-size:17px;animation:pop .4s ease-out}
-.verdict.good{background:var(--ok)}.verdict.bad{background:var(--ko)}.verdict.half{background:var(--orange)}
+.verdict.good{background:var(--ok)}.verdict.pass{background:#6b5b95}.verdict.bad{background:var(--ko)}.verdict.half{background:var(--orange)}
 @keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
 .deck{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;margin-top:14px}
 .side-btn{display:flex;align-items:center;gap:8px;justify-content:center;background:rgba(255,255,255,.12);color:#fff;border:2px solid rgba(255,255,255,.25);font-size:16px}
@@ -267,7 +267,7 @@ main{max-width:1240px;margin:0 auto;padding:clamp(22px,3vw,36px) max(4vw,16px) 1
     </div>
     <div class="sec" style="--c:#06d6a0;--hc:#22113f">
       <header><b data-ico="time"></b><div><h3>Tempo per rispondere</h3><p>Chi si prenota deve rispondere</p></div></header>
-      <div class="body"><div id="slAns"></div><p class="note">A voce o scrivendo dal telefono. Allo scadere vale come errore.</p></div>
+      <div class="body"><div id="slAns"></div><p class="note">A voce o scrivendo dal telefono. Chi passa o non risponde in tempo non perde punti: la mano va alle altre squadre.</p></div>
     </div>
     <div class="sec" style="--c:#3a86ff">
       <header><b data-ico="pts"></b><div><h3>Punteggi</h3><p>Con + e − li cambiate</p></div></header>
@@ -367,7 +367,7 @@ main{max-width:1240px;margin:0 auto;padding:clamp(22px,3vw,36px) max(4vw,16px) 1
           <button class="side-btn" id="bMore" title="Tasto A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span id="moreLbl">Altri 3 secondi</span></button>
         </div>
         <button class="reveal" id="bReveal" title="Tasto V">Rivela la risposta</button>
-        <p class="keys">Tastiera: Spazio canzone · R riascolta · A altri secondi · V rivela · 1 tutto giusto · 2 titolo · 3 cantanti · 0 sbagliato</p>
+        <p class="keys">Tastiera: Spazio canzone · R riascolta · A altri secondi · V rivela · 1 tutto giusto · 2 titolo · 3 cantanti · 0 sbagliato · 9 passa</p>
       </div>
       <div class="board" id="board"></div>
     </div>
@@ -422,7 +422,7 @@ const GCOL={"Italiana":"#06b386","Internazionale":"#3a86ff","Da ballare e da rid
 const GROUPS={"Italiana":["Italiana anni 60 e 70","Italiana anni 80","Italiana anni 90","Italiana anni 2000","Italiana di oggi","Rap italiano"],
   "Internazionale":["Pop internazionale","Rock","Rap e hip hop internazionale","Reggaeton e latina"],
   "Da ballare e da ridere":["Dance ed elettronica","Disco e funk","Sigle TV e cartoni"]};
-const PTS=[["both","Titolo e cantante"],["title","Solo titolo"],["artist","Solo cantante"],["wrong","Errore o tempo scaduto"]];
+const PTS=[["both","Titolo e cantante"],["title","Solo titolo"],["artist","Solo cantante"],["wrong","Risposta sbagliata"]];
 const store={get(k,d){try{const v=localStorage.getItem("idc2_"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("idc2_"+k,JSON.stringify(v))}catch(e){}}};
 const audio=$("player");
 
@@ -567,6 +567,7 @@ function onPhone(m){
   }else if(m.t==="rename"&&p){
     const t=teams.find(t=>t.id===p.team);if(t&&m.name&&String(m.name).trim()){t.name=String(m.name).trim().slice(0,24);saveTeams()}
   }else if(m.t==="buzz"&&p&&p.team){buzz(p.team,m.id);return}
+  else if(m.t==="pass"&&p&&p.team===answering){if(!canAct(p.team,m.id))return;judge("pass");return}
   else if(m.t==="answer"&&p&&p.team===answering){if(!canAct(p.team,m.id))return;typedAnswer(String(m.title||"").slice(0,80),String(m.artist||"").slice(0,80));return}
   else if(m.t!=="hello")return;
   if(step===4)drawTeamsEdit();
@@ -742,15 +743,17 @@ function typedAnswer(t,a){
 }
 function judge(res,info={}){
   if(phase!=="answer"||!answering)return;
-  if(res==="wrong")res={t:false,a:[]};
+  const skip=res==="pass"||info.timeout;
+  if(res==="wrong"||res==="pass")res={t:false,a:[]};
   clearInterval(tAns);
   const tm=team(answering),n=Math.max(1,nA());
   const newT=res.t&&!found.t,newA=res.a.filter(i=>!found.a.has(i));
   let pts=0,lbl,cls;
   if(tb){
     if(res.t){log(`Spareggio: ${tm.name} indovina "${cur.t}"`);FX.sting("good");answering=null;reveal(`<div class="verdict good">${esc(tm.name)} vince lo spareggio!</div>`);setTimeout(()=>{tb=null;finale(tm.id)},2600);return}
-    lbl=info.timeout?"Tempo scaduto":"Sbagliato";cls="bad";
-  }else if(!newT&&!newA.length){pts=cfg.pts.wrong;lbl=info.timeout?"Tempo scaduto":(res.t||res.a.length)?"Parte già trovata":"Sbagliato";cls="bad"}
+    lbl=info.timeout?"Tempo scaduto":skip?"Passa":"Sbagliato";cls=skip?"pass":"bad";
+  }else if(skip){lbl=info.timeout?"Tempo scaduto, nessun punto":"Passa, nessun punto";cls="pass"}
+  else if(!newT&&!newA.length){pts=cfg.pts.wrong;lbl=info.timeout?"Tempo scaduto":(res.t||res.a.length)?"Parte già trovata":"Sbagliato";cls="bad"}
   else{
     const was=anyFound();
     if(!was&&newT&&newA.length===nA())pts=cfg.pts.both;
@@ -766,7 +769,7 @@ function judge(res,info={}){
   if(pts){tm.score=Math.round((tm.score+pts)*100)/100;hist.push({id:tm.id,pts})}
   last={team:tm.id,kind:cls,pts,lbl};
   log(`${tm.name}: ${lbl.toLowerCase()} (${sgn(pts)})${info.typed?` · ha scritto "${info.typed.t}${info.typed.a?" – "+info.typed.a:""}"`:""}`);
-  bump(tm.id);FX.sting(cls==="bad"?"bad":"good");
+  bump(tm.id);FX.sting(cls==="bad"?"bad":cls==="pass"?"buzz":"good");
   const verdict=`<div class="verdict ${cls}">${esc(tm.name)}: ${esc(lbl)} ${sgn(pts)}${special?.type==="double"&&pts?" (×2)":""}</div>${info.typed?`<div class="small" style="opacity:.8;margin-top:6px">Ha scritto: ${esc(info.typed.t||"—")} · ${esc(info.typed.a||"—")}</div>`:""}`;
   out.add(answering);answering=null;ring(0);
   if(complete()){queue=[];reveal(verdict);return}
@@ -847,6 +850,7 @@ function drawJudge(){
   if(!tb)found.arts.forEach((_,i)=>{if(!found.a.has(i))c.push(`<button data-c="${i}">${nA()>1?"Cantante "+(i+1):"Cantante"}</button>`)});
   $("judge").innerHTML=`<div class="chips" id="jc" style="grid-column:1/-1">${c.join("")}</div>
     <button class="ok" data-j="all">Tutto giusto</button><button class="ko" data-j="wrong">Sbagliato</button>
+    <button class="ghost" data-j="pass" style="grid-column:1/-1">Passa il turno (0 punti)</button>
     <button class="teal" data-j="pick" style="grid-column:1/-1" disabled id="jPick">Assegna le parti spuntate</button>
     <div class="peek" style="grid-column:1/-1"><button type="button" id="peekB">Tieni premuto per vedere la soluzione</button><div class="sol" id="sol"></div></div>`;
   $("sol").textContent=cur.t+(cur.a?" – "+cur.a:"");
@@ -881,7 +885,7 @@ $("judge").addEventListener("click",e=>{
   const ch=e.target.closest("[data-c]");
   if(ch){const v=ch.dataset.c;if(v==="t")pickJ.t=!pickJ.t;else{const i=+v;pickJ.a.has(i)?pickJ.a.delete(i):pickJ.a.add(i)}ch.classList.toggle("on");$("jPick").disabled=!pickJ.t&&!pickJ.a.size;return}
   const j=e.target.dataset.j;
-  if(j==="all")judgeAll();else if(j==="wrong")judge("wrong");else if(j==="pick")judge({t:pickJ.t,a:[...pickJ.a]});
+  if(j==="all")judgeAll();else if(j==="wrong")judge("wrong");else if(j==="pass")judge("pass");else if(j==="pick")judge({t:pickJ.t,a:[...pickJ.a]});
 });
 $("board").onclick=e=>{const t=e.target.closest(".team");if(t)buzz(t.dataset.t)};
 document.addEventListener("keydown",e=>{
@@ -890,6 +894,7 @@ document.addEventListener("keydown",e=>{
   if(phase==="answer"){
     if(k==="1"){e.preventDefault();judgeAll();return}
     if(k==="0"){e.preventDefault();judge("wrong");return}
+    if(k==="9"){e.preventDefault();judge("pass");return}
     if(k==="2"&&!found.t){e.preventDefault();judge({t:true,a:[]});return}
     if(k==="3"&&!tb){e.preventDefault();judge({t:false,a:found.arts.map((_,i)=>i)});return}
   }
@@ -901,8 +906,7 @@ document.addEventListener("keydown",e=>{
   else if(k==="V"&&!$("bReveal").disabled)$("bReveal").click();
 });
 
-$("cover").innerHTML=coverSVG();$("cover").querySelector("svg").setAttribute("preserveAspectRatio","xMidYMid slice");
-{const im=new Image();im.onload=()=>{im.alt="Amici che cantano dopo cena";$("cover").replaceChildren(im)};im.src="copertina.jpg"}
+{const im=new Image();im.alt="Giovani amici a tavola dopo cena che giocano a Indovina la canzone";im.onerror=()=>{$("cover").innerHTML=coverSVG();$("cover").querySelector("svg").setAttribute("preserveAspectRatio","xMidYMid slice")};im.src="copertina.jpg";$("cover").replaceChildren(im)}
 $("hw1").innerHTML=ART.listen();$("hw2").innerHTML=ART.phone();$("hw3").innerHTML=ART.answer();$("hw4").innerHTML=ART.trophy();
 if(location.hash==="#test")window.__T={get cur(){return cur},get found(){return found},noSurprise(){makePlan=()=>({k:0,rounds:new Set(),done:0})}};
 document.querySelectorAll("[data-ico]").forEach(b=>b.innerHTML=ART.icons[b.dataset.ico]);
