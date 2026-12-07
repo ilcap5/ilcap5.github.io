@@ -27,6 +27,9 @@ main{max-width:1240px;margin:0 auto;padding:clamp(22px,3vw,36px) max(4vw,16px) 1
 .heroTxt{position:absolute;left:0;right:0;bottom:0;z-index:2;display:grid;justify-items:center;gap:6px;text-align:center;padding:0 20px clamp(24px,5vh,56px)}
 .hero h1{font-size:clamp(42px,6.4vw,84px);color:#fff;text-shadow:4px 4px 0 var(--pink),8px 8px 0 var(--purple);line-height:1}
 .hero .sub{font-family:Nunito,sans-serif;font-weight:800;font-size:clamp(16px,1.6vw,20px);color:#ffe9b0;margin:4px 0 12px;letter-spacing:.3px}
+.hero.photo h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hero.photo::after{background:linear-gradient(180deg,rgba(20,4,40,0) 62%,rgba(20,4,40,.75) 86%,rgba(20,4,40,.92) 100%)}
+.hero.photo .sub{font-size:clamp(18px,2vw,24px)}
 .hero .go{font-size:22px;padding:18px 44px;border-radius:999px;box-shadow:0 6px 0 #9e0045,0 16px 40px rgba(255,0,110,.45)}
 /* pagine */
 .phead{margin-bottom:20px}.phead p{color:var(--mute);margin:4px 0 0;font-size:17px}
@@ -906,7 +909,7 @@ document.addEventListener("keydown",e=>{
   else if(k==="V"&&!$("bReveal").disabled)$("bReveal").click();
 });
 
-{const im=new Image();im.alt="Giovani amici a tavola dopo cena che giocano a Indovina la canzone";im.onerror=()=>{$("cover").innerHTML=coverSVG();$("cover").querySelector("svg").setAttribute("preserveAspectRatio","xMidYMid slice")};im.src="copertina.jpg";$("cover").replaceChildren(im)}
+{const im=new Image();im.alt="Giovani amici a tavola dopo cena che giocano a Indovina la canzone";im.onerror=()=>{document.querySelector(".hero").classList.remove("photo");$("cover").innerHTML=coverSVG();$("cover").querySelector("svg").setAttribute("preserveAspectRatio","xMidYMid slice")};im.src="copertina.jpg";$("cover").replaceChildren(im);document.querySelector(".hero").classList.add("photo")}
 $("hw1").innerHTML=ART.listen();$("hw2").innerHTML=ART.phone();$("hw3").innerHTML=ART.answer();$("hw4").innerHTML=ART.trophy();
 if(location.hash==="#test")window.__T={get cur(){return cur},get found(){return found},noSurprise(){makePlan=()=>({k:0,rounds:new Set(),done:0})}};
 document.querySelectorAll("[data-ico]").forEach(b=>b.innerHTML=ART.icons[b.dataset.ico]);
