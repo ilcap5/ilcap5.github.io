@@ -81,6 +81,23 @@ window.ART = (function () {
 
   // icone delle sezioni delle regole (tratto bianco su fondo colorato)
   const I = (d) => sv("0 0 24 24", `<g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}</g>`, "ico");
+  const sing = () => sv("0 0 220 220", `
+    <defs><linearGradient id="mg" x1="0" x2="1"><stop offset="0" stop-color="#ff5ca8"/><stop offset="1" stop-color="#c40055"/></linearGradient>
+    <linearGradient id="mh" x1="0" x2="1"><stop offset="0" stop-color="#eae4f5"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#9c8fb8"/></linearGradient></defs>
+    <ellipse cx="110" cy="204" rx="54" ry="9" fill="#000" opacity=".18"/>
+    <path d="M30,70 q10,-14 20,0 t20,0" fill="none" stroke="${P.sun}" stroke-width="7" stroke-linecap="round"/>
+    <path d="M150,48 q10,-14 20,0 t20,0" fill="none" stroke="${P.mint}" stroke-width="7" stroke-linecap="round"/>
+    <g transform="rotate(-24 110 110)">
+      <rect x="96" y="104" width="28" height="92" rx="12" fill="url(#mg)"/>
+      <rect x="102" y="112" width="6" height="70" rx="3" fill="#fff" opacity=".35"/>
+      <rect x="90" y="96" width="40" height="16" rx="6" fill="${P.ink}"/>
+      <circle cx="110" cy="66" r="38" fill="url(#mh)"/>
+      <path d="M80,56 h60 M76,70 h68 M80,84 h60 M96,32 v68 M110,28 v76 M124,32 v68" stroke="#9c8fb8" stroke-width="3" opacity=".7"/>
+      <circle cx="96" cy="52" r="9" fill="#fff" opacity=".8"/>
+    </g>
+    <text x="40" y="150" font-family="Lilita One,sans-serif" font-size="34" fill="${P.sun}">♪</text>
+    <text x="168" y="120" font-family="Lilita One,sans-serif" font-size="30" fill="${P.blue}">♫</text>`);
+
   const icons = {
     win: I(`<path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/>`),
     len: I(`<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>`),
@@ -92,7 +109,8 @@ window.ART = (function () {
     mus: I(`<path d="M4 15a8 8 0 0 1 16 0"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/>`),
     rule: I(`<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>`),
     joker: I(`<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 8l1.2 2.5 2.8.4-2 2 .5 2.7L12 14.3l-2.5 1.3.5-2.7-2-2 2.8-.4z"/>`),
+    mic: I(`<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>`),
     gift: I(`<rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M12 9v12M3 13h18M12 9c-2-5-7-5-7-2s5 2 7 2c2 0 7 1 7-2s-5-3-7 2"/>`)
   };
-  return { trophy, double, versus, stopwatch, listen, phone, answer, joker, icons };
+  return { trophy, double, versus, stopwatch, listen, phone, answer, joker, sing, icons };
 })();

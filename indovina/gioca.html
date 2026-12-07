@@ -6,7 +6,7 @@
 <title>Indovina la canzone · Gioca</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 <style>
 body{display:flex;flex-direction:column;min-height:100dvh}
 .bar{height:6px;background:var(--rainbow)}
@@ -45,6 +45,13 @@ label{font-weight:800;display:block;margin-bottom:6px}
 .badge.double{background:var(--sun);color:var(--ink)}.badge.h2h{background:var(--blue)}.badge.tb{background:var(--ko)}
 .miss{display:inline-block;margin-top:10px;padding:6px 14px;border-radius:999px;background:#fff3cc;font-weight:800}
 .finw{font-family:var(--D);font-size:56px;line-height:1;color:var(--pink);text-shadow:3px 3px 0 var(--sun),6px 6px 0 var(--purple)}
+.avgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.avgrid button{aspect-ratio:1;min-height:0;padding:0;font-size:30px;border-radius:50%;background:#fff;border:3px solid var(--line);box-shadow:none}
+.avgrid button.on{border-color:var(--pink);background:#ffe3ef;transform:scale(1.08)}.avgrid button:disabled{opacity:.25}
+.vstart{font-family:var(--D);font-size:28px;line-height:1.2;color:var(--violet)}.vstart i{display:inline-block;width:34px;height:5px;border-radius:3px;background:var(--mint);margin:0 3px;vertical-align:middle}
+.vrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.mic{background:var(--mint);color:var(--ink);font-size:16px}.mic.on{background:var(--ko);color:#fff;animation:jp 1s ease-in-out infinite alternate}
+.vres{margin-top:12px;font-weight:800}.vres b{color:#05936d}
 .pulse{animation:breathe 1s ease-in-out infinite alternate}@keyframes breathe{to{transform:scale(1.08)}}
 </style>
 </head>
@@ -63,9 +70,16 @@ label{font-weight:800;display:block;margin-bottom:6px}
     <h2 style="margin:16px 0 12px">Chi sei?</h2>
     <label for="name">Il tuo nome</label>
     <input id="name" maxlength="20" autocomplete="given-name" placeholder="Es. Giulia">
+    <div id="teamBox">
     <label style="margin-top:16px">Scegli la squadra</label>
     <div class="tlist" id="tlist"></div>
     <div class="row" style="flex-wrap:nowrap;margin-top:10px"><input id="newTeam" maxlength="24" placeholder="Oppure crea una squadra nuova"><button class="teal" id="bNew">Crea</button></div>
+    </div>
+    <div id="avBox" class="hidden">
+    <label style="margin-top:16px">Scegli il tuo avatar</label>
+    <div class="avgrid" id="avgrid"></div>
+    <button class="pink" id="bSolo" style="width:100%;margin-top:14px">Entra in gioco</button>
+    </div>
     <p class="mute small" id="joinMsg" style="margin-top:8px"></p>
   </section>
 
@@ -85,9 +99,9 @@ label{font-weight:800;display:block;margin-bottom:6px}
   <p class="net" id="net">Connessione…</p>
 </div>
 
-<script src="cover.js?v=8"></script>
-<script src="fx.js?v=8"></script>
-<script src="net.js?v=8"></script>
+<script src="cover.js?v=9"></script>
+<script src="fx.js?v=9"></script>
+<script src="net.js?v=9"></script>
 <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script>
 {
@@ -98,7 +112,9 @@ const store={get(k,d){try{const v=localStorage.getItem("idcp_"+k);return v===nul
 const qs=new URLSearchParams(location.search);
 let room=(qs.get("r")||"").toUpperCase(),broker=+(qs.get("b")||0)||0;
 let me=store.get("id",null);if(!me){me=Math.random().toString(36).slice(2,12);store.set("id",me)}
-let S=null,net=null,pick=null,switching=false,ansTimer=null,ansDeadline=0,answerFor=null,partied=false;
+let S=null,net=null,pick=null,switching=false,ansTimer=null,ansDeadline=0,answerFor=null,partied=false,av=store.get("av",null),verseFor=null,vDeadline=0,tRetry=null;
+const SOLO=()=>!!S&&S.play==="solo";
+const V=(pl,sg)=>SOLO()?sg:pl; // testi: squadra (voi) o giocatore singolo (tu)
 $("name").value=store.get("name","");
 $("cover1").innerHTML=coverSVG();$("cover2").innerHTML=coverSVG();
 
@@ -106,7 +122,10 @@ const show=id=>["sCode","sJoin","sGame"].forEach(s=>$(s).classList.toggle("hidde
 function start(){
   if(!/^[A-Z]{4}$/.test(room)){show("sCode");$("net").textContent="";return}
   if(!window.mqtt){$("net").textContent="Impossibile collegarsi: controlla la connessione e ricarica.";return}
-  net=Net(broker,room,"p",s=>{S=s;if(S.ans)ansDeadline=Date.now()+S.ans.left;render()},s=>{$("net").textContent=s==="on"?"Collegato alla stanza "+room:"Connessione…";if(s==="on")net.send("h",{t:"hello",id:me})});
+  if(net)net.end();
+  net=Net(broker,room,"p",s=>{S=s;clearTimeout(tRetry);if(S.ans)ansDeadline=Date.now()+S.ans.left;if(S.verse)vDeadline=Date.now()+S.verse.left;render()},s=>{$("net").textContent=s==="on"?"Collegato alla stanza "+room:"Connessione…";if(s==="on")net.send("h",{t:"hello",id:me})});
+  // se la regia non risponde, prova l'altro server: serve quando il codice è scritto a mano
+  clearTimeout(tRetry);tRetry=setTimeout(()=>{if(!S){broker=1-broker;$("net").textContent="Provo un altro collegamento…";start()}},8000);
   render();
 }
 $("bCode").onclick=()=>{room=$("code").value.trim().toUpperCase();history.replaceState(null,"","?r="+room+"&b="+broker);start()};
@@ -116,22 +135,34 @@ function render(){
   const t=myTeam();
   if(!t||switching){show("sJoin");drawTeams();return}
   show("sGame");
-  $("head").style.setProperty("--c",t.c);$("tName").textContent=t.name;$("tScore").textContent=fmt(t.score);$("me").textContent=store.get("name","");
+  $("head").style.setProperty("--c",t.c);$("tName").textContent=(t.av?t.av+" ":"")+t.name;$("tScore").textContent=fmt(t.score);$("me").textContent=SOLO()?"Tutti contro tutti":store.get("name","");
+  $("bRename").textContent=V("Cambia nome squadra","Cambia nome");$("bSwitch").textContent=V("Cambia squadra","Cambia avatar");
   $("editRow").classList.toggle("hidden",S.phase==="game"||S.phase==="end");
   $("scores").innerHTML=S.teams.map(x=>`<span style="--c:${x.c}">${esc(x.name)} ${fmt(x.score)}</span>`).join("");
   zone(t);
 }
 function drawTeams(){
+  $("teamBox").classList.toggle("hidden",SOLO());$("avBox").classList.toggle("hidden",!SOLO());
+  if(SOLO()){
+    const mine=S.pt&&S.pt[me],taken=new Set(S.teams.filter(t=>t.id!==mine&&t.av).map(t=>t.av));
+    if(!av||taken.has(av))av=AVS.find(a=>!taken.has(a));
+    $("avgrid").innerHTML=AVS.map(a=>`<button type="button" class="${a===av?"on":""}" data-av="${a}" ${taken.has(a)?"disabled":""} aria-label="Avatar">${a}</button>`).join("");
+    $("bSolo").disabled=S.phase==="game"&&!mine;
+    return;
+  }
   $("tlist").innerHTML=S.teams.map(t=>`<button class="tbtn ${pick===t.id?"on":""}" style="--c:${t.c}" data-t="${t.id}"><span>${esc(t.name)}<br><small>${t.m.length?esc(t.m.join(", ")):"Ancora vuota"}</small></span><span>${pick===t.id?"✓":""}</span></button>`).join("");
   $("bNew").disabled=S.phase==="game"||S.teams.length>=8;
 }
+const AVS=["🦊","🐼","🐸","🦁","🐙","🦄","🐯","🐨","🐵","🐧","🦉","🐢","🦖","🐝","🐳","🦩","🎸","🎤","🎧","🥁","🎷","🍕","🌵","🚀"];
+$("avgrid").onclick=e=>{const b=e.target.closest("[data-av]");if(!b)return;av=b.dataset.av;store.set("av",av);drawTeams()};
+$("bSolo").onclick=()=>join(null);
 $("tlist").onclick=e=>{const b=e.target.closest(".tbtn");if(!b)return;pick=b.dataset.t;join(pick)};
 $("bNew").onclick=()=>{const n=$("newTeam").value.trim();if(!n){$("joinMsg").textContent="Scrivi il nome della nuova squadra";return}join("new:"+n);$("newTeam").value=""};
 function join(team){
   const name=$("name").value.trim();
   if(!name){$("joinMsg").textContent="Prima scrivi il tuo nome";$("name").focus();return}
   store.set("name",name);switching=false;FX.unlock();
-  net&&net.send("h",{t:"join",id:me,name,team});
+  net&&net.send("h",{t:"join",id:me,name,team,av});
   $("joinMsg").textContent="Ti sto aggiungendo…";
 }
 $("bSwitch").onclick=()=>{switching=true;pick=null;render()};
@@ -152,14 +183,16 @@ function zone(t){
   clearInterval(ansTimer);
   const z=$("zone"),sp=S.special;
   if(S.phase==="end"&&S.fin){
-    if(S.fin.stage==="wait"){partied=false;z.innerHTML=`<div><div class="msg pulse">E la squadra vincitrice è…</div><p class="mute">Guardate lo schermo!</p></div>`;return}
+    if(S.fin.stage==="wait"){partied=false;const st=(S.fin.stopped||[]).find(x=>x.id===t.id);
+      z.innerHTML=st?`<div><p class="mute">${V("Il vostro punteggio finale","Il tuo punteggio finale")}</p><div class="big">${fmt(t.score)}</div><div class="msg">${st.pos}° posto</div><p class="mute">${V("Guardate","Guarda")} lo schermo: chi vince?</p></div>`
+        :`<div><div class="msg pulse">La classifica sta salendo…</div><p class="mute">${V("Siete ancora in corsa! Guardate lo schermo.","Sei ancora in corsa! Guarda lo schermo.")}</p></div>`;return}
     const w=S.teams.find(x=>x.id===S.fin.winner),pos=[...S.teams].sort((a,b)=>(b.id===S.fin.winner)-(a.id===S.fin.winner)||b.score-a.score).findIndex(x=>x.id===t.id)+1;
-    z.innerHTML=w&&w.id===t.id?`<div><div style="font-size:70px">🏆</div><div class="finw">Avete vinto!</div><p class="msg" style="font-size:24px;margin-top:12px">${fmt(t.score)} punti</p></div>`
-      :`<div><p class="mute">Ha vinto</p><div class="finw" style="font-size:44px">${esc(w?w.name:"")}</div><p style="margin-top:14px">Siete arrivati ${pos}° con ${fmt(t.score)} punti</p></div>`;
+    z.innerHTML=w&&w.id===t.id?`<div><div style="font-size:70px">🏆</div><div class="finw">${V("Avete vinto!","Hai vinto!")}</div><p class="msg" style="font-size:24px;margin-top:12px">${fmt(t.score)} punti</p></div>`
+      :`<div><p class="mute">Ha vinto</p><div class="finw" style="font-size:44px">${esc(w?(w.av?w.av+" ":"")+w.name:"")}</div><p style="margin-top:14px">${V("Siete arrivati","Hai chiuso")} ${pos}° con ${fmt(t.score)} punti</p></div>`;
     if(w&&w.id===t.id&&!partied){partied=true;FX.confetti(7000,200);FX.fanfare();if(navigator.vibrate)try{navigator.vibrate([100,60,100,60,300])}catch(e){}}
     return;
   }
-  if(S.phase!=="game"){z.innerHTML=`<div><div class="msg">Siete in squadra!</div><p class="mute">Aspettate che la regia avvii la partita.</p></div>`;return}
+  if(S.phase!=="game"){z.innerHTML=`<div><div class="msg">${V("Siete in squadra!","Sei in gioco!")}</div><p class="mute">${V("Aspettate","Aspetta")} che la regia avvii la partita.</p></div>`;return}
   const st=S.state,out=S.out.includes(t.id),qpos=S.queue.indexOf(t.id),mine=S.ans&&S.ans.team===t.id;
   const badge=sp?`<div class="badge ${sp.type}">${{double:"Punti doppi ×2",h2h:"Testa a testa",tb:"Spareggio"}[sp.type]}</div>`:"";
   const inTb=sp&&sp.type==="tb"?sp.teams.includes(t.id):true;
@@ -167,27 +200,45 @@ function zone(t){
   const blocked=h2hMe&&h2hMe.id!==me;
   const F=S.found,anyF=F&&(F.t||F.a>0),doneF=F&&F.t&&F.a>=F.n;
   const missL=[];if(F&&!F.t)missL.push("il titolo");if(F&&F.a<F.n)missL.push(F.n>1?`${F.n-F.a} cantant${F.n-F.a>1?"i":"e"} su ${F.n}`:"il cantante");
-  const miss=anyF&&!doneF&&!(sp&&sp.type==="tb")?`<div class="miss">Manca ${missL.join(" e ")}: potete completare!</div>`:"";
+  const miss=anyF&&!doneF&&!(sp&&sp.type==="tb")?`<div class="miss">Manca ${missL.join(" e ")}: ${V("potete","puoi")} completare!</div>`:"";
+  if(st==="verse"&&S.verse){
+    const vs=S.verse,vt=S.teams.find(x=>x.id===vs.team);
+    if(vs.team!==t.id){verseFor=null;z.innerHTML=`<div><div class="msg">Bonus verso!</div><p style="margin-top:10px"><b>${esc(vt?vt.name:"")}</b> sta completando una frase della canzone.</p></div>`;return}
+    const tick=()=>{const c=$("vcd");if(c)c.textContent=Math.max(0,Math.ceil((vDeadline-Date.now())/1000))};
+    if(verseFor===S.round&&$("vIn")){tick();ansTimer=setInterval(tick,250);return}
+    verseFor=S.round;
+    z.innerHTML=`<form class="aform" id="vform"><div class="msg">Completa il verso!</div><div class="big" id="vcd" style="color:#05936d"></div>
+      <div class="vstart">"${esc(vs.start)} ${"<i></i>".repeat(vs.n)}"</div>
+      <div class="vrow"><input id="vIn" placeholder="Come continua?" autocomplete="off"><button class="mic" type="button" id="vMic">🎤 Canta</button></div>
+      <button class="pink" id="vSend" type="submit">Invia</button>
+      <p class="mute small" style="margin:0">${vs.n} parol${vs.n>1?"e":"a"} da trovare · ${vs.pts>0?"+":""}${fmt(vs.pts)} se è giusto. Una sola risposta.</p></form>`;
+    micSetup(vs.lang);
+    $("vform").onsubmit=e=>{e.preventDefault();const T=$("vIn").value.trim();if(!T)return;net.send("h",{t:"verse",id:me,text:T});$("vSend").disabled=true;$("vSend").textContent="Inviato"};
+    tick();ansTimer=setInterval(tick,250);if(navigator.vibrate)try{navigator.vibrate(200)}catch(e){}
+    return;
+  }
+  verseFor=null;
   if(st==="revealed"&&S.rev){
-    const L=S.last&&S.last.team===t.id?S.last:null;
-    z.innerHTML=`<div class="ans">${badge}<p class="mute">La canzone era</p><div class="t">${esc(S.rev.t)}</div><div class="a">${esc(S.rev.a)}</div>${L?`<div class="verdict ${L.kind}">${esc(L.lbl)} ${L.pts>0?"+":""}${fmt(L.pts)}</div>`:""}${jollyBlock(t)}</div>`;bindJolly();return}
+    const L=S.last&&S.last.team===t.id?S.last:null,VR=S.vres;
+    const vr=VR?`<div class="vres">${VR.team===t.id?(VR.ok?"Verso giusto! ":"Verso sbagliato. "):esc((S.teams.find(x=>x.id===VR.team)||{}).name||"")+(VR.ok?" ha completato il verso. ":" non ha completato il verso. ")}<br><span class="mute">"${esc(VR.start)} <b>${esc(VR.rest)}</b>"</span>${VR.team===t.id&&VR.pts?` <span class="verdict good" style="margin-top:6px">+${fmt(VR.pts)}</span>`:""}</div>`:"";
+    z.innerHTML=`<div class="ans">${badge}<p class="mute">La canzone era</p><div class="t">${esc(S.rev.t)}</div><div class="a">${esc(S.rev.a)}</div>${L?`<div class="verdict ${L.kind}">${esc(L.lbl)} ${L.pts>0?"+":""}${fmt(L.pts)}</div>`:""}${vr}${jollyBlock(t)}</div>`;bindJolly();return}
   if(st==="loading"){z.innerHTML=`<div>${badge}<div class="msg">Arriva la canzone…</div></div>`;return}
   if(st==="idle"||!S.round){z.innerHTML=`<div>${badge}<div class="msg">${sp&&sp.type==="tb"?"Spareggio in arrivo!":"Preparatevi…"}</div>${sp&&sp.type==="tb"?"":jollyBlock(t)}</div>`;bindJolly();return}
-  if(!inTb){z.innerHTML=`<div>${badge}<div class="msg">Spareggio tra ${sp.teams.map(id=>esc(S.teams.find(x=>x.id===id)?.name)).join(" e ")}</div><p class="mute">Voi fate il tifo!</p></div>`;return}
+  if(!inTb){z.innerHTML=`<div>${badge}<div class="msg">Spareggio tra ${sp.teams.map(id=>esc(S.teams.find(x=>x.id===id)?.name)).join(" e ")}</div><p class="mute">${V("Voi fate","Tu fai")} il tifo!</p></div>`;return}
   if(mine){
     if(blocked){z.innerHTML=`<div>${badge}<div class="msg">Risponde ${esc(h2hMe.name)}</div><p class="mute">Testa a testa: vietato suggerire!</p></div>`;return}
     const tick=()=>{const l=Math.max(0,Math.ceil((ansDeadline-Date.now())/1000));const c=$("cd");if(c)c.textContent=l};
     if(answerFor===S.round+":"+t.id+":"+S.out.length&&$("cd")){tick();ansTimer=setInterval(tick,250);return}
     answerFor=S.round+":"+t.id+":"+S.out.length;
     const isTb=sp&&sp.type==="tb",needT=!F||!F.t,needA=!isTb&&(!F||F.a<F.n);
-    z.innerHTML=`<form class="aform" id="aform">${badge}<div class="msg">Tocca a ${h2hMe?"te":"voi"}!</div><div class="big" id="cd"></div>
-      <p class="mute" style="margin:0">Rispondete a voce oppure scrivete qui</p>
+    z.innerHTML=`<form class="aform" id="aform">${badge}<div class="msg">Tocca a ${h2hMe||SOLO()?"te":"voi"}!</div><div class="big" id="cd"></div>
+      <p class="mute" style="margin:0">${V("Rispondete a voce oppure scrivete qui","Rispondi a voce oppure scrivi qui")}</p>
       ${needT?`<input id="fT" placeholder="Titolo" autocomplete="off">`:""}
       ${needA?`<input id="fA" placeholder="${F&&F.n>1?"Cantanti (anche più di uno)":"Cantante"}" autocomplete="off">`:""}
       <button class="pink" id="fSend" type="submit">Invia risposta</button>
       <button class="ghost" id="fPass" type="button">Passo, non rispondo</button>
-      <p class="mute small" style="margin:0">Se passate o il tempo scade non perdete punti.</p></form>`;
-    $("fPass").onclick=()=>{net.send("h",{t:"pass",id:me});$("fPass").disabled=true;$("fSend").disabled=true;$("fPass").textContent="Avete passato"};
+      <p class="mute small" style="margin:0">${V("Se passate o il tempo scade non perdete punti.","Se passi o il tempo scade non perdi punti.")}</p></form>`;
+    $("fPass").onclick=()=>{net.send("h",{t:"pass",id:me});$("fPass").disabled=true;$("fSend").disabled=true;$("fPass").textContent=V("Avete passato","Hai passato")};
     $("aform").onsubmit=e=>{e.preventDefault();const T=($("fT")?.value||"").trim(),A=($("fA")?.value||"").trim();if(!T&&!A)return;net.send("h",{t:"answer",id:me,title:T,artist:A});$("fSend").disabled=true;$("fSend").textContent="Risposta inviata"};
     tick();ansTimer=setInterval(tick,250);
     if(navigator.vibrate)try{navigator.vibrate(200)}catch(e){}
@@ -195,14 +246,28 @@ function zone(t){
     return;
   }
   answerFor=null;
-  if(qpos>=0){z.innerHTML=`<div>${badge}<button class="buzz mine" disabled>Prenotati</button><p class="msg" style="margin-top:22px">Siete ${qpos+1+(S.ans?1:0)}° in coda</p><p class="mute">Dovrete rispondere quando tocca a voi.</p></div>`;return}
-  if(out){z.innerHTML=`<div>${badge}<button class="buzz" disabled>Fuori</button><p class="mute" style="margin-top:22px">Avete già risposto: ora tocca alle altre squadre. Aspettate la prossima canzone.</p>${jollyBlock(t,true)}</div>`;return}
+  if(qpos>=0){z.innerHTML=`<div>${badge}<button class="buzz mine" disabled>${V("Prenotati","In coda")}</button><p class="msg" style="margin-top:22px">${V("Siete","Sei")} ${qpos+1+(S.ans?1:0)}° in coda</p><p class="mute">${V("Dovrete rispondere quando tocca a voi.","Dovrai rispondere quando tocca a te.")}</p></div>`;return}
+  if(out){z.innerHTML=`<div>${badge}<button class="buzz" disabled>Fuori</button><p class="mute" style="margin-top:22px">${V("Avete già risposto: ora tocca alle altre squadre. Aspettate la prossima canzone.","Hai già risposto: ora tocca agli altri. Aspetta la prossima canzone.")}</p>${jollyBlock(t,true)}</div>`;return}
   if(blocked){z.innerHTML=`<div>${badge}<div class="msg">Testa a testa</div><p style="margin-top:10px">Per la vostra squadra può prenotarsi solo <b>${esc(h2hMe.name)}</b>.</p><p class="mute">Niente suggerimenti!</p></div>`;return}
   const cls=sp?{double:"dbl",tb:"tb",h2h:""}[sp.type]:"";
   const canMore=st==="ready"&&!S.ans&&!(sp&&sp.type==="tb");
-  z.innerHTML=`<div>${badge}<button class="buzz ${cls}" id="bz">PRENOTA</button>${miss}<p class="mute" style="margin-top:18px">${S.ans?"Un'altra squadra sta rispondendo: potete mettervi in coda.":st==="playing"?"Ascoltate e prenotatevi!":S.out.length?"Chi ha risposto prima è fuori: ora tocca a voi!":"Chi la sa?"}</p>${canMore?`<button class="ghost morep" id="bMoreP">Fate sentire altri ${S.more||3} secondi</button>`:""}${jollyBlock(t,true)}</div>`;
+  z.innerHTML=`<div>${badge}<button class="buzz ${cls}" id="bz">PRENOTA</button>${miss}<p class="mute" style="margin-top:18px">${S.ans?V("Un'altra squadra sta rispondendo: potete mettervi in coda.","Qualcun altro sta rispondendo: puoi metterti in coda."):st==="playing"?V("Ascoltate e prenotatevi!","Ascolta e prenotati!"):S.out.length?V("Chi ha risposto prima è fuori: ora tocca a voi!","Chi ha risposto prima è fuori: ora tocca a te!"):"Chi la sa?"}</p>${canMore?`<button class="ghost morep" id="bMoreP">Fate sentire altri ${S.more||3} secondi</button>`:""}${jollyBlock(t,true)}</div>`;
   if($("bMoreP"))$("bMoreP").onclick=()=>{net.send("h",{t:"more",id:me});$("bMoreP").disabled=true;$("bMoreP").textContent="Richiesta inviata"};
   $("bz").onclick=()=>{net.send("h",{t:"buzz",id:me});const b=$("bz");b.disabled=true;b.classList.add("mine");b.textContent="Inviata";if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}};
+}
+function micSetup(lang){
+  const R=window.SpeechRecognition||window.webkitSpeechRecognition,b=$("vMic");if(!b)return;
+  if(!R){b.remove();$("vIn").placeholder="Scrivi come continua";return}
+  let rec=null;
+  b.onclick=()=>{
+    if(rec){rec.stop();return}
+    rec=new R();rec.lang=lang||"it-IT";rec.interimResults=true;rec.continuous=false;
+    rec.onresult=e=>{let t="";for(const r of e.results)t+=r[0].transcript;$("vIn").value=t};
+    rec.onend=()=>{rec=null;b.classList.remove("on");b.textContent="🎤 Canta"};
+    rec.onerror=()=>{};
+    b.classList.add("on");b.textContent="Ti ascolto…";
+    try{rec.start()}catch(e){rec=null;b.classList.remove("on");b.textContent="🎤 Canta"}
+  };
 }
 start();
 }

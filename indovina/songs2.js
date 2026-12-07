@@ -161,18 +161,6 @@
       "Aretha Franklin|Respect","Tina Turner|What's Love Got to Do with It","Whitney Houston|I Wanna Dance with Somebody","Cyndi Lauper|Girls Just Want to Have Fun",
       "Baccara|Yes Sir, I Can Boogie","Patrick Hernandez|Born to Be Alive","Amanda Lear|Follow Me","Giorgio Moroder|Chase","Raffaella Carrà|A far l'amore comincia tu","Irene Cara|Flashdance... What a Feeling"
     ],
-    "Sigle TV e cartoni": [
-      "Cristina D'Avena|Kiss Me Licia","Cristina D'Avena|Occhi di gatto","Cristina D'Avena|Mila e Shiro due cuori nella pallavolo","Cristina D'Avena|Holly e Benji due fuoriclasse",
-      "Cristina D'Avena|Pollon, Pollon combinaguai","Cristina D'Avena|Lady Oscar","Cristina D'Avena|Puffi la la la","Cristina D'Avena|Pokémon","Cristina D'Avena|Sailor Moon",
-      "Cristina D'Avena|Doraemon","Cristina D'Avena|Piccoli problemi di cuore","Cristina D'Avena|Rossana","Cristina D'Avena|Magica, magica Emi","Cristina D'Avena|Creamy",
-      "Cristina D'Avena|I Puffi sanno","Cristina D'Avena|Dolce Candy","Cristina D'Avena|È quasi magia Johnny","Cristina D'Avena|Hello! Spank","I Cavalieri del Re|Lady Oscar",
-      "Giorgio Vanni|Dragon Ball GT","Giorgio Vanni|One Piece - Tutti all'arrembaggio!","Giorgio Vanni|Pokémon Advanced","Giorgio Vanni|Detective Conan","Giorgio Vanni|Yu-Gi-Oh!",
-      "Elisabetta Viviani|Heidi",
-      
-      "Pharrell Williams|Happy","The Rembrandts|I'll Be There for You","Danny Elfman|The Simpsons Theme","Will Smith|The Fresh Prince of Bel-Air",
-      "Ray Parker Jr.|Ghostbusters","Raffaella Carrà|Ballo ballo",
-      "Lorella Cuccarini|La notte vola","Heather Parisi|Disco Bambina","Pippo Franco|Chì chì chì cò cò cò"
-    ],
     "Rock italiano": [
       "Vasco Rossi|Siamo solo noi","Vasco Rossi|Stupendo","Vasco Rossi|Va bene, va bene così","Ligabue|Tra palco e realtà","Ligabue|Il meglio deve ancora venire",
       "Ligabue|Questa è la mia vita","Litfiba|Regina di cuori","Litfiba|Spirito","Litfiba|Lacio drom","Negrita|Mama Maé","Negrita|Rotolando verso sud",
@@ -198,18 +186,6 @@
       "Brunori Sas|La verità","Brunori Sas|L'albero delle noci","Vinicio Capossela|Che cos'è l'amor","Cristiano De André|Dietro la porta","Fiorella Mannoia|I treni a vapore",
       "Mia Martini|Gli uomini non cambiano","Rino Gaetano|A mano a mano","Riccardo Cocciante|Bella senz'anima","Ron|Una città per cantare","Renato Zero|I migliori anni della nostra vita",
       "Lucio Dalla & Francesco De Gregori|Ma come fanno i marinai","Francesco Guccini|Auschwitz","Fabrizio De André|Amore che vieni, amore che vai","Pino Daniele|Yes I Know My Way"
-    ],
-    "Tormentoni estivi": [
-      "Righeira|Vamos a la playa","Edoardo Vianello|I Watussi","Edoardo Vianello|Pinne fucile ed occhiali","Gino Paoli|Sapore di sale","Fred Bongusto|Una rotonda sul mare",
-      "Jovanotti|L'estate addosso","Jovanotti|Tensione evolutiva","Max Pezzali|Sei un mito","883|Nord sud ovest est","Lunapop|50 Special","Paola & Chiara|Vamos a bailar",
-      "Boomdabash & Annalisa|Mambo salentino","Takagi & Ketra|Da sola / In the Night","J-Ax & Fedez|Italiana","Fedez & Annalisa & Articolo 31|Disco Paradise",
-      "Elettra Lamborghini|Pem Pem","Rovazzi|Andiamo a comandare","Rovazzi|Tutto molto interessante","Alvaro Soler|Sofia","Thegiornalisti|Riccione",
-      "Annalisa|Mon amour","Mahmood|Tuta gold","The Kolors|Italodisco","Colapesce Dimartino|Musica leggerissima","Coez|Le luci della città",
-      "Max Gazzè|Il timido ubriaco","Raf|Self Control","Sabrina|Boys (Summertime Love)","Spagna|Easy Lady","Gazebo|I Like Chopin","Kaoma|Lambada","Los del Río|Macarena",
-      "Las Ketchup|Aserejé","Lou Bega|Mambo No. 5","Shakira|Waka Waka","Shakira|Hips Don't Lie","Gipsy Kings|Bamboléo","Bob Sinclar|Love Generation",
-      "Mungo Jerry|In the Summertime","DJ Jazzy Jeff & The Fresh Prince|Summertime","Will Smith|Miami","Eagle-Eye Cherry|Save Tonight","O-Zone|Dragostea din tei",
-      "Crazy Frog|Axel F","Gala|Freed from Desire","Bobby McFerrin|Don't Worry, Be Happy","Ricky Martin|Livin' la Vida Loca","Zucchero|Baila (Sexy Thing)","Alexia|Uh La La La",
-      "Ice MC|Think About the Way","Whigfield|Saturday Night","Corona|The Rhythm of the Night","Gianni Togni|Luna","Vasco Rossi|Ogni volta"
     ],
     "Anni 80 internazionale": [
       "Michael Jackson|Wanna Be Startin' Somethin'","Madonna|Holiday","Madonna|Material Girl","Madonna|La Isla Bonita","Prince|When Doves Cry","Whitney Houston|How Will I Know",
@@ -237,21 +213,9 @@
       "The Killers|Somebody Told Me","Snow Patrol|Chasing Cars","Keane|Somewhere Only We Know","Coldplay|Clocks","Maroon 5|This Love","Rihanna|Pon de Replay",
       "Leona Lewis|Bleeding Love","Duffy|Mercy","Mika|Grace Kelly","Mika|Relax, Take It Easy","Lady Gaga|Just Dance","Katy Perry|Hot n Cold","Kesha|TiK ToK"
     ],
-    "Colonne sonore e film": [
-      "Ennio Morricone|Il buono, il brutto, il cattivo","Ennio Morricone|C'era una volta il West","Ennio Morricone|Nuovo Cinema Paradiso","Nino Rota|Il Padrino",
-      "Nicola Piovani|La vita è bella","John Williams|Star Wars (Main Title)","John Williams|Theme from Jurassic Park","John Williams|The Raiders March","Klaus Badelt|He's a Pirate",
-      "Vangelis|Chariots of Fire","Survivor|Eye of the Tiger","Bill Conti|Gonna Fly Now","Kenny Loggins|Danger Zone","Berlin|Take My Breath Away","Bill Medley & Jennifer Warnes|(I've Had) The Time of My Life",
-      "Patrick Swayze|She's Like the Wind","Celine Dion|My Heart Will Go On","Whitney Houston|I Will Always Love You","Bryan Adams|(Everything I Do) I Do It for You",
-      "Ray Parker Jr.|Ghostbusters","Huey Lewis & the News|The Power of Love","Irene Cara|Flashdance... What a Feeling","Olivia Newton-John & John Travolta|You're the One That I Want",
-      "John Travolta & Olivia Newton-John|Summer Nights","Queen|Don't Stop Me Now","Simple Minds|Don't You (Forget About Me)","Joe Cocker & Jennifer Warnes|Up Where We Belong",
-      "Eminem|Lose Yourself","Pharrell Williams|Happy","Idina Menzel|Let It Go","Lady Gaga & Bradley Cooper|Shallow","Adele|Skyfall","Billie Eilish|What Was I Made For?",
-      "Ryan Gosling & Emma Stone|City of Stars","Hugh Jackman|The Greatest Show","Keala Settle|This Is Me","Elton John|Can You Feel the Love Tonight","Phil Collins|You'll Be in My Heart",
-      "Randy Newman|You've Got a Friend in Me","Ennio Morricone|Gabriel's Oboe","Ennio Morricone|L'estasi dell'oro",
-      "Toto Cutugno|L'italiano","Righeira|L'estate sta finendo","Gino Paoli|Sapore di sale",
-      "Andrea Bocelli|Con te partirò","Louis Armstrong|What a Wonderful World","Ben E. King|Stand by Me","The Righteous Brothers|Unchained Melody","Kiss|I Was Made for Lovin' You",
-      "Wiz Khalifa|See You Again","Dua Lipa|Dance the Night","Bee Gees|Stayin' Alive","Nancy Sinatra|Bang Bang (My Baby Shot Me Down)","Dick Dale|Misirlou","Chuck Berry|You Never Can Tell"
-    ]
   };
+  // generi minori tolti dal gioco
+  delete window.SONGS["Sigle TV e cartoni"];
   const key = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9|]/g, "");
   window.songKey = key;
   for (const [g, list] of Object.entries(ADD)) window.SONGS[g] = (window.SONGS[g] || []).concat(list);
