@@ -85,8 +85,8 @@ window.coverSVG = function () {
   const back6 = (() => {
     const [sk, sd] = SK.d;
     return `<g transform="translate(1092,560) scale(.74)">
-      ${torsoStand("#2f80ed", true)}
-      ${arm([-34, -252], [-74, -300], [-64, -352], "#2f80ed", sk)}${arm([34, -252], [72, -298], [58, -350], "#2f80ed", sk)}
+      ${torsoStand("#8338ec", true)}
+      ${arm([-34, -252], [-74, -300], [-64, -352], "#8338ec", sk)}${arm([34, -252], [72, -298], [58, -350], "#8338ec", sk)}
       ${face({ x: 0, y: -304, skin: sk, skinD: sd, hair: "#d9a441", style: "pony", eyes: "happy", mouth: "sing", f: 1, tilt: 6, ear: 1 })}
     </g>`;
   })();
@@ -97,8 +97,8 @@ window.coverSVG = function () {
     const P1 = SK.a, P2 = SK.c, P3 = SK.b;
     const g = (x, inner) => `<g transform="translate(${x},${Y}) scale(${s})">${inner}</g>`;
     const bodies =
-      g(X[0], legsSeat("#3c5a8a", "#f3f1ea") + torsoSeat("#e8576b")) +
-      g(X[2], legsSeat("#2e2b38", "#7a4a2a") + torsoSeat("#f2b134")) +
+      g(X[0], legsSeat("#3c5a8a", "#f3f1ea") + torsoSeat("#fb5607")) +
+      g(X[2], legsSeat("#2e2b38", "#7a4a2a") + torsoSeat("#ffbe0b")) +
       g(X[1], legsSeat("#5b6b3a", "#222") + torsoSeat("#ece6dc") + `<path d="M-14,-132 L0,-110 L14,-132" stroke="#d6cdbf" stroke-width="3" fill="none"/>`);
     const d = 130 / s;
     const hugs = g(X[1],
@@ -109,8 +109,8 @@ window.coverSVG = function () {
       g(X[1], face({ x: 0, y: -172, skin: P2[0], skinD: P2[1], hair: "#16110e", style: "short", eyes: "happy", mouth: "laugh", beard: 1, tilt: -3 })) +
       g(X[2], face({ x: 0, y: -172, skin: P3[0], skinD: P3[1], hair: "#2a1a12", style: "curly", eyes: "open", mouth: "sing", f: 1, tilt: -9, iris: "#3a2516" }));
     const hands =
-      g(X[0], arm([34, -120], [42, -62], [6, -92], "#e8576b", P1[0]) + arm([-34, -120], [-44, -62], [-6, -96], "#e8576b", P1[0])) +
-      g(X[2], arm([-34, -120], [-42, -58], [-84, -16], "#f2b134", P3[0], true) + arm([34, -120], [62, -150], [54, -204], "#f2b134", P3[0], true) + wine(54, -214, 1.1, .55));
+      g(X[0], arm([34, -120], [42, -62], [6, -92], "#fb5607", P1[0]) + arm([-34, -120], [-44, -62], [-6, -96], "#fb5607", P1[0])) +
+      g(X[2], arm([-34, -120], [-42, -58], [-84, -16], "#ffbe0b", P3[0], true) + arm([34, -120], [62, -150], [54, -204], "#ffbe0b", P3[0], true) + wine(54, -214, 1.1, .55));
     return bodies + hugs + heads + hands;
   })();
 
@@ -120,14 +120,14 @@ window.coverSVG = function () {
     const A = SK.e, B = SK.d;
     const g = (x, inner) => `<g transform="translate(${x},${Y}) scale(${s})">${inner}</g>`;
     return (
-      g(XB, legsStand("#2b3550", "#f4f2ec") + torsoStand("#11888f")) +
-      g(XB, arm([-34, -252], [-60, -206], [-d - 18, -196], "#11888f", B[0])) +
-      g(XA, legsStand("#1e2233", "#c8432f") + torsoStand("#c8243c", true) + `<path d="M-20,-268 Q0,-246 20,-268" stroke="#9a1a2e" stroke-width="3" fill="none"/>`) +
-      g(XA, arm([34, -254], [92, -276], [d + 28, -258], "#c8243c", A[0])) +
+      g(XB, legsStand("#2b3550", "#f4f2ec") + torsoStand("#3a86ff")) +
+      g(XB, arm([-34, -252], [-60, -206], [-d - 18, -196], "#3a86ff", B[0])) +
+      g(XA, legsStand("#1e2233", "#c8432f") + torsoStand("#ff006e", true) + `<path d="M-20,-268 Q0,-246 20,-268" stroke="#b3004d" stroke-width="3" fill="none"/>`) +
+      g(XA, arm([34, -254], [92, -276], [d + 28, -258], "#ff006e", A[0])) +
       g(XB, face({ x: 0, y: -306, skin: B[0], skinD: B[1], hair: "#6b4226", style: "short", eyes: "closed", mouth: "sing", beard: 1, tilt: -8 })) +
       g(XA, face({ x: 0, y: -306, skin: A[0], skinD: A[1], hair: "#1d1410", style: "long", eyes: "closed", mouth: "sing", f: 1, tilt: 7, ear: 1 })) +
-      g(XA, arm([-36, -254], [-58, -200], [-20, -268], "#c8243c", A[0]) + mic([-20, -268], [-2, -288])) +
-      g(XB, arm([36, -252], [62, -196], [22, -266], "#11888f", B[0]) + mic([22, -266], [2, -288]))
+      g(XA, arm([-36, -254], [-58, -200], [-20, -268], "#ff006e", A[0]) + mic([-20, -268], [-2, -288])) +
+      g(XB, arm([36, -252], [62, -196], [22, -266], "#3a86ff", B[0]) + mic([22, -266], [2, -288]))
     );
   })();
 
@@ -136,6 +136,17 @@ window.coverSVG = function () {
     return `<line x1="${x}" y1="${y}" x2="${x}" y2="${y + 10}" stroke="#2b2016" stroke-width="2"/><ellipse cx="${x}" cy="${y + 16}" rx="5.5" ry="7.5" fill="#ffe2a0" class="tw" style="animation-delay:${(i * .37) % 2}s"/><circle cx="${x}" cy="${y + 16}" r="20" fill="#ffd27a" opacity=".2"/>`;
   }).join("");
   const city = Array.from({ length: 40 }, (_, i) => `<rect x="${152 + (i * 37) % 172}" y="${200 + (i * 53) % 90}" width="4" height="5" fill="#ffd98a" opacity="${.4 + (i % 3) * .2}"/>`).join("");
+
+  const flags = Array.from({ length: 24 }, (_, i) => {
+    const x = 0 + i * 52, y = 92 + Math.sin(i / 23 * Math.PI) * 44, c = ["#ff006e", "#ffbe0b", "#06d6a0", "#3a86ff", "#fb5607", "#8338ec"][i % 6];
+    return `<path d="M${x},${y} L${x + 44},${y + 3} L${x + 20},${y + 40}Z" fill="${c}"/>`;
+  }).join("") + `<path d="M0,92 Q600,180 1250,92" stroke="#2b2016" stroke-width="2" fill="none"/>`;
+  const balloon = (x, y, c, r) => `<path d="M${x},${y + 52} q-6,30 4,60 q8,30 -2,70" stroke="#f5e6d0" stroke-width="1.5" fill="none" opacity=".8"/><ellipse cx="${x}" cy="${y}" rx="${r * .82}" ry="${r}" fill="${c}"/><ellipse cx="${x - r * .3}" cy="${y - r * .35}" rx="${r * .18}" ry="${r * .3}" fill="#fff" opacity=".35"/><path d="M${x - 5},${y + r} L${x + 5},${y + r} L${x},${y + r - 6}Z" fill="${c}"/>`;
+  const balloons = balloon(700, 200, "#ff006e", 40) + balloon(760, 170, "#ffbe0b", 36) + balloon(1150, 210, "#3a86ff", 38) + balloon(40, 400, "#8338ec", 34) + balloon(1185, 280, "#06d6a0", 30);
+  const conf = Array.from({ length: 90 }, (_, i) => {
+    const x = (i * 211) % W, y = (i * 137) % 560, c = ["#ff006e", "#ffbe0b", "#06d6a0", "#3a86ff", "#fb5607", "#8338ec"][i % 6];
+    return i % 3 ? `<rect x="${x}" y="${y}" width="10" height="5" rx="1.5" fill="${c}" transform="rotate(${(i * 53) % 180} ${x} ${y})" opacity=".9"/>` : `<circle cx="${x}" cy="${y}" r="3.5" fill="${c}"/>`;
+  }).join("");
 
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Amici in soggiorno dopo cena: tre sul divano abbracciati, due cantano con il microfono, sullo sfondo la tavola apparecchiata">
   <defs>
@@ -162,7 +173,7 @@ window.coverSVG = function () {
   <!-- lampada -->
   <circle cx="58" cy="250" r="170" fill="url(#lamp)"/>
   <path d="M30,230 L86,230 L74,190 L42,190Z" fill="#f3d9a6"/><line x1="58" y1="230" x2="58" y2="560" stroke="#2b1a10" stroke-width="5"/><ellipse cx="58" cy="562" rx="26" ry="6" fill="#2b1a10"/>
-  ${bulbs}
+  ${bulbs}${flags}${balloons}
   <!-- tavola dopo cena -->
   <circle cx="960" cy="380" r="200" fill="url(#lamp)" opacity=".6"/>
   ${[860, 960, 1060, 1160].map(x => `<rect x="${x - 26}" y="330" width="52" height="100" rx="8" fill="#4a2a17"/><rect x="${x - 18}" y="340" width="36" height="12" rx="4" fill="#6a3d22"/>`).join("")}
@@ -196,5 +207,6 @@ window.coverSVG = function () {
   <g transform="translate(392,606) rotate(-8)"><rect x="-18" y="-10" width="36" height="20" rx="4" fill="#111"/><circle cx="0" cy="0" r="6" fill="#ff4f3b"/></g>
   ${singers}
   <rect width="${W}" height="${H}" fill="url(#vig)"/>
+  ${conf}
   </svg>`;
 };

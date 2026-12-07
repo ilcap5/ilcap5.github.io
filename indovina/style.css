@@ -1,29 +1,38 @@
-/* VOICE: serata tra amici, allegra ma ordinata, leggibile da lontano
-   IDEA: la scaletta di una serata karaoke, un passo alla volta
-   PICTURE: la copertina con gli amici che cantano; in gioco il disco e il conto alla rovescia
-   COLOUR and TYPE: bianco caldo, rosso pomodoro, verde acqua, giallo girasole; Baloo 2 per titoli, Nunito per testo
-   LAYOUT: un passo per schermata, barra dei passi in alto, pulsante Avanti sempre in basso a destra */
-:root{--bg:#fff8f0;--card:#fff;--ink:#1f1a33;--mute:#6b6480;--line:#eadfd3;--red:#ff4f3b;--teal:#00a6a6;--sun:#ffc533;--ok:#17a673;--ko:#e5383b;--violet:#2a1b5c}
+/* VOICE: festa vera, colori pieni, energia da sabato sera
+   IDEA: il cartellone di una festa con coriandoli e bandierine
+   PICTURE: la copertina del soggiorno in festa; in gioco il palco con disco, luci e equalizzatore
+   COLOUR and TYPE: magenta, giallo sole, arancio, viola, azzurro e menta su bianco rosato; Lilita One per titoli, Nunito per testo
+   LAYOUT: una schermata per passo; barra viola in alto con striscia arcobaleno */
+:root{
+  --bg:#fff6fa;--card:#fff;--ink:#22113f;--mute:#6c5a86;--line:#f1dcec;
+  --pink:#ff006e;--sun:#ffbe0b;--orange:#fb5607;--purple:#8338ec;--blue:#3a86ff;--mint:#06d6a0;--ko:#ef233c;--night:#240046;
+  --red:var(--pink);--teal:#00b4c6;--ok:#06b386;--violet:#3c096c;
+  --D:"Lilita One","Baloo 2",Nunito,system-ui,sans-serif;
+  --rainbow:linear-gradient(90deg,#ff006e 0 20%,#fb5607 0 40%,#ffbe0b 0 60%,#06d6a0 0 80%,#3a86ff 0);
+}
 *{box-sizing:border-box;min-width:0}
 html{color-scheme:light}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;min-height:100vh;overflow-x:clip}
-h1,h2,h3,.disp{font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3vw,34px)}h3{font-size:21px}
+body{margin:0;color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;min-height:100vh;overflow-x:clip;
+  background:var(--bg) radial-gradient(circle at 12% 18%,#ff006e22 0 3px,transparent 4px) 0 0/120px 120px,
+  radial-gradient(circle at 70% 60%,#3a86ff22 0 3px,transparent 4px) 0 0/140px 140px,
+  radial-gradient(circle at 40% 85%,#ffbe0b33 0 3px,transparent 4px) 0 0/110px 110px}
+h1,h2,h3,.disp{font-family:var(--D);font-weight:400;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:.3px}
+h1{font-size:clamp(36px,5vw,56px)}h2{font-size:clamp(28px,3vw,38px)}h3{font-size:22px}
 p{margin:.4em 0}
 .mute{color:var(--mute)}.small{font-size:14px}
 .hidden{display:none!important}
-button{font:800 17px Nunito,sans-serif;border:0;border-radius:14px;padding:12px 20px;min-height:48px;cursor:pointer;background:var(--ink);color:#fff;transition:transform .08s}
-button:active{transform:scale(.97)}
-button.red{background:var(--red)}button.teal{background:var(--teal)}button.sun{background:var(--sun);color:var(--ink)}
-button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
-button.ok{background:var(--ok)}button.ko{background:var(--ko)}
-button:disabled{opacity:.35;cursor:not-allowed;transform:none}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-input,select{font:17px Nunito,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:48px;width:100%}
-.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(16px,2.4vw,26px)}
+button{font:800 17px Nunito,sans-serif;border:0;border-radius:16px;padding:12px 20px;min-height:48px;cursor:pointer;background:var(--ink);color:#fff;transition:transform .08s,box-shadow .08s}
+button:active:not(:disabled){transform:translateY(2px)}
+button.red,button.pink{background:var(--pink);box-shadow:0 4px 0 #b3004d}
+button.teal{background:var(--blue);box-shadow:0 4px 0 #1f5fcc}
+button.sun{background:var(--sun);color:var(--ink);box-shadow:0 4px 0 #c99300}
+button.ghost{background:#fff;color:var(--ink);border:2px solid var(--line)}
+button.ok{background:var(--ok);box-shadow:0 4px 0 #047a5b}button.ko{background:var(--ko);box-shadow:0 4px 0 #a8132a}
+button:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+input,select{font:17px Nunito,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 12px;min-height:48px;width:100%}
+.card{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:clamp(16px,2.4vw,26px)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.seg{display:flex;flex-wrap:wrap;gap:8px}
-.seg button{background:#fff;color:var(--ink);border:2px solid var(--line);font-weight:700}
-.seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.cover svg{display:block;width:100%;height:auto;border-radius:22px}
+.cover svg{display:block;width:100%;height:auto}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
