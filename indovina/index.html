@@ -7,7 +7,7 @@
 <meta name="description" content="Gioco a squadre per serate tra amici: si ascoltano pochi secondi di una canzone e ci si prenota dal telefono per indovinare titolo e cantante.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 <style>
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px max(4vw,16px);background:var(--violet);color:#fff;position:relative}
 .top::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:var(--rainbow)}
@@ -47,10 +47,13 @@ main{max-width:1240px;margin:0 auto;padding:clamp(22px,3vw,36px) max(4vw,16px) 1
 .prow b{font-family:var(--D);font-weight:400;font-size:22px;min-width:64px;text-align:center;padding:1px 12px;border-radius:999px;background:#e3faf1;color:#05936d}
 .prow.m b{background:#ffe6ea;color:var(--ko)}.prow.z b{background:#f1ecf7;color:var(--mute)}
 .rcard{display:flex;flex-direction:column}
-.golden{list-style:none;counter-reset:g;margin:0;padding:0;display:flex;flex-direction:column;justify-content:space-around;flex:1;gap:8px}
-.golden li{counter-increment:g;display:flex;align-items:center;gap:14px;font-size:17px;line-height:1.35;padding:10px 14px;border-radius:16px;background:color-mix(in srgb,var(--c) 7%,#fff)}
-.golden li::before{content:counter(g);flex:none;width:32px;height:32px;border-radius:50%;background:var(--c);color:#fff;font-family:var(--D);font-size:18px;display:grid;place-items:center}
-.golden b{color:var(--c)}
+.golden{list-style:none;margin:0;padding:0;display:grid}
+.golden li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-bottom:2px dashed var(--line)}
+.golden li:last-child{border-bottom:0}
+.golden li i{width:40px;height:40px;border-radius:50%;background:var(--gc);color:#fff;display:grid;place-items:center;box-shadow:0 3px 0 color-mix(in srgb,var(--gc) 60%,#000)}
+.golden li i svg{width:22px;height:22px}
+.golden strong{display:block;font-weight:900;font-size:16px}
+.golden span{display:block;font-size:15px;color:var(--mute);line-height:1.35}
 .eyebrow.dark{background:rgba(255,255,255,.14);color:var(--sun)}
 /* colpi di scena */
 .twist{border-radius:32px;background:radial-gradient(circle at 12% 0%,#7b2cbf 0,#3c096c 42%,#1a0033 100%);color:#fff;padding:clamp(22px,3vw,40px);position:relative;overflow:hidden;box-shadow:0 12px 0 #12002a}
@@ -166,8 +169,16 @@ main{max-width:1240px;margin:0 auto;padding:clamp(22px,3vw,36px) max(4vw,16px) 1
 .typed .row button{flex:none}
 .note{font-size:14px;color:var(--mute);background:#fbf1f7;border-radius:12px;padding:10px 12px}
 /* squadre */
-.lobby{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;align-items:start}
-.qr{text-align:center;border-top:10px solid var(--pink)}.qr #qr{display:grid;place-items:center;margin:12px auto;padding:12px;background:#fff;border-radius:14px;width:max-content}
+.lobby{display:grid;grid-template-columns:370px minmax(0,1fr);gap:18px;align-items:start}
+.qr{text-align:center;border-top:10px solid var(--pink);padding:16px 18px}.qr h3{margin:0 0 10px}
+.qrtop{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
+.qr #qr{display:grid;place-items:center;padding:6px;background:#fff;border-radius:12px;border:2px solid var(--line);width:max-content}
+.qr #qr img,.qr #qr canvas,.qr #qr>div{width:160px!important;height:160px!important}
+.qrside{display:grid;gap:4px;justify-items:center;font-size:13px}.qrside .lbl{margin:0}.qrside .code{font-size:38px;letter-spacing:4px;margin:0;white-space:nowrap}.qrside p{margin:0;line-height:1.3}
+.qr .ways{margin:12px 0 8px}
+.shareRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.shareRow button{min-height:40px;padding:4px 6px;font-size:13px}
+.qrfoot{margin:10px 0 0;font-size:13px;color:var(--mute);line-height:1.4}
+.lnk{background:none;border:0;box-shadow:none;color:var(--purple);font-weight:900;text-decoration:underline;padding:0;min-height:0;font-size:13px}
 .code{font-family:var(--D);font-size:56px;letter-spacing:10px;color:var(--pink);line-height:1.1;margin-top:6px}
 .lhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
 .lhead>div:first-child{max-width:560px}
@@ -238,9 +249,6 @@ main{max-width:1240px;margin:0 auto;padding:clamp(22px,3vw,36px) max(4vw,16px) 1
 @keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
 @keyframes hint{to{box-shadow:0 0 0 6px rgba(255,190,11,.25)}}
 .team{position:relative}
-.jk{position:absolute;top:-12px;left:50%;transform:translateX(-50%);min-height:0;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:900;background:#fff;color:var(--ink);border:2px solid var(--sun);white-space:nowrap;box-shadow:none}
-.jk.j1{background:var(--sun);animation:hint 1s ease-in-out infinite alternate}.jk.j2{opacity:.45;text-decoration:line-through;border-color:var(--line)}
-.jk.live{background:var(--pink);color:#fff;border-color:var(--pink);opacity:1;text-decoration:none}
 .keys{font-size:13px;opacity:.55;margin-top:8px}
 .intro{position:absolute;inset:0;z-index:5;display:grid;place-items:center;text-align:center;padding:20px;background:rgba(10,0,25,.86);opacity:0;pointer-events:none;transition:opacity .3s}
 .intro.show{opacity:1}
@@ -303,7 +311,7 @@ main{max-width:1240px;margin:0 auto;padding:clamp(22px,3vw,36px) max(4vw,16px) 1
 .stage .board{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
 .stage .team{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.16);border-left:8px solid var(--c);border-bottom-width:2px;color:#fff;padding:12px 12px 8px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"av n sc" "av k sc";column-gap:10px;align-items:center;text-align:left}
 .stage .team .avb{grid-area:av;margin:0}.stage .team .n{grid-area:n;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stage .team .sc{grid-area:sc}.stage .team .k{grid-area:k}
-.stage .team .jk{left:auto;right:10px;transform:none}
+
 .stage .team .sc{color:#fff;font-size:42px}.stage .team .k{color:rgba(255,255,255,.6);font-size:12px}
 .stage .team.lead{background:rgba(255,190,11,.16);border-color:rgba(255,190,11,.6);border-bottom-color:var(--c)}
 .stage .team .pos{position:absolute;top:-11px;left:10px;background:var(--night);padding:0 6px;border-radius:8px;font-style:normal;font-weight:900;font-size:14px;opacity:.75}
@@ -327,6 +335,36 @@ main{max-width:1240px;margin:0 auto;padding:clamp(22px,3vw,36px) max(4vw,16px) 1
 .reg .log{max-height:220px}.reg .keys{opacity:.8;color:var(--mute);margin:10px 0 0}
 .endbtn{justify-self:center;min-height:40px;font-size:14px;padding:6px 16px}
 @media(max-width:900px){.panel{position:static;max-height:none}.stage{min-height:0}}
+/* ---------- partita a tutta pagina ---------- */
+body.game .top{display:none}
+body.game main{max-width:none;padding:0}
+body.game .play{grid-template-columns:minmax(0,1fr) 340px;gap:0;align-items:stretch;min-height:100vh}
+body.game .stage{border-radius:0;box-shadow:none;min-height:100vh;padding:20px clamp(20px,3vw,44px) 22px}
+body.game .panel{position:sticky;top:0;height:100vh;max-height:100vh;align-content:start;border-radius:0;border-top:0;border-left:8px solid var(--purple);box-shadow:none}
+body.game .discwrap{width:min(320px,40vw,28vh)}
+.stage.rv .status{display:none}.stage.rv .answer{margin-top:16px}
+.stage>*{flex-shrink:0}
+body.game .rinfo{font-size:clamp(24px,2.4vw,36px)}
+body.game .status{font-size:clamp(32px,3.6vw,56px)}
+body.game .answer .t{font-size:clamp(34px,4vw,64px)}body.game .answer .a{font-size:clamp(22px,2vw,30px)}
+body.game .count{font-size:clamp(64px,7vh,96px)}
+body.game .stage .eq{height:44px;max-width:560px;margin-top:20px}
+.sdeck{display:flex;justify-content:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+.sbtn{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);color:#fff;border:2px solid rgba(255,255,255,.28);font-size:16px;min-height:48px;padding:8px 18px;border-radius:999px;box-shadow:none}
+.sbtn svg{width:22px;height:22px}
+.sbtn.rv{color:var(--sun);border-color:rgba(255,190,11,.6)}
+.sbtn.hint:not(:disabled){border-color:var(--sun);background:rgba(255,190,11,.25);animation:hint 1s ease-in-out infinite alternate}
+.sbtn:disabled{opacity:.35}
+.stage .team .k{margin-top:4px}
+.jk{position:static;transform:none;display:inline-flex;align-items:center;gap:6px;min-height:0;padding:3px 10px 3px 6px;border-radius:999px;font-size:13px;font-weight:900;white-space:nowrap;box-shadow:none;border:2px solid transparent;animation:none;text-decoration:none;opacity:1}
+.jk i{font-style:normal;font-size:16px;line-height:1}
+.jk.has{background:rgba(255,190,11,.2);border-color:rgba(255,190,11,.7);color:var(--sun)}
+.jk.ready{background:var(--sun);color:var(--ink);animation:hint 1s ease-in-out infinite alternate}
+.jk.live{background:var(--pink);color:#fff}
+.jk.used{background:transparent;border:2px dashed rgba(255,255,255,.3);color:rgba(255,255,255,.5)}
+.jk.used i{filter:grayscale(1);opacity:.5}
+.jk:disabled{opacity:1}
+@media(max-width:900px){body.game .play{grid-template-columns:minmax(0,1fr)}body.game .stage{height:auto;min-height:100vh}body.game .panel{position:static;height:auto;max-height:none;border-left:0;border-top:8px solid var(--purple)}}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
 .chips button{background:#fff;color:var(--ink);border:3px solid var(--line);border-radius:999px;padding:6px 14px;min-height:44px;font-size:15px}
 .chips button.on{background:var(--ok);border-color:var(--ok);color:#fff}
@@ -528,21 +566,25 @@ main{max-width:1240px;margin:0 auto;padding:clamp(22px,3vw,36px) max(4vw,16px) 1
   <div class="lobby">
     <div class="card qr">
       <h3>Entra nella partita</h3>
-      <div id="qr"></div>
+      <div class="qrtop">
+        <div id="qr"></div>
+        <div class="qrside">
+          <span class="lbl">Codice</span>
+          <div class="code" id="room"></div>
+          <p class="small"><span class="dot" id="netDot"></span><span id="netTxt">Connessione…</span></p>
+        </div>
+      </div>
       <div class="ways">
         <div class="way"><b>1</b><span>Inquadra il QR con la fotocamera</span></div>
         <div class="way"><b>2</b><span>Oppure apri <strong id="short"></strong> e scrivi il codice</span></div>
       </div>
-      <div class="code" id="room"></div>
-      <div class="row shareRow">
-        <button class="ghost small" id="bWa">Invia su WhatsApp</button>
-        <button class="ghost small" id="bCopy">Copia il link</button>
-        <button class="ghost small" id="bBig">Codice a tutto schermo</button>
+      <div class="shareRow">
+        <button class="ghost small" id="bWa">WhatsApp</button>
+        <button class="ghost small" id="bCopy">Copia link</button>
+        <button class="ghost small" id="bBig">Schermo intero</button>
       </div>
-      <div class="link mute" id="link"></div>
-      <p class="small" style="margin-top:10px"><span class="dot" id="netDot"></span><span id="netTxt">Connessione…</span></p>
-      <button class="ghost small" id="newRoom" style="margin-top:6px">Nuovo codice</button>
-      <p class="note" style="margin-top:12px;text-align:left">Senza telefoni si gioca lo stesso: ognuno si prenota con il tasto indicato sulla sua scheda.</p>
+      <div class="link mute hidden" id="link"></div>
+      <p class="qrfoot">Senza telefono? Ci si prenota col tasto sulla scheda. <button class="lnk" id="newRoom" type="button">Nuovo codice</button></p>
     </div>
     <div>
       <div class="tgrid" id="tEdit"></div>
@@ -574,18 +616,18 @@ main{max-width:1240px;margin:0 auto;padding:clamp(22px,3vw,36px) max(4vw,16px) 1
         <div class="ssub" id="ssub"></div>
         <div class="found" id="found"></div>
         <div class="answer" id="answer"></div>
+          <div class="sdeck">
+          <button class="sbtn" id="bReplay" title="Tasto R"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Riascolta</button>
+          <button class="sbtn" id="bMore" title="Tasto A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span id="moreLbl">Altri 3 secondi</span></button>
+          <button class="sbtn rv" id="bReveal" title="Tasto V"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Rivela</button>
+        </div>
         <div class="board" id="board"></div>
       </div>
     </div>
     <aside class="card panel">
       <section class="psec cmd">
-        <h4>Comandi</h4>
+        <h4>Regia</h4>
         <button class="nextbtn" id="bNext" title="Barra spaziatrice"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4l14 8-14 8z"/></svg><span id="nextLbl">Prima canzone</span></button>
-        <div class="cmdrow">
-          <button class="cbtn" id="bReplay" title="Tasto R"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Riascolta</button>
-          <button class="cbtn" id="bMore" title="Tasto A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span id="moreLbl">Altri 3 secondi</span></button>
-          <button class="cbtn rv" id="bReveal" title="Tasto V"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Rivela</button>
-        </div>
       </section>
       <section class="psec">
         <h4>Turno</h4>
@@ -651,15 +693,15 @@ main{max-width:1240px;margin:0 auto;padding:clamp(22px,3vw,36px) max(4vw,16px) 1
 </div>
 <audio id="player" preload="auto"></audio>
 
-<script src="songs.js?v=14"></script>
-<script src="songs2.js?v=14"></script>
-<script src="songs3.js?v=14"></script>
-<script src="songs4.js?v=14"></script>
-<script src="cover.js?v=14"></script>
-<script src="match.js?v=14"></script>
-<script src="fx.js?v=14"></script>
-<script src="art.js?v=14"></script>
-<script src="net.js?v=14"></script>
+<script src="songs.js?v=15"></script>
+<script src="songs2.js?v=15"></script>
+<script src="songs3.js?v=15"></script>
+<script src="songs4.js?v=15"></script>
+<script src="cover.js?v=15"></script>
+<script src="match.js?v=15"></script>
+<script src="fx.js?v=15"></script>
+<script src="art.js?v=15"></script>
+<script src="net.js?v=15"></script>
 <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
@@ -701,7 +743,7 @@ let tPlay=null,tTick=null,tAns=null,curUrl=null,startAt=0;
 
 /* ---------- passi ---------- */
 function go(n){
-  step=n;
+  step=n;document.body.classList.toggle("game",n===6);
   document.querySelectorAll("[data-step]").forEach(s=>s.classList.toggle("hidden",+s.dataset.step!==n));
   $("steps").innerHTML=STEPS.map((s,i)=>`<span class="${i===n?"on":i<n?"done":""}">${i+1}. ${i===5?W("Squadre","Giocatori"):s}</span>`).join("");
   $("foot").classList.toggle("hidden",!(n>=1&&n<=5));
@@ -776,10 +818,12 @@ function drawHow(){
   const row=(l,v,c)=>`<div class="prow ${c}"><span>${l}</span><b>${v}</b></div>`;
   $("ptsList").innerHTML=row("Titolo e cantante",sgn(cfg.pts.both),"")+row("Solo titolo",sgn(cfg.pts.title),"")+row("Solo cantante",sgn(cfg.pts.artist),"")+row("Risposta sbagliata",sgn(cfg.pts.wrong),"m")+row("Passo o tempo scaduto","0","z");
   $("golden").innerHTML=[
-    `<b>Chi si prenota risponde</b> entro ${cfg.ans} secondi. Chi sbaglia è fuori per quella canzone`,
-    `<b>Risposta a metà?</b> Le altre squadre possono completarla`,
-    `<b>Niente app</b> per riconoscere le canzoni: chi esce dal gioco viene segnalato`
-].map(x=>`<li><span>${x}</span></li>`).join("");
+    ["time","#8338ec","Rispondete in tempo",`Chi si prenota ha ${cfg.ans} secondi per titolo e cantante.`],
+    ["hand","#ff006e","Un tentativo a canzone","Chi sbaglia è fuori fino alla canzone dopo."],
+    ["team","#06d6a0","Si può completare",W("Risposta a metà? Le altre squadre possono finirla.","Risposta a metà? Gli altri possono finirla.")],
+    ["more","#ffbe0b","Altri secondi",`Se nessuno la sa, dal telefono si chiedono altri ${sec(cfg.more)}.`],
+    ["noapp","#3a86ff","Niente app","Vietato riconoscere le canzoni col telefono: chi esce dal gioco viene segnalato."]
+  ].map(([ic,c,t,d])=>`<li style="--gc:${c}"><i>${ART.icons[ic]}</i><div><strong>${t}</strong><span>${d}</span></div></li>`).join("");
 }
 document.querySelector(".twgrid").onclick=e=>{const c=e.target.closest(".tw");if(!c)return;const z=$("twZoom");z.innerHTML=`<div class="${c.className} big">${c.innerHTML}</div>`;z.classList.remove("hidden")};
 $("twZoom").onclick=()=>$("twZoom").classList.add("hidden");
@@ -879,7 +923,7 @@ function lobby(){
   $("addTeam").textContent=W("+ Aggiungi squadra","+ Aggiungi giocatore");
   document.querySelectorAll("#playMode [data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===cfg.play));
   $("qr").innerHTML="";
-  if(window.QRCode)new QRCode($("qr"),{text:joinUrl(),width:240,height:240,colorDark:"#22113f",correctLevel:QRCode.CorrectLevel.M});
+  if(window.QRCode)new QRCode($("qr"),{text:joinUrl(),width:320,height:320,colorDark:"#22113f",correctLevel:QRCode.CorrectLevel.M});
   else $("qr").innerHTML='<p class="mute small">QR non disponibile: usa il link qui sotto.</p>';
   drawTeamsEdit();
 }
@@ -1511,8 +1555,14 @@ function bump(id){setTimeout(()=>{const el=document.querySelector(`.team[data-t=
 function drawTimer(){const l=Math.max(0,deadline-Date.now()),tot=(tb?Math.min(cfg.ans,10):cfg.ans)*1000;$("tleft").textContent=Math.ceil(l/1000);$("tbar").style.width=(l/tot*100)+"%";if(phase==="answer")$("count").textContent=Math.ceil(l/1000)}
 function drawBoard(){
   const top=Math.max(...teams.map(t=>t.score)),pos=t=>1+teams.filter(x=>x.score>t.score).length;
-  $("board").innerHTML=teams.map((t,i)=>`<div class="team ${round&&t.score===top&&top>0?"lead":""} ${answering===t.id?"now":""} ${queue.includes(t.id)?"q":""} ${out.has(t.id)||(tb&&!tb.teams.includes(t.id))?"out":""}" style="--c:${col(i)}" data-t="${t.id}">
-    <button class="jk j${jolly[t.id]||0} ${jollyOn.has(t.id)?"live":""}" data-jolly="${t.id}" title="Jolly: raddoppia la prossima canzone" ${jolly[t.id]===2&&!jollyOn.has(t.id)?"disabled":""}>${jollyOn.has(t.id)?"Jolly in gioco":["Jolly","Jolly pronto","Jolly usato"][jolly[t.id]||0]}</button>${round?`<i class="pos">${pos(t)}°${t.score===top&&top>0?" 👑":""}</i>`:""}${t.av?`<span class="avb">${t.av}</span>`:""}<div class="n">${esc(t.name)}</div><div class="sc">${fmt(t.score)}</div><div class="k">tasto ${KEYS[i]}${solo()?"":special?.type==="h2h"&&special.pick[t.id]?" · "+esc(special.pick[t.id].name):" · "+members(t.id).length+" al telefono"}</div></div>`).join("");
+  // jolly: ogni squadra vede il suo stato. In mano, pronto per la prossima, in gioco, già usato
+  const jl=t=>{const v=jolly[t.id]||0,live=jollyOn.has(t.id);
+    return live?`<button class="jk live" data-jolly="${t.id}" disabled><i>🃏</i>Jolly in gioco ×2</button>`
+      :v===2?`<button class="jk used" data-jolly="${t.id}" disabled title="Jolly già giocato"><i>🃏</i>Jolly usato</button>`
+      :v===1?`<button class="jk ready" data-jolly="${t.id}" title="Clicca per annullare"><i>🃏</i>Jolly pronto ×2</button>`
+      :`<button class="jk has" data-jolly="${t.id}" title="Si gioca dal telefono o cliccando qui, tra una canzone e l'altra"><i>🃏</i>Jolly in mano</button>`};
+  $("board").innerHTML=teams.map((t,i)=>`<div class="team ${round&&t.score===top&&top>0?"lead":""} ${answering===t.id?"now":""} ${queue.includes(t.id)?"q":""} ${phase!=="revealed"&&(out.has(t.id)||(tb&&!tb.teams.includes(t.id)))?"out":""}" style="--c:${col(i)}" data-t="${t.id}" title="Tasto ${KEYS[i]}${solo()?"":" · "+members(t.id).length+" al telefono"}">
+    ${round?`<i class="pos">${pos(t)}°${t.score===top&&top>0?" 👑":""}</i>`:""}${t.av?`<span class="avb">${t.av}</span>`:""}<div class="n">${esc(t.name)}</div><div class="sc">${fmt(t.score)}</div><div class="k">${special?.type==="h2h"&&special.pick[t.id]?"Risponde "+esc(special.pick[t.id].name):jl(t)}</div></div>`).join("");
 }
 let pickJ={t:false,a:new Set()},jFor=null;
 function drawJudge(){
@@ -1539,7 +1589,7 @@ function ui(){
   $("bMore").disabled=!has||phase!=="ready"||!!tb;
   $("bReveal").disabled=!has||["revealed","loading","answer","verse","year"].includes(phase);
   $("verseBox").classList.toggle("hidden",phase!=="verse");$("yearBox").classList.toggle("hidden",phase!=="year");
-  const jl=teams.filter(t=>!jolly[t.id]);$("remind").textContent=!tb&&round&&jl.length&&!fin?`Jolly ancora in mano: ${jl.map(t=>t.name).join(", ")}`:"";$("remind").classList.toggle("hidden",!$("remind").textContent);
+  const jl=teams.filter(t=>!jolly[t.id]);$("remind").textContent=!tb&&round&&jl.length&&!fin?`Jolly ancora in mano: ${jl.map(t=>t.name).join(", ")}`:"";$("remind").classList.add("hidden");
   $("bUndo").disabled=!hist.length;
   // palco: avanzamento e una riga che spiega al pubblico cosa succede
   const pr=$("prog");pr.classList.toggle("hidden",cfg.mode==="free"||!!tb);
@@ -1550,7 +1600,7 @@ function ui(){
     phase==="answer"?`${who} ha ${cfg.ans} secondi: titolo e cantante`:
     phase==="verse"?"Bonus: completare il verso":phase==="year"?"Bonus: indovinare l'anno":
     phase==="idle"&&!round?"Pronti? Telefoni in mano":"";
-  $("bNext").classList.toggle("hint",phase==="revealed");
+  $("bNext").classList.toggle("hint",phase==="revealed");$("stage").classList.toggle("rv",phase==="revealed"&&!!$("answer").textContent);
   if(phase!=="answer"&&phase!=="playing"&&$("count").textContent&&!tb)$("count").textContent="";
   $("judgeBox").classList.toggle("hidden",phase!=="answer");
   if(phase==="answer"){const k=answering+":"+round+":"+out.size;if(jFor!==k){jFor=k;drawJudge()}drawTimer()}else jFor=null;
