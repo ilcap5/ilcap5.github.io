@@ -1,6 +1,7 @@
 // Elenco brani: "Artista|Titolo". Per aggiungerne uno basta una riga nel genere giusto.
 window.SONGS = {
   "Italiana anni 60 e 70": [
+    "Gigliola Cinquetti|Non ho l'età","I Cugini di Campagna|Anima mia",
     "Mina|Se telefonando","Adriano Celentano|Azzurro","Domenico Modugno|Nel blu dipinto di blu","Gianni Morandi|In ginocchio da te",
     "Rita Pavone|Il ballo del mattone","Lucio Battisti|Emozioni","Lucio Battisti|Il mio canto libero","Lucio Battisti|Acqua azzurra, acqua chiara",
     "Patty Pravo|La bambola","Raffaella Carrà|Tanti auguri","Raffaella Carrà|A far l'amore comincia tu","Fabrizio De André|Bocca di rosa",
@@ -9,22 +10,24 @@ window.SONGS = {
     "Gino Paoli|Il cielo in una stanza","Rino Gaetano|Gianna","Rino Gaetano|Ma il cielo è sempre più blu","Loredana Bertè|Sei bellissima","Renato Zero|Il cielo"
   ],
   "Italiana anni 80": [
+    "Baltimora|Tarzan Boy",
     "Vasco Rossi|Albachiara","Vasco Rossi|Vita spericolata","Gianna Nannini|Bello e impossibile","Gianna Nannini|Fotoromanza","Raf|Self Control",
     "Umberto Tozzi|Gloria","Eros Ramazzotti|Adesso tu","Eros Ramazzotti|Una storia importante","Zucchero|Diamante","Zucchero|Senza una donna",
     "Toto Cutugno|L'italiano","Righeira|Vamos a la playa","Righeira|L'estate sta finendo","Luca Carboni|Silvia lo sai",
     "Antonello Venditti|Notte prima degli esami","Fiorella Mannoia|Quello che le donne non dicono","Gianni Morandi|Si può dare di più",
     "Ricchi e Poveri|Sarà perché ti amo","Ricchi e Poveri|Mamma Maria","Al Bano & Romina Power|Felicità","Matia Bazar|Ti sento",
     "Franco Battiato|Centro di gravità permanente","Franco Battiato|Cuccurucucù","Lucio Dalla|Caruso","Edoardo Bennato|Il gatto e la volpe",
-    "Alice|Per Elisa","Gazebo|I Like Chopin","Den Harrow|Future Brain","Ivan Cattaneo|Una zebra a pois","Loredana Bertè|Non sono una signora",
+    "Alice|Per Elisa","Gazebo|I Like Chopin","Den Harrow|Future Brain","Loredana Bertè|Non sono una signora",
     "Pino Daniele|Quanno chiove","Vasco Rossi|Siamo solo noi","Anna Oxa|Un'emozione da poco","Fausto Leali|Ti lascerò","Marco Masini|Disperato"
   ],
   "Italiana anni 90": [
+    "Mina & Adriano Celentano|Acqua e sale",
     "883|Hanno ucciso l'uomo ragno","883|Nord sud ovest est","883|Come mai","883|Gli anni","Laura Pausini|La solitudine","Laura Pausini|Strani amori",
     "Jovanotti|Penso positivo","Jovanotti|L'ombelico del mondo","Ligabue|Certe notti","Ligabue|Balliamo sul mondo","Vasco Rossi|Sally",
     "Articolo 31|Tranqi funky","Articolo 31|Ohi Maria","Eiffel 65|Blue (Da Ba Dee)","Gigi D'Agostino|L'amour toujours","Andrea Bocelli|Con te partirò",
     "Eros Ramazzotti|Più bella cosa","Zucchero|Il volo","Max Pezzali|Sei un mito","Litfiba|El diablo","Elio e le Storie Tese|La terra dei cachi",
-    "Paola e Chiara|Vamos a bailar","Neffa|Aspettando il sole","Subsonica|Tutti i miei sbagli","Bluvertigo|Altre forme di vita","Lunapop|50 Special",
-    "Lunapop|Qualcosa di grande","Daniele Silvestri|Salirò","Irene Grandi|Bruci la città","Carmen Consoli|Amore di plastica"
+    "Paola e Chiara|Vamos a bailar","Neffa|Aspettando il sole","Subsonica|Tutti i miei sbagli","Lunapop|50 Special",
+    "Lunapop|Qualcosa di grande","Daniele Silvestri|Salirò","Irene Grandi|Bruci la città"
   ],
   "Italiana anni 2000": [
     "Tiziano Ferro|Perdono","Tiziano Ferro|Xdono","Tiziano Ferro|Sere nere","Elisa|Luce (Tramonti a nord est)","Negramaro|Estate","Negramaro|Mentre tutto scorre",
@@ -34,6 +37,7 @@ window.SONGS = {
     "Marco Mengoni|L'essenziale","Emma|Amami","Alessandra Amoroso|Immobile","Noemi|Vuoto a perdere","Francesco Renga|Angelo"
   ],
   "Italiana di oggi": [
+    "Boomdabash|Mambo salentino","Fred De Palma|Paloma",
     "Måneskin|Zitti e buoni","Måneskin|Beggin'","Mahmood|Soldi","Mahmood & Blanco|Brividi","Marco Mengoni|Due vite","Elodie|Andromeda",
     "Annalisa|Mon amour","Annalisa|Sinceramente","Angelina Mango|La noia","Ultimo|Alba","Ultimo|Pianeti","Calcutta|Paracetamolo",
     "Thegiornalisti|Riccione","Coez|La musica non c'è","Olly|Balorda nostalgia","Fedez & Achille Lauro|Mille","Achille Lauro|Rolls Royce",
@@ -42,11 +46,11 @@ window.SONGS = {
     "Tananai|Tango","Cesare Cremonini|Poetica","Elisa|O forse sei tu"
   ],
   "Rap italiano": [
-    "Fabri Fibra|Applausi per Fibra","Fabri Fibra|Vip in trip","Club Dogo|Chissenefrega","Club Dogo|Weekend","J-Ax|Maria Salvador","Salmo|90min","Salmo|Russell Crowe",
+    "Fabri Fibra|Applausi per Fibra","Fabri Fibra|Vip in trip","Club Dogo|Weekend","J-Ax|Maria Salvador","Salmo|90min","Salmo|Russell Crowe",
     "Marracash|Crudelia","Marracash|Badabum Cha Cha","Guè|Lamborghini","Sfera Ebbasta|Tran Tran","Sfera Ebbasta|Rockstar","Ghali|Cara Italia","Ghali|Ninna nanna",
     "Lazza|Cenere","Geolier|I p' me, tu p' te","Anna|30°C","Caparezza|Fuori dal tunnel","Caparezza|Vieni a ballare in Puglia","Frankie hi-nrg mc|Quelli che benpensano",
     "Tedua|La legge del più forte","Mondo Marcio|Dentro alla scatola","Emis Killa|Parole di ghiaccio","Gemitaiz & MadMan|Veleno","Capo Plaza|Tesla",
-    "Shiva|Auto blu","Tony Effe|Miu Miu","Rondodasosa|Cambiare adesso","Madame|Voce","Massimo Pericolo|Sabbie d'oro"
+    "Shiva|Auto blu","Tony Effe|Miu Miu","Madame|Voce","Massimo Pericolo|Sabbie d'oro"
   ],
   "Rap e hip hop internazionale": [
     "Eminem|Lose Yourself","Eminem|Without Me","Eminem|The Real Slim Shady","50 Cent|In da Club","Dr. Dre|Still D.R.E.","Coolio|Gangsta's Paradise",
@@ -63,6 +67,7 @@ window.SONGS = {
     "Feid|Normal","Peso Pluma|Ella Baila Sola","Bad Bunny|Me Porto Bonito","Shakira|Bzrp Music Sessions, Vol. 53"
   ],
   "Pop internazionale": [
+    "Chappell Roan|Pink Pony Club","Glass Animals|Heat Waves",
     "Michael Jackson|Billie Jean","Michael Jackson|Thriller","Madonna|Like a Prayer","Madonna|Hung Up","Whitney Houston|I Wanna Dance with Somebody",
     "Britney Spears|...Baby One More Time","Britney Spears|Toxic","Backstreet Boys|Everybody (Backstreet's Back)","Spice Girls|Wannabe","Lady Gaga|Bad Romance",
     "Lady Gaga|Poker Face","Rihanna|Umbrella","Beyoncé|Crazy in Love","Bruno Mars|Uptown Funk","Ed Sheeran|Shape of You","The Weeknd|Blinding Lights",
@@ -71,6 +76,7 @@ window.SONGS = {
     "a-ha|Take On Me","Prince|Purple Rain","George Michael|Faith","Robbie Williams|Angels","Sabrina Carpenter|Espresso"
   ],
   "Rock": [
+    "Queen & David Bowie|Under Pressure",
     "Queen|Bohemian Rhapsody","Queen|We Will Rock You","Queen|Don't Stop Me Now","AC/DC|Highway to Hell","AC/DC|Back in Black","Guns N' Roses|Sweet Child O' Mine",
     "Nirvana|Smells Like Teen Spirit","Bon Jovi|Livin' on a Prayer","Bon Jovi|It's My Life","The Rolling Stones|Paint It Black","Led Zeppelin|Stairway to Heaven",
     "U2|With or Without You","Red Hot Chili Peppers|Californication","Oasis|Wonderwall","Coldplay|Viva la Vida","The White Stripes|Seven Nation Army",
@@ -79,6 +85,7 @@ window.SONGS = {
     "Bruce Springsteen|Born in the U.S.A.","Eagles|Hotel California"
   ],
   "Dance ed elettronica": [
+    "Gabry Ponte|La danza delle streghe",
     "Corona|The Rhythm of the Night","Haddaway|What Is Love","Gala|Freed from Desire","Ace of Base|All That She Wants","Dr. Alban|It's My Life","2 Unlimited|No Limit",
     "Snap!|Rhythm Is a Dancer","La Bouche|Be My Lover","Vengaboys|Boom, Boom, Boom, Boom!!","Alexia|Uh La La La","Robert Miles|Children","Whigfield|Saturday Night",
     "Daft Punk|One More Time","Daft Punk|Get Lucky","Avicii|Wake Me Up","Avicii|Levels","David Guetta|Titanium","Calvin Harris|Summer","Bob Sinclar|Love Generation",

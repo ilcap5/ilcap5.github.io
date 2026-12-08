@@ -22,7 +22,7 @@
       "UB40|Red Red Wine","UB40|Kingston Town","UB40|(I Can't Help) Falling in Love with You","Inner Circle|Bad Boys","Inner Circle|Sweat (A La La La La Long)","Shaggy|Angel",
       "Shaggy|Oh Carolina","Sean Paul|Like Glue","Damian Marley|Welcome to Jamrock","Ziggy Marley|Tomorrow People","Eddy Grant|Electric Avenue","Eddy Grant|Gimme Hope Jo'anna",
       "Musical Youth|Pass the Dutchie","Big Mountain|Baby, I Love Your Way","Johnny Nash|I Can See Clearly Now","Burning Spear|Marcus Garvey","Gregory Isaacs|Night Nurse",
-      "Black Uhuru|Guess Who's Coming to Dinner","Steel Pulse|Your House","Chaka Demus & Pliers|Tease Me","Chaka Demus & Pliers|Murder She Wrote","Ini Kamoze|Here Comes the Hotstepper",
+      "Steel Pulse|Your House","Chaka Demus & Pliers|Tease Me","Chaka Demus & Pliers|Murder She Wrote","Ini Kamoze|Here Comes the Hotstepper",
       "Bob Marley & The Wailers|Sun Is Shining","Alborosie|Kingston Town","Sud Sound System|Le radici ca tieni",
       "Chronixx|Here Comes Trouble","Koffee|Toast","Matisyahu|One Day","Magic!|Rude","Protoje|Who Knows","Bob Marley & The Wailers|Exodus"
     ],
@@ -70,7 +70,7 @@
       "Rosé|On the Ground","Lisa|Money","Jennie|Solo","Jennie|Mantra","TWICE|TT","TWICE|Fancy","TWICE|What Is Love?","Stray Kids|God's Menu","Stray Kids|S-Class","NewJeans|Super Shy",
       "NewJeans|Hype Boy","NewJeans|Ditto","IVE|Love Dive","IVE|I Am","aespa|Supernova","aespa|Next Level","LE SSERAFIM|Antifragile","(G)I-DLE|Queencard","ITZY|Wannabe",
       "SEVENTEEN|Super","EXO|Love Shot","BIGBANG|Bang Bang Bang","BIGBANG|Fantastic Baby","Girls' Generation|Gee","Wonder Girls|Nobody","Red Velvet|Psycho","Red Velvet|Russian Roulette",
-      "MAMAMOO|Hip","IU|Good Day","SUNMI|Gashina","ENHYPEN|Bite Me","TXT|0X1=LOVESONG (I Know I Love You)","ATEEZ|Bouncy (K-Hot Chilli Peppers)","KATSEYE|Gnarly","HUNTR/X|Golden"
+      "MAMAMOO|Hip","IU|Good Day","SUNMI|Gashina","ENHYPEN|Bite Me","ATEEZ|Bouncy (K-Hot Chilli Peppers)","KATSEYE|Gnarly","HUNTR/X|Golden"
     ]
   };
   const key = window.songKey;

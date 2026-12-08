@@ -3,7 +3,7 @@
 (function () {
   const ADD = {
     "Italiana anni 60 e 70": [
-      "Mina|Grande grande grande","Mina|Parole parole","Mina|Tintarella di luna","Mina|Il cielo in una stanza","Mina|Se c'è una cosa che mi fa impazzire",
+      "Mina|Grande grande grande","Mina|Parole parole","Mina|Tintarella di luna","Mina|Il cielo in una stanza",
       "Adriano Celentano|Il ragazzo della via Gluck","Adriano Celentano|24.000 baci","Adriano Celentano|Prisencolinensinainciusol","Adriano Celentano|Una carezza in un pugno",
       "Domenico Modugno|Vecchio frack","Domenico Modugno|Piove (Ciao ciao bambina)","Gianni Morandi|Fatti mandare dalla mamma","Gianni Morandi|Scende la pioggia",
       "Rita Pavone|Viva la pappa col pomodoro","Rita Pavone|Cuore","Lucio Battisti|La canzone del sole","Lucio Battisti|Pensieri e parole","Lucio Battisti|Un'avventura",
@@ -30,16 +30,16 @@
       "Savage|Only You","Pino Daniele|Je so' pazzo","Pino Daniele|Napule è","Enrico Ruggeri|Mistero",
       "Mango|Oro","Mango|Bella d'estate","Paolo Conte|Azzurro",
       "Riccardo Cocciante|Se stiamo insieme","Riccardo Cocciante|Margherita","Marcella Bella|Nell'aria","Viola Valentino|Comprami","Fiordaliso|Non voglio mica la luna",
-      "Amedeo Minghi & Mietta|Vattene amore","Francesco Baccini|Le donne di Modena","Scialpi|Rocking Rolling","Gruppo Italiano|Tropicana",
-      "Righeira|No tengo dinero","Sergio Caputo|Un sabato italiano","Jovanotti|Gimme Five","Jovanotti|La mia moto","Claudio Baglioni|La vita è adesso","Paola Turci|Bambini"
+      "Amedeo Minghi & Mietta|Vattene amore","Francesco Baccini|Le donne di Modena","Gruppo Italiano|Tropicana",
+      "Righeira|No tengo dinero","Sergio Caputo|Un sabato italiano","Jovanotti|Gimme Five","Claudio Baglioni|La vita è adesso","Paola Turci|Bambini"
     ],
     "Italiana anni 90": [
-      "883|Una canzone d'amore","883|Rotta per casa di Dio","883|Bella vera","883|Tieni il tempo","883|Il grande incubo","883|La regola dell'amico",
+      "883|Una canzone d'amore","883|Bella vera","883|Tieni il tempo","883|Il grande incubo","883|La regola dell'amico",
       "Laura Pausini|Incancellabile","Laura Pausini|Le cose che vivi","Laura Pausini|Ascolta il tuo cuore","Jovanotti|Serenata rap","Jovanotti|Bella","Jovanotti|Ragazzo fortunato",
       "Ligabue|Urlando contro il cielo","Ligabue|Ho messo via","Ligabue|Piccola stella senza cielo","Vasco Rossi|Gli spari sopra","Vasco Rossi|Rewind","Vasco Rossi|Senza parole",
-      "Vasco Rossi|Delusa","Articolo 31|Così com'è","Articolo 31|Domani smetto","Articolo 31|L'italiano medio","Eiffel 65|Move Your Body","Gigi D'Agostino|Bla Bla Bla",
+      "Vasco Rossi|Delusa","Articolo 31|Domani smetto","Articolo 31|L'italiano medio","Eiffel 65|Move Your Body","Gigi D'Agostino|Bla Bla Bla",
       "Gigi D'Agostino|La passion","Eros Ramazzotti|Cose della vita","Eros Ramazzotti|Un'altra te","Zucchero|Miserere","Zucchero|Così celeste","Max Pezzali|La dura legge del gol",
-      "Elio e le Storie Tese|Servi della gleba","Neffa|La mia signorina","Lunapop|Un giorno migliore","Daniele Silvestri|Il flamenco della doccia","Irene Grandi|La tua ragazza sempre",
+      "Neffa|La mia signorina","Lunapop|Un giorno migliore","Irene Grandi|La tua ragazza sempre",
       "Carmen Consoli|Confusa e felice","Paolo Vallesi|La forza della vita","Marco Masini|Vaffanculo","Marco Masini|T'innamorerai","Nek|Se io non avessi te","Nek|Laura non c'è",
       "Biagio Antonacci|Iris (Tra le tue poesie)","Biagio Antonacci|Quanto tempo e ancora","Alex Britti|Oggi sono io","Alex Britti|Solo una volta (o tutta la vita)",
       "Raf|Infinito","Gianluca Grignani|La mia storia tra le dita","Gianluca Grignani|Destinazione paradiso","Francesco Baccini|Qua qua quando","Giorgia|Come saprei",
@@ -53,15 +53,15 @@
       "Elisa|Una poesia anche per te","Negramaro|Solo3min","Negramaro|Nuvole e lenzuola","Negramaro|Meraviglioso","Modà|La notte","Modà|Come un pittore",
       "Cesare Cremonini|Le sei e ventisei","Cesare Cremonini|Vieni a vedere perché","Giorgia|Gocce di memoria","Gianna Nannini|Meravigliosa creatura","Vasco Rossi|Siamo soli",
       "Vasco Rossi|Il mondo che vorrei","Ligabue|Il giorno dei giorni","Jovanotti|Mi fido di te","Jovanotti|Tutto l'amore che ho","Jovanotti|Baciami ancora",
-      "Fabri Fibra|Idee stupide","Le Vibrazioni|Vieni da me","Zero Assoluto|Appena prima di partire","Zero Assoluto|Semplicemente","Finley|Tutto è possibile",
-      "Tiromancino|Imparare dal vento","Dolcenera|Un sogno di libertà","Marco Mengoni|Credimi ancora","Emma|Cercavo amore","Alessandra Amoroso|Estranei a partire da ieri",
+      "Fabri Fibra|Idee stupide","Le Vibrazioni|Vieni da me","Zero Assoluto|Appena prima di partire","Zero Assoluto|Semplicemente",
+      "Tiromancino|Imparare dal vento","Marco Mengoni|Credimi ancora","Emma|Cercavo amore","Alessandra Amoroso|Estranei a partire da ieri",
       "Noemi|Briciole","Francesco Renga|Meravigliosa (La luna)","Laura Pausini|Resta in ascolto","Laura Pausini|Primavera in anticipo","Eros Ramazzotti|Fuoco nel fuoco",
       "Eros Ramazzotti & Cher|Più che puoi","Zucchero|Baila (Sexy Thing)","Nek|Lascia che io sia","Nek|Instabile","Biagio Antonacci|Pazzo di lei","Biagio Antonacci|Sappi amore mio",
       "Max Pezzali|Il mondo insieme a te","Gigi D'Alessio|Non dirgli mai","Gigi D'Alessio & Anna Tatangelo|Il cammino dell'età","Paola & Chiara|Festival",
-      "Paola & Chiara|Kamasutra","Gianluca Grignani|L'aiuola","Raf|Ossigeno","Giusy Ferreri|Novembre","Giusy Ferreri|Non ti scordar mai di me","Simone Cristicchi|Ti regalerò una rosa",
+      "Gianluca Grignani|L'aiuola","Giusy Ferreri|Novembre","Giusy Ferreri|Non ti scordar mai di me","Simone Cristicchi|Ti regalerò una rosa",
       "Povia|Vorrei avere il becco","Sugarfree|Cleopatra","Gemelli Diversi|Mary","Gemelli Diversi|Musica","J-Ax|Ti amo o ti ammazzo","Caparezza|Il secondo secondo me",
-      "Daniele Silvestri|Il mio nemico","Mario Venuti|Veramente","Carmen Consoli|L'ultimo bacio","Paolo Meneguzzi|Musica","Lost|Sulla mia pelle",
-      "Valerio Scanu|Per tutte le volte che","Arisa|Sincerità","Marco Carta|La forza mia","Irene Grandi|Prima di partire per un lungo viaggio","Fabrizio Moro|Pensa"
+      "Daniele Silvestri|Il mio nemico","Mario Venuti|Veramente","Carmen Consoli|L'ultimo bacio","Paolo Meneguzzi|Musica",
+      "Arisa|Sincerità","Marco Carta|La forza mia","Irene Grandi|Prima di partire per un lungo viaggio","Fabrizio Moro|Pensa"
     ],
     "Italiana di oggi": [
       "Måneskin|I Wanna Be Your Slave","Måneskin|Coraline","Måneskin|Torna a casa","Mahmood|Tuta gold","Mahmood|Barrio","Marco Mengoni|Guerriero","Elodie|Tribale",
@@ -73,19 +73,19 @@
       "Boomdabash & Loredana Bertè|Non ti dico no","Takagi & Ketra|Amore e capoeira","Baby K & Giusy Ferreri|Roma-Bangkok","Fred De Palma & Ana Mena|Una volta ancora",
       "Ernia|Superclassico","Madame|Il bene nel male","La Rappresentante di Lista|Ciao ciao","Achille Lauro|C'est la vie","Sangiovanni|Malibu","Aka 7even|Loca",
       "Gianni Morandi|Apri tutte le porte","Mara Sattei|Altalene","Clara|Diamanti grezzi","Big Mama|La rabbia non ti basta","Il Volo|Grande amore",
-      "Cesare Cremonini|Ora che non ho più te","Levante|Tikibombom","Fulminacci|Tutte le volte","Pinguini Tattici Nucleari|Ringo Starr","Pinguini Tattici Nucleari|Pastello bianco",
+      "Cesare Cremonini|Ora che non ho più te","Levante|Tikibombom","Pinguini Tattici Nucleari|Ringo Starr","Pinguini Tattici Nucleari|Pastello bianco",
       "Pinguini Tattici Nucleari|Rubami la notte","Lo Stato Sociale|Una vita in vacanza","Ermal Meta|Vietato morire","Willie Peyote|Mai dire mai (La locura)","Emma|Apnea",
-      "Fiorella Mannoia|Che sia benedetta","Rkomi|Partigiano reggiano","Marco Mengoni|Ma stasera","Negramaro|Ora ti canterò il mare",
+      "Fiorella Mannoia|Che sia benedetta","Marco Mengoni|Ma stasera","Negramaro|Ora ti canterò il mare",
       "Gaia|Chega","Bresh|La tana del granchio","Tony Effe|Damme 'na mano","Fedez|Di rose e di spine","Lucio Corsi|Volevo essere un duro"
     ],
     "Rap italiano": [
-      "Fabri Fibra|Il più forte","Fabri Fibra|Tranne te","Club Dogo|Puro bogotà","J-Ax & Fedez|Vorrei ma non posto",
+      "Fabri Fibra|Il più forte","Fabri Fibra|Tranne te","J-Ax & Fedez|Vorrei ma non posto",
       "J-Ax & Fedez|Senza pagare","Salmo|Lunedì","Salmo|Perdonami","Salmo|Kumite","Marracash|Bastavano le briciole","Marracash|Body Parts - I denti",
       "Guè|Bling Bling (Oro)","Guè|Brivido","Sfera Ebbasta|Ciny","Sfera Ebbasta|Bottiglie privè","Sfera Ebbasta|Mademoiselle","Sfera Ebbasta|Pablo",
       "Ghali|Habibi","Ghali|Wily Wily","Lazza|Ouv3rture","Caparezza|Abiura di me","Caparezza|Vengo dalla Luna",
       "Emis Killa|Maracanã","Emis Killa|3 messaggi in segreteria","Capo Plaza|Allenamento #2","Shiva|Take 4",
-      "Tedua|Vertigini","Madame|Sciccherie","Massimo Pericolo|7 miliardi","Noyz Narcos|Localz Only","Coez|Faccio un casino","Achille Lauro|Thoiry RMX",
-      "Fedez|Cigno nero","Fedez|Magnifico","Baby Gang|Mentalità","Paky|Rozzi","Dark Polo Gang|Cono gelato",
+      "Tedua|Vertigini","Madame|Sciccherie","Massimo Pericolo|7 miliardi","Noyz Narcos|Localz Only","Coez|Faccio un casino",
+      "Fedez|Cigno nero","Fedez|Magnifico","Paky|Rozzi","Dark Polo Gang|Cono gelato",
       "Articolo 31|Spirale ovale","Frankie hi-nrg mc|Fight da faida","Gemelli Diversi|Un attimo ancora",
       "Ernia|Bella","Anna|Désolée"
     ],
@@ -169,9 +169,8 @@
       "Le Vibrazioni|Raggio di sole","Måneskin|Vent'anni","Måneskin|Morirò da re","Litfiba|Il mio corpo che cambia","Piero Pelù|Toro loco",
       "Elio e le Storie Tese|Tapparella","Rino Gaetano|Berta filava","Modena City Ramblers|In un giorno di pioggia","Nomadi|Dio è morto","Nomadi|Un pugno di sabbia",
       "PFM|Impressioni di settembre","Banco del Mutuo Soccorso|R.I.P.","Litfiba|Fata Morgana","Zucchero|Diavolo in me","Vasco Rossi|Liberi liberi","Ligabue|Hai un momento, Dio?",
-      
       "Bandabardò|Manifesto","Negrita|Ho imparato a sognare","Pooh|Dammi solo un minuto","Litfiba|Tex","CCCP Fedeli alla linea|Emilia paranoica","CSI|Del mondo",
-      "Il Muro del Canto|L'amore mio non more","Daniele Silvestri|Salirò","Måneskin|Mammamia","Litfiba|Vivere il mio tempo"
+      "Daniele Silvestri|Salirò","Måneskin|Mammamia","Litfiba|Vivere il mio tempo"
     ],
     "Cantautori": [
       "Fabrizio De André|Via del Campo","Fabrizio De André|Don Raffaè","Fabrizio De André|Il bombarolo","Francesco De Gregori|Buonanotte fiorellino","Francesco De Gregori|Titanic",

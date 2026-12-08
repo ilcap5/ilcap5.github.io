@@ -7,7 +7,7 @@
 <meta name="description" content="Gioco a squadre per serate tra amici: si ascoltano pochi secondi di una canzone e ci si prenota dal telefono per indovinare titolo e cantante.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 <style>
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px max(4vw,16px);background:var(--violet);color:#fff;position:relative}
 .top::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:var(--rainbow)}
@@ -17,7 +17,7 @@
 .steps button{padding:6px 12px;min-height:0;border-radius:999px;font-weight:800;font-size:14px;color:#cdb8f0;background:rgba(255,255,255,.08);box-shadow:none;border:0;cursor:pointer;transition:background .2s,transform .15s}
 .steps button:hover:not(:disabled):not(.on){background:rgba(255,255,255,.26);color:#fff;transform:translateY(-1px)}
 .steps button.on{background:var(--sun);color:var(--ink)}.steps button.done{color:#fff;background:rgba(255,255,255,.18)}
-.steps button:disabled{opacity:.45;cursor:default}
+.steps button:disabled{cursor:default;opacity:1}.steps button:disabled:not(.on){opacity:.55}
 main{max-width:1240px;margin:0 auto;padding:clamp(22px,3vw,36px) max(4vw,16px) 110px}
 .foot{position:fixed;left:0;right:0;bottom:0;background:rgba(255,246,250,.95);backdrop-filter:blur(6px);border-top:2px solid var(--line);padding:12px max(4vw,16px);display:flex;justify-content:space-between;gap:10px;z-index:5}
 .foot .msg{color:var(--ko);font-weight:800;align-self:center}
@@ -61,6 +61,9 @@ main{max-width:1240px;margin:0 auto;padding:clamp(22px,3vw,36px) max(4vw,16px) 1
 .twist{border-radius:32px;background:radial-gradient(circle at 12% 0%,#7b2cbf 0,#3c096c 42%,#1a0033 100%);color:#fff;padding:clamp(22px,3vw,40px);position:relative;overflow:hidden;box-shadow:0 12px 0 #12002a}
 .twist::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--rainbow)}
 .twist::after{content:"";position:absolute;width:520px;height:520px;right:-160px;top:-220px;border-radius:50%;background:radial-gradient(circle,rgba(255,190,11,.3),transparent 65%);pointer-events:none}
+body.twfull main{max-width:none;padding:0}
+body.twfull .twist{border-radius:0;box-shadow:none;min-height:calc(100vh - 66px);padding:clamp(28px,4vh,48px) max(4vw,calc((100vw - 1240px)/2)) 120px;display:flex;flex-direction:column;justify-content:center}
+body.twfull .twist::before{display:none}
 .twhero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:center;position:relative;z-index:1}
 .twtxt h2{font-size:clamp(40px,5.4vw,72px);line-height:.98;color:var(--sun);text-shadow:4px 4px 0 var(--pink)}
 .twtxt p{font-size:clamp(17px,1.5vw,20px);line-height:1.45;opacity:.92;margin:14px 0 0;max-width:560px}
@@ -296,8 +299,14 @@ main{max-width:1240px;margin:0 auto;padding:clamp(22px,3vw,36px) max(4vw,16px) 1
 .surp strong{font-family:var(--D);font-weight:400;font-size:21px;display:block}.surp span{font-size:15px;color:var(--mute)}
 .intro .art svg{width:min(180px,30vw);height:auto;display:block;margin:0 auto 6px;animation:zoom .6s cubic-bezier(.2,1.6,.4,1)}
 .fin .art-trophy{width:min(170px,30vw);height:auto;animation:zoom .7s cubic-bezier(.2,1.6,.4,1)}
-.mang{display:grid;gap:6px;margin-top:10px}.mang label{display:grid;grid-template-columns:90px minmax(0,1fr);align-items:center;gap:8px;font-weight:800;font-size:15px}
-.mang select{min-height:42px;border:2px solid var(--line);border-radius:12px;padding:4px 10px;font:inherit;font-weight:700;background:#fff;color:var(--ink)}
+.maned{display:grid;gap:12px;margin-top:12px}
+.manlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.manc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;background:#f6effc;border:2px solid #e6d6f7;border-radius:14px;padding:8px}
+.manc b{width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:14px}
+.manc button{min-height:34px;width:34px;padding:0;border-radius:50%;background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none;font-size:16px}
+.manc button:disabled{opacity:.3}
+.manbtns{display:flex;gap:8px;flex-wrap:wrap}
+.manc select{min-height:42px;border:2px solid var(--line);border-radius:12px;padding:4px 10px;font:inherit;font-weight:700;background:#fff;color:var(--ink)}
 .mrank{display:grid;gap:6px;margin:14px auto 6px;max-width:520px;text-align:left}.mrank div{display:grid;grid-template-columns:34px 1fr auto auto;gap:10px;align-items:center;background:rgba(255,255,255,.1);border-left:8px solid var(--c);border-radius:12px;padding:8px 12px;font-size:20px;font-weight:800}
 .mrank em{font-style:normal;color:var(--mint);font-size:16px}.mrank b{font-family:var(--D);font-weight:400;font-size:24px}
 .condpop{position:fixed;inset:0;z-index:60;background:rgba(20,5,40,.75);display:grid;place-items:center;padding:20px}.condpop .card{max-width:420px;text-align:center;display:grid;gap:10px}
@@ -424,10 +433,18 @@ body.game .stage .eq{height:64px;max-width:760px;width:90%;gap:4px}
 .pod .pn{font-weight:900;margin-bottom:6px;font-size:17px;color:#fff}
 .race{position:relative;width:min(1100px,100%);height:min(92vh,860px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:14px}
 .rtop{min-height:clamp(110px,18vh,190px);display:grid;place-items:center}
-.rt{font-family:var(--D);font-size:clamp(30px,4.6vw,60px);line-height:1.05;animation:pop .45s ease-out}
+.rt{font-family:var(--D);font-size:clamp(30px,4.6vw,60px);line-height:1.05;animation:rtin .45s cubic-bezier(.2,.9,.3,1)}
+@keyframes rtin{0%{opacity:0;transform:translateY(18px)}100%{opacity:1;transform:none}}
+.fin:not(.hidden){animation:finin .6s ease-out}
+@keyframes finin{0%{opacity:0}100%{opacity:1}}
+.rc{transition:opacity .7s,filter .7s}
+.rpos{transition:opacity .4s,transform .4s cubic-bezier(.2,1.6,.4,1)}.rpos:empty{opacity:0;transform:scale(.4)}
+.rbtn{animation:rtin .6s ease-out}
+.rskip{position:absolute;right:22px;bottom:18px;font-size:14px;font-weight:700;opacity:.55;z-index:2}
+.fin.boom .rskip{display:none}
 .fin.duel .rt{animation:breathe .6s ease-in-out infinite alternate}
 .rbars{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(8px,2vw,26px);align-items:end;min-height:0;border-bottom:4px solid rgba(255,255,255,.35);padding:0 2vw}
-.rc{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto auto;justify-items:center;transition:opacity .5s,filter .5s}
+.rc{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto auto;justify-items:center}
 .rcol{position:relative;width:min(140px,100%);height:100%;display:flex;align-items:flex-end}
 .rbar{position:relative;width:100%;border-radius:18px 18px 0 0;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c));box-shadow:0 0 30px color-mix(in srgb,var(--c) 50%,transparent)}
 .rnum{position:absolute;bottom:calc(100% + 44px);left:50%;transform:translateX(-50%);font-family:var(--D);font-size:clamp(26px,3vw,40px);white-space:nowrap}
@@ -438,6 +455,7 @@ body.game .stage .eq{height:64px;max-width:760px;width:90%;gap:4px}
 @keyframes thud{0%{transform:scaleY(1.04)}100%{transform:scaleY(1)}}
 .fin.duel .rc:not(.stop) .rbar{animation:glow .5s ease-in-out infinite alternate}
 @keyframes glow{to{box-shadow:0 0 60px var(--c)}}
+.fin .rc.win{gap:0}
 .rc.win .rbar{box-shadow:0 0 80px var(--sun),0 0 0 4px var(--sun)}.rc.win .rav{transform:translateX(-50%) scale(1.3);transition:transform .5s cubic-bezier(.2,1.6,.4,1)}
 .rwin{display:flex;align-items:center;gap:20px;text-align:left;animation:zoom .7s cubic-bezier(.2,1.6,.4,1)}
 .rtro svg{width:clamp(90px,12vh,150px);height:auto;display:block}
@@ -462,7 +480,7 @@ body.game .stage .eq{height:64px;max-width:760px;width:90%;gap:4px}
   <div class="cover" id="cover"></div>
   <div class="heroTxt">
     <h1>Indovina la canzone</h1>
-    <p class="sub">Bastano tre note. Chi la canta per primo?</p>
+    <p class="sub">Bastano tre note. Chi la riconosce per primo?</p>
     <button class="pink go" id="bStart">Comincia la partita</button>
     <div class="resume hidden" id="resumeBox"><button class="teal" id="bResume">Riprendi la partita</button><span id="resumeTxt"></span><button class="ghost" id="bDrop" type="button">Scarta</button></div>
   </div>
@@ -531,9 +549,19 @@ body.game .stage .eq{height:64px;max-width:760px;width:90%;gap:4px}
     <div class="sec" style="--c:#fb5607">
       <header><b data-ico="len"></b><div><h3 id="lenTitle">Quante canzoni</h3><p>Trascinate il cursore o scegliete un valore</p></div></header>
       <div class="body"><div id="slN"></div><div id="slP"></div>
-        <div class="sub" id="manBox"><h4>Partita a manche</h4><div class="presets" id="man" style="--c:#fb5607"><button data-v="0">No</button><button data-v="2">2 manche</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button></div>
-          <div class="mang" id="manG"></div><p class="note" id="manTxt"></p></div>
         <p class="note hidden" id="freeTxt">Nessun limite: la partita finisce quando premete "Termina partita". In caso di parità si va allo spareggio.</p></div>
+    </div>
+    <div class="sec full" style="--c:#8338ec" id="secMan">
+      <header><b data-ico="gen"></b><div><h3>Manche</h3><p>La partita divisa in tempi, ognuno con i suoi generi</p></div></header>
+      <div class="body">
+        <div class="tog" id="manTog" role="switch" tabindex="0"><div><strong>Partita a manche</strong><br><span id="manTogTxt"></span></div><div class="switch"></div></div>
+        <div class="maned hidden" id="manEd">
+          <div class="manlist" id="manG"></div>
+          <div class="manbtns"><button class="ghost small" type="button" id="manAdd">+ Aggiungi manche</button><button class="ghost small" type="button" id="manRnd">Tutte a sorpresa</button></div>
+          <div class="sub" id="manLenBox"><h4>Canzoni per manche</h4><div class="presets" id="manLen" style="--c:#8338ec"><button data-v="4">4</button><button data-v="5">5</button><button data-v="6">6</button><button data-v="8">8</button><button data-v="10">10</button><button data-v="12">12</button></div></div>
+          <p class="note" id="manTxt"></p>
+        </div>
+      </div>
     </div>
     <div class="sec" style="--c:#06d6a0;--hc:#22113f">
       <header><b data-ico="time"></b><div><h3>Tempo per rispondere</h3><p>Chi si prenota deve rispondere</p></div></header>
@@ -555,7 +583,7 @@ body.game .stage .eq{height:64px;max-width:760px;width:90%;gap:4px}
       <header><b data-ico="src"></b><div><h3>Da dove arriva</h3><p>Anteprime pronte o la vostra musica</p></div></header>
       <div class="body">
         <div class="tiles" id="src">
-          <button class="tile" data-v="web"><strong>Anteprime online</strong><span>Quasi 2.800 brani originali, spesso dal ritornello</span></button>
+          <button class="tile" data-v="web"><strong>Anteprime online</strong><span>Oltre 2.700 brani originali, spesso dal ritornello</span></button>
           <button class="tile" data-v="files"><strong>La tua musica</strong><span>MP3 dal PC: partono dalla prima nota</span></button>
         </div>
         <div class="hidden" id="fileBox" style="display:grid;gap:8px">
@@ -721,15 +749,15 @@ body.game .stage .eq{height:64px;max-width:760px;width:90%;gap:4px}
 </div>
 <audio id="player" preload="auto"></audio>
 
-<script src="songs.js?v=16"></script>
-<script src="songs2.js?v=16"></script>
-<script src="songs3.js?v=16"></script>
-<script src="songs4.js?v=16"></script>
-<script src="cover.js?v=16"></script>
-<script src="match.js?v=16"></script>
-<script src="fx.js?v=16"></script>
-<script src="art.js?v=16"></script>
-<script src="net.js?v=16"></script>
+<script src="songs.js?v=17"></script>
+<script src="songs2.js?v=17"></script>
+<script src="songs3.js?v=17"></script>
+<script src="songs4.js?v=17"></script>
+<script src="cover.js?v=17"></script>
+<script src="match.js?v=17"></script>
+<script src="fx.js?v=17"></script>
+<script src="art.js?v=17"></script>
+<script src="net.js?v=17"></script>
 <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
@@ -755,7 +783,9 @@ const audio=$("player");
 let cfg=Object.assign({mode:"n",n:20,target:15,secs:3,more:3,from:"0",ans:15,src:"web",play:"teams",pts:{both:2,title:1,artist:.5,wrong:-1,bonus:1},genres:Object.keys(SONGS),dbl:true,h2h:true,every:5},store.get("cfg4",{}));
 if(cfg.gv!==3){cfg.genres=Object.keys(SONGS);cfg.gv=3}
 if(cfg.pts.bonus===undefined)cfg.pts.bonus=cfg.pts.verse??1;delete cfg.pts.verse;delete cfg.pts.year;
-if(cfg.man===undefined)cfg.man="0";if(!Array.isArray(cfg.manG))cfg.manG=[];if(!["web","files"].includes(cfg.src))cfg.src="web";
+if(!Array.isArray(cfg.manG))cfg.manG=[];
+if(cfg.manOn===undefined){cfg.manOn=+cfg.man>1;if(cfg.manOn)cfg.manG=Array.from({length:+cfg.man},(_,i)=>cfg.manG[i]||"all")}delete cfg.man;
+if(cfg.manG.length<2)cfg.manG=["all","all"];if(!cfg.manLen)cfg.manLen=6;if(!["web","files"].includes(cfg.src))cfg.src="web";
 const solo=()=>cfg.play==="solo";
 const W=(t,p)=>solo()?p:t; // testo per squadre / per giocatori singoli
 cfg.genres=cfg.genres.filter(g=>SONGS[g]);
@@ -771,9 +801,9 @@ let tPlay=null,tTick=null,tAns=null,curUrl=null,startAt=0;
 
 /* ---------- passi ---------- */
 function go(n){
-  step=n;document.body.classList.toggle("game",n===6);
+  step=n;document.body.classList.toggle("game",n===6);document.body.classList.toggle("twfull",n===2);
   document.querySelectorAll("[data-step]").forEach(s=>s.classList.toggle("hidden",+s.dataset.step!==n));
-  $("steps").innerHTML=STEPS.map((s,i)=>`<button type="button" data-go="${i}" class="${i===n?"on":i<n?"done":""}" ${i===7&&!fin?"disabled":""}>${i+1}. ${i===5?W("Squadre","Giocatori"):s}</button>`).join("");
+  $("steps").innerHTML=STEPS.map((s,i)=>`<button type="button" data-go="${i}" class="${i===n?"on":i<n?"done":""}" ${i>4?"disabled":""}>${i+1}. ${i===5?W("Squadre","Giocatori"):s}</button>`).join("");
   $("foot").classList.toggle("hidden",!(n>=1&&n<=5));
   $("bFwd").textContent=["","Avanti: i colpi di scena","Imposta la partita","Avanti: la musica","Avanti: "+W("le squadre","i giocatori"),"Inizia la partita"][n]||"Avanti";
   $("footMsg").textContent="";
@@ -796,7 +826,7 @@ function saveGame(){
     store.set("save",{v:1,at:Date.now(),cfg,round,teams,players,hist:hist.slice(-200),jolly,
       plan:plan?{k:plan.k,rounds:[...plan.rounds],done:plan.done}:null,lastSpecial,lastVerse,halfDone,
       pool:fl?null:pool.map(S2),taken:[...taken],
-      man:man?{k:man.k,sizes:man.sizes,ends:man.ends,labels:man.labels,idx:man.idx,start:man.start,pools:fl?null:man.pools.map(p=>p.map(S2))}:null,
+      man:man?{...man,pools:fl?null:man.pools.map(p=>p.map(S2))}:null,
       log:[...$("log").children].slice(0,40).map(x=>x.textContent)});
   },800);
 }
@@ -819,7 +849,7 @@ $("bResume").onclick=()=>{
   if(cfg.src==="files"){pool=files.map(f=>({...f})).filter(x=>!taken.has(skey(x)));shuffle(pool)}else pool=(sv.pool||[]).map(fromS2);
   man=null;
   if(sv.man){
-    man=Object.assign({},sv.man,{pools:sv.man.pools?sv.man.pools.map(p=>p.map(fromS2)):sv.man.labels.map(()=>shuffle(pool.slice()))});
+    man=Object.assign({n:true,len:cfg.manLen,sel:sv.man.labels.map(()=>"all")},sv.man,{pools:sv.man.pools?sv.man.pools.map(p=>p.map(fromS2)):sv.man.labels.map(()=>shuffle(pool.slice()))});
   }
   cur=null;nextUp=null;queue=[];answering=null;out.clear();phase="idle";last=null;special=null;tb=null;fin=null;adj=null;verse=null;vres=null;yq=null;yres=null;found=null;
   $("log").innerHTML=(sv.log||[]).map(t=>`<div>${esc(t)}</div>`).join("");
@@ -831,17 +861,10 @@ $("bResume").onclick=()=>{
 };
 $("bBack").onclick=()=>go(step-1);
 // menu in alto: si salta direttamente alla pagina voluta; "Partita" avvia (o riprende) la partita
-function canStart(){
-  if(cfg.src==="web"&&!cfg.genres.length){go(4);$("footMsg").textContent="Scegli almeno un genere";return false}
-  if(cfg.src==="files"&&!files.length){go(4);$("footMsg").textContent="Scegli la cartella con la musica";return false}
-  if(teams.length<2){go(5);$("footMsg").textContent=W("Servono almeno due squadre","Servono almeno due giocatori");return false}
-  return true;
-}
 $("steps").onclick=e=>{
   const b=e.target.closest("[data-go]");if(!b||b.disabled)return;const i=+b.dataset.go;if(i===step)return;
   FX.unlock();store.set("cfg4",cfg);
-  if(i===6){if(round&&!fin){go(6);return}if(canStart())startGame();return}
-  if(i===7){if(fin)go(7);return}
+  if(i>4)return; // squadre e partita solo con i pulsanti in basso: niente partenze per sbaglio
   go(i);
 };
 $("bFwd").onclick=()=>{
@@ -897,18 +920,31 @@ function choice(id,key){
   const draw=()=>el.querySelectorAll("[data-v]").forEach(b=>b.classList.toggle("on",String(cfg[key])===b.dataset.v));redraws.push(draw);
   el.addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;cfg[key]=b.dataset.v;draw();rulesUI()});draw();
 }
-choice("mode","mode");choice("src","src");choice("from","from");choice("man","man");
+choice("mode","mode");choice("src","src");choice("from","from");
 // manche: per ognuna si sceglie da quali generi arrivano le canzoni
 function manOpts(){return `<option value="all">Tutti i generi scelti</option><option value="rnd">Genere a sorpresa</option>`+Object.entries(GROUPS).map(([h,gs])=>`<optgroup label="${esc(h)}"><option value="g:${esc(h)}">Tutto: ${esc(h)}</option>${gs.filter(g=>SONGS[g]).map(g=>`<option value="x:${esc(g)}">${esc(g)}</option>`).join("")}</optgroup>`).join("")}
 function drawMan(){
-  const k=+cfg.man,on=cfg.mode==="n"&&k>1;$("manBox").classList.toggle("hidden",cfg.mode!=="n");
-  const gen=cfg.src!=="files";
-  $("manG").innerHTML=on&&gen?Array.from({length:k},(_,i)=>`<label>Manche ${i+1}<select data-i="${i}">${manOpts()}</select></label>`).join(""):"";
+  const on=!!cfg.manOn,k=cfg.manG.length,gen=cfg.src!=="files";
+  $("manTogTxt").textContent=on?`${k} manche`:"Tutta la partita con gli stessi generi";
+  $("manEd").classList.toggle("hidden",!on);
+  if(!on)return;
+  const C=["#ff006e","#fb5607","#ffbe0b","#06d6a0","#3a86ff","#8338ec"];
+  $("manG").innerHTML=cfg.manG.map((v,i)=>`<div class="manc" style="--c:${C[i%6]}"><b>${i+1}</b>${gen?`<select data-i="${i}" aria-label="Generi della manche ${i+1}">${manOpts()}</select>`:`<span>Manche ${i+1}</span>`}<button type="button" data-del="${i}" title="Togli questa manche" ${k<=2?"disabled":""}>×</button></div>`).join("");
   $("manG").querySelectorAll("select").forEach(x=>x.value=cfg.manG[+x.dataset.i]||"all");
-  const per=Math.floor(cfg.n/Math.max(1,k));
-  $("manTxt").textContent=!on?"La partita si divide in tempi, ognuno con i suoi generi. Tra una manche e l'altra compare la classifica.":`${k} manche da circa ${per} canzoni${per<3?": poche, alzate il numero di canzoni":""}. Tra una manche e l'altra la classifica e i punti fatti nella manche.${gen?"":" Con la vostra musica le manche dividono solo la partita."}`;
+  $("manAdd").disabled=k>=6;$("manRnd").classList.toggle("hidden",!gen);
+  $("manLenBox").classList.toggle("hidden",cfg.mode==="n");
+  $("manLen").querySelectorAll("[data-v]").forEach(b=>b.classList.toggle("on",+b.dataset.v===cfg.manLen));
+  const per=Math.floor(cfg.n/k);
+  $("manTxt").textContent=(cfg.mode==="n"?`${k} manche da circa ${per} canzoni${per<3?": poche, alzate il numero di canzoni":""}.`
+    :`Ogni manche dura ${cfg.manLen} canzoni; finita l'ultima si ricomincia dalla prima, finché la partita non si chiude.`)
+    +` Tra una manche e l'altra compare la classifica con i punti fatti nella manche.${gen?"":" Con la vostra musica le manche dividono solo la partita."}`;
 }
 $("manG").onchange=e=>{const x=e.target.closest("select");if(x){cfg.manG[+x.dataset.i]=x.value}};
+$("manG").onclick=e=>{const b=e.target.closest("[data-del]");if(!b||cfg.manG.length<=2)return;cfg.manG.splice(+b.dataset.del,1);drawMan()};
+$("manAdd").onclick=()=>{if(cfg.manG.length<6){cfg.manG.push("all");drawMan()}};
+$("manRnd").onclick=()=>{cfg.manG=cfg.manG.map(()=>"rnd");drawMan()};
+$("manLen").onclick=e=>{const b=e.target.closest("[data-v]");if(b){cfg.manLen=+b.dataset.v;drawMan()}};
+toggle("manTog",()=>!!cfg.manOn,v=>{cfg.manOn=v});
 function toggle(id,get,set){const el=$(id);const draw=()=>{el.classList.toggle("on",get());el.setAttribute("aria-checked",get())};el.onclick=()=>{set(!get());draw();rulesUI()};el.onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();el.click()}};draw();return draw}
 const drawAll=toggle("allG",()=>cfg.genres.length===Object.keys(SONGS).length,v=>{cfg.genres=v?Object.keys(SONGS):[];drawGenres()});
 function rulesUI(){
@@ -1061,7 +1097,7 @@ function broadcast(){
       rev:phase==="revealed"&&cur?{t:cur.t,a:cur.a}:null,last,found:found?{t:found.t,a:found.a.size,n:found.arts.length}:null,special:special&&{type:special.type,pick:special.pick||null,teams:special.teams||null},fin,jolly,jollyOn:[...jollyOn],jw:jollyWindow(),more:cfg.more,adj,
       verse:verse?{team:verse.team,start:verse.start,n:verse.rest.split(" ").length,left:Math.max(0,verse.deadline-Date.now()),lang:verse.lang,pts:cfg.pts.bonus}:null,vres:vres&&vres.round===round?vres:null,
       year:yq?{team:yq.team,left:Math.max(0,yq.deadline-Date.now()),pts:cfg.pts.bonus}:null,yres:yres&&yres.round===round?{team:yres.team,ok:yres.ok,year:yres.year,pts:yres.pts}:null,
-      man:man&&round?{i:manIdx(round)+1,k:man.k,label:man.labels[manIdx(round)]}:null},true);
+      man:man&&round?{i:manIdx(round)+1,k:man.n?man.k:0,label:man.labels[manSlot(round)]}:null},true);
   },60);
 }
 
@@ -1126,33 +1162,56 @@ async function fetchNext(p){
   return null;
 }
 /* ---------- manche ---------- */
-const manIdx=r=>man?Math.max(0,man.ends.findIndex(e=>r<=e)):0;
-const poolFor=r=>man?man.pools[manIdx(r)]:null;
+// manche: a canzoni sono fisse (1..k); a punteggio e libera durano manLen canzoni e ripartono dalla prima
+const manIdx=r=>!man?0:man.n?Math.max(0,man.ends.findIndex(e=>r<=e)):Math.floor((Math.max(1,r)-1)/man.len);
+const manSlot=r=>man?manIdx(r)%man.k:0;
+const manLbl=r=>`Manche ${manIdx(r)+1}${man.n?" di "+man.k:""} · ${man.labels[manSlot(r)]}`;
+const poolFor=r=>man?man.pools[manSlot(r)]:null;
 const prefetch=()=>{nextUp=fetchNext(poolFor(round+1)).catch(()=>null)};
 function songsOf(gs){return gs.flatMap(g=>(SONGS[g]||[]).map(s=>{const[a,t]=s.split("|");return{a,t,g}}))}
-const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-function makeMan(){
-  const k=cfg.mode==="n"?Math.min(+cfg.man||0,Math.floor(cfg.n/2)):0;if(k<2)return null;
-  const sizes=Array.from({length:k},(_,i)=>Math.floor(cfg.n/k)+(i>=k-cfg.n%k?1:0)),ends=[];sizes.reduce((a,b)=>(ends.push(a+b),a+b),0);
-  const pools=[],labels=[],gen=cfg.src!=="files",picked=[];
-  for(let i=0;i<k;i++){
-    let sel=gen?(cfg.manG[i]||"all"):"all",gs=null,label="Tutti i generi";
-    if(sel==="rnd"){const c=cfg.genres.filter(g=>!picked.includes(g)&&SONGS[g]&&SONGS[g].length>=sizes[i]*2);const all=c.length?c:cfg.genres;if(all.length){const g=all[Math.random()*all.length|0];gs=[g];label=g}}
-    else if(sel.startsWith("g:")&&GROUPS[sel.slice(2)]){gs=GROUPS[sel.slice(2)].filter(g=>SONGS[g]);label=sel.slice(2)}
-    else if(sel.startsWith("x:")&&SONGS[sel.slice(2)]){gs=[sel.slice(2)];label=sel.slice(2)}
-    if(gs)picked.push(...gs);
-    let l=gs?songsOf(gs):pool.slice();
-    {const seen=new Set();l=l.filter(x=>{const q=skey(x);if(seen.has(q))return false;seen.add(q);return true})}
-    // prima quelle mai uscite, in fondo (escono per prime); se non bastano, anche quelle già sentite
-    const fresh=l.filter(x=>!used.has(skey(x))),old=l.filter(x=>used.has(skey(x)));
-    pools.push([...shuffle(old),...shuffle(fresh)]);labels.push(label);
+// mescola alternando i generi: mai due canzoni di fila dallo stesso genere se si può evitare,
+// così le epoche e gli stili si alternano e ognuno trova la sua canzone
+function mix(list){
+  const by={};for(const x of shuffle(list.slice()))(by[x.g||"-"]=by[x.g||"-"]||[]).push(x);
+  const out=[];let last=null;
+  while(true){
+    const ks=Object.keys(by).filter(k=>by[k].length);if(!ks.length)break;
+    const c=ks.length>1?ks.filter(k=>k!==last):ks;
+    // genere scelto a caso, un po' più spesso quelli con più canzoni rimaste
+    let tot=c.reduce((a,k)=>a+Math.sqrt(by[k].length),0),r=Math.random()*tot,k=c[0];
+    for(const q of c){r-=Math.sqrt(by[q].length);if(r<=0){k=q;break}}
+    out.push(by[k].pop());last=k;
   }
-  return{k,sizes,ends,pools,labels,idx:-1,start:{}};
+  return out.reverse(); // si pesca dal fondo
+}
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function manBuild(sel,picked,need){
+  let gs=null,label="Tutti i generi";
+  if(sel==="rnd"){const c=cfg.genres.filter(g=>!picked.includes(g)&&SONGS[g]&&SONGS[g].length>=need*2);const all=c.length?c:cfg.genres;if(all.length){const g=all[Math.random()*all.length|0];gs=[g];label=g}}
+  else if(sel.startsWith("g:")&&GROUPS[sel.slice(2)]){gs=GROUPS[sel.slice(2)].filter(g=>SONGS[g]);label=sel.slice(2)}
+  else if(sel.startsWith("x:")&&SONGS[sel.slice(2)]){gs=[sel.slice(2)];label=sel.slice(2)}
+  if(gs)picked.push(...gs);
+  let l=gs?songsOf(gs):pool.slice();
+  {const seen=new Set();l=l.filter(x=>{const q=skey(x);if(seen.has(q))return false;seen.add(q);return !taken.has(q)})}
+  // prima quelle mai uscite (in fondo: escono per prime), poi, se non bastano, quelle già sentite
+  const fresh=l.filter(x=>!used.has(skey(x))),old=l.filter(x=>used.has(skey(x)));
+  return{pool:[...mix(old),...mix(fresh)],label};
+}
+function makeMan(){
+  if(!cfg.manOn)return null;
+  const gen=cfg.src!=="files",n=cfg.mode==="n",sel=cfg.manG.map(v=>gen?v:"all");
+  const k=n?Math.min(sel.length,Math.floor(cfg.n/2)):sel.length;if(k<2)return null;
+  const sizes=n?Array.from({length:k},(_,i)=>Math.floor(cfg.n/k)+(i>=k-cfg.n%k?1:0)):Array(k).fill(cfg.manLen),ends=[];sizes.reduce((a,b)=>(ends.push(a+b),a+b),0);
+  const pools=[],labels=[],picked=[];
+  for(let i=0;i<k;i++){const b=manBuild(sel[i],picked,sizes[i]);pools.push(b.pool);labels.push(b.label)}
+  return{k,n,len:cfg.manLen,sel:sel.slice(0,k),sizes,ends,pools,labels,idx:-1,start:{}};
 }
 async function manIntro(){
-  const i=manIdx(round);if(!man||i===man.idx)return;
+  if(!man)return;const i=manIdx(round);if(i===man.idx)return;
   const prev=man.idx;man.idx=i;
-  const lbl=`<p>Manche ${i+1} di ${man.k}: <b>${esc(man.labels[i])}</b></p>`;
+  // a punteggio e libera, al secondo giro una manche "a sorpresa" pesca un genere nuovo
+  if(i>=man.k&&man.sel[i%man.k]==="rnd"){const b=manBuild("rnd",[],man.len);man.pools[i%man.k]=b.pool;man.labels[i%man.k]=b.label}
+  const lbl=`<p>${man.n?`Manche ${i+1} di ${man.k}`:`Manche ${i+1}`}: <b>${esc(man.labels[i%man.k])}</b></p>`;
   if(prev<0){log(`Manche 1: ${man.labels[0]}`);FX.sting("h2h");await intro(`<div class="big" style="color:var(--sun)">Manche 1</div><div class="who">${esc(man.labels[0])}</div><p>${man.sizes[0]} canzoni, poi la prima classifica.</p>`,2600);man.start=Object.fromEntries(teams.map(t=>[t.id,t.score]));return}
   const gain=t=>Math.round((t.score-(man.start[t.id]||0))*100)/100;
   const r=[...teams].sort((a,b)=>b.score-a.score),best=[...teams].sort((a,b)=>gain(b)-gain(a))[0];
@@ -1200,7 +1259,7 @@ function startGame(){
     if(fresh.length<need){all.forEach(x=>used.delete(skey(x)));saveUsed();fresh=all;setTimeout(()=>log("Le canzoni dei generi scelti erano già uscite tutte: si ricomincia il giro."),50)}
     all=fresh;
   }
-  for(let i=all.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[all[i],all[j]]=[all[j],all[i]]}
+  all=mix(all);
   jolly={};jollyOn=new Set();
   dropSave();pool=all;taken=new Set();man=makeMan();teams.forEach(t=>t.score=0);round=0;cur=null;hist=[];out.clear();queue=[];answering=null;phase="idle";last=null;special=null;tb=null;fin=null;lastSpecial=-9;plan=makePlan();adj=null;verse=null;vres=null;lastVerse=-9;halfDone=false;yq=null;yres=null;clearTimeout(tVerse);clearInterval(tVerseI);
   $("log").innerHTML="";$("answer").innerHTML="";$("found").innerHTML="";$("disc").classList.remove("rev");$("status").textContent="Pronti?";stageTheme();
@@ -1556,47 +1615,61 @@ async function startTiebreak(ids){
   await intro(`<div class="art">${ART.stopwatch()}</div><div class="big" style="color:#ff4d6d">Spareggio!</div><div class="who">${names}</div><p>"Un secondo solo": si sente un secondo di musica. Vince chi dice per primo il titolo giusto. Se nessuno ci riesce, il secondo diventa due…</p>`,5200);
   $("status").textContent="Pronti allo spareggio";ui();
 }
-/* finale: la classifica sale. Tutte le barre crescono insieme, chi ha meno punti si ferma prima;
-   le ultime due salgono al rallentatore, poi una si ferma e la vincitrice va fino in cima. */
+/* finale: la classifica sale. Tutte le barre crescono insieme e rallentano dolcemente quando
+   qualcuno si ferma; chi ha gli stessi punti si ferma insieme. Le ultime due salgono al rallentatore,
+   poi una si ferma e la vincitrice va fino in cima. Un tocco sullo schermo porta subito alla fine. */
 async function finale(winId){
   stopAudio();clearInterval(tAns);clearTimeout(tVerse);clearInterval(tVerseI);clearInterval(tYearI);verse=null;yq=null;phase="idle";
-  const r=[...teams].sort((a,b)=>(b.id===winId)-(a.id===winId)||b.score-a.score),asc=[...r].reverse();
-  const place=t=>r.indexOf(t)+1;
+  const r=[...teams].sort((a,b)=>(b.id===winId)-(a.id===winId)||b.score-a.score);
+  const place=t=>t.id===r[0].id?1:Math.max(2,1+teams.filter(x=>x.score>t.score).length);
   const lo=Math.min(0,...teams.map(t=>t.score)),hi=Math.max(lo+1,...teams.map(t=>t.score));
   const frac=t=>.08+.8*(t.score-lo)/(hi-lo),val=f=>lo+(f-.08)/.8*(hi-lo);
   fin={stage:"wait",winner:null,stopped:[]};dropSave();go(7);broadcast();
-  const F=$("fin");F.classList.remove("hidden","boom");
+  const F=$("fin");F.classList.remove("hidden","boom","duel");
   F.innerHTML=`<div class="spot"></div><div class="race"><div class="rtop" id="rTop"><div class="rt">La classifica sale…</div></div>
-    <div class="rbars" style="--n:${teams.length}">${teams.map((t,i)=>`<div class="rc" id="rc_${t.id}" style="--c:${col(i)}"><div class="rcol"><div class="rbar" style="height:8%"><span class="rnum">${fmt(Math.round(lo))}</span><i class="rav">${t.av||esc((t.name.trim()[0]||"?").toUpperCase())}</i></div></div><div class="rn">${esc(t.name)}</div><div class="rpos"></div></div>`).join("")}</div>
-    <div class="rbtn hidden" id="rBtn"><button class="pink" id="bAgain">Rivincita, stess${W("e squadre","i giocatori")}</button><button class="ghost" id="bHome">Torna alla copertina</button></div></div>`;
-  let level=.08;const live=new Set(teams.map(t=>t.id));
-  const paint=()=>{for(const t of teams){if(!live.has(t.id))continue;const el=$("rc_"+t.id),h=Math.min(level,frac(t));el.querySelector(".rbar").style.height=(h*100)+"%";el.querySelector(".rnum").textContent=fmt(Math.round(val(h)))}};
-  const rise=(to,ms,ease=x=>x)=>new Promise(res=>{const from=level,t0=performance.now();(function f(n){const p=Math.min(1,(n-t0)/ms);level=from+(to-from)*ease(p);paint();if(p<1&&fin)requestAnimationFrame(f);else res()})(t0)});
-  const stop=t=>{live.delete(t.id);const el=$("rc_"+t.id);el.querySelector(".rbar").style.height=(frac(t)*100)+"%";el.querySelector(".rnum").textContent=fmt(t.score);el.classList.add("stop");el.querySelector(".rpos").textContent=place(t)+"°";fin.stopped.push({id:t.id,pos:place(t)});broadcast()};
+    <div class="rbars" style="--n:${teams.length}">${teams.map((t,i)=>`<div class="rc" id="rc_${t.id}" style="--c:${col(i)}"><div class="rcol"><div class="rbar" style="height:0"><span class="rnum">${fmt(Math.round(lo))}</span><i class="rav">${t.av||esc((t.name.trim()[0]||"?").toUpperCase())}</i></div></div><div class="rn">${esc(t.name)}</div><div class="rpos"></div></div>`).join("")}</div>
+    <div class="rbtn hidden" id="rBtn"><button class="pink" id="bAgain">Rivincita, stess${W("e squadre","i giocatori")}</button><button class="ghost" id="bHome">Torna alla copertina</button></div></div>
+    <div class="rskip">Tocca lo schermo per andare al vincitore</div>`;
+  // salto: le attese e le salite finiscono subito
+  let fast=false;const wakers=new Set();
+  const nap=ms=>fast?Promise.resolve():new Promise(res=>{const w=()=>{clearTimeout(t);wakers.delete(w);res()},t=setTimeout(w,ms);wakers.add(w)});
+  F.onclick=e=>{if(fin&&fin.stage==="wait"&&!e.target.closest("button")){fast=true;[...wakers].forEach(w=>w())}};
+  let level=0;const live=new Set(teams.map(t=>t.id));
+  const paint=()=>{for(const t of teams){if(!live.has(t.id))continue;const el=$("rc_"+t.id),h=Math.min(level,frac(t));el.querySelector(".rbar").style.height=(h*100)+"%";el.querySelector(".rnum").textContent=fmt(Math.round(val(Math.max(.08,h))))}};
+  const smooth=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+  const rise=(to,ms,ease=smooth)=>new Promise(res=>{const from=level,t0=performance.now();(function f(n){const p=fast?1:Math.min(1,(n-t0)/ms);level=from+(to-from)*ease(p);paint();if(p<1&&fin)requestAnimationFrame(f);else res()})(t0)});
+  const stop=t=>{live.delete(t.id);const el=$("rc_"+t.id);el.querySelector(".rbar").style.height=(frac(t)*100)+"%";el.querySelector(".rnum").textContent=fmt(t.score);el.classList.add("stop");el.querySelector(".rpos").textContent=place(t)+"°";fin.stopped.push({id:t.id,pos:place(t)})};
   const title=h=>{$("rTop").innerHTML=`<div class="rt">${h}</div>`};
-  await wait(900);
-  for(let i=0;i<asc.length-2;i++){
-    const t=asc[i];
-    await rise(frac(t),Math.max(500,(frac(t)-level)*3200));
-    stop(t);FX.sting("buzz");
-    title(`<span style="color:${colOf(t.id)}">${esc(t.name)}</span> si ferma: ${place(t)}° posto`);
-    await wait(1300);
+  const nm=t=>`<span style="color:${colOf(t.id)}">${esc(t.name)}</span>`;
+  await rise(.08,700,x=>1-Math.pow(1-x,3));await nap(500);
+  // gruppi a pari punti, dal basso, lasciando fuori le ultime due
+  const rest=r.slice(2).reverse(),groups=[];
+  for(const t of rest){const g=groups[groups.length-1];if(g&&g[0].score===t.score)g.push(t);else groups.push([t])}
+  const pause=teams.length>5?750:1050;
+  for(const g of groups){
+    const f=frac(g[0]);
+    await rise(f,Math.min(2600,Math.max(650,(f-level)*3000)));
+    g.forEach(stop);broadcast();if(!fast)FX.sting("buzz");
+    title(`${g.map(nm).join(" e ")} ${g.length>1?"si fermano":"si ferma"}: ${place(g[0])}° posto`);
+    await nap(pause);
   }
-  const [b,w]=asc.slice(-2);
-  title(`Restano ${W("due squadre","in due")}…`);FX.heartbeat(6);FX.drumroll(4.6);
-  F.classList.add("duel");
-  await rise(frac(b),Math.max(2600,(frac(b)-level)*9000),x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2);
-  await wait(600);
-  stop(b);FX.sting("bad");title(`<span style="color:${colOf(b.id)}">${esc(b.name)}</span> si ferma qui…`);
-  await wait(1500);
-  if(frac(w)>level+.001){title("…e chi va più in alto è");await rise(frac(w),1100,x=>1-Math.pow(1-x,3))}
-  else{title(`Pari! Decide lo spareggio`);await wait(1200)}
-  live.delete(w.id);const we=$("rc_"+w.id);we.classList.add("win");we.querySelector(".rnum").textContent=fmt(w.score);we.querySelector(".rpos").textContent="1°";
+  const [w,b]=r;
+  if(teams.length>1){
+    title(`Restano ${W("due squadre","in due")}…`);if(!fast){FX.heartbeat(6);FX.drumroll(4.6)}
+    F.classList.add("duel");
+    await rise(frac(b),Math.min(4200,Math.max(2600,(frac(b)-level)*9000)));
+    await nap(500);
+    stop(b);broadcast();if(!fast)FX.sting("bad");title(`${nm(b)} si ferma qui…`);
+    await nap(1300);
+  }
+  if(frac(w)>level+.001){title("…e chi va più in alto è");await rise(frac(w),1200,x=>1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2))}
+  else{title(`Pari! Ha deciso lo spareggio`);await nap(1000)}
+  live.delete(w.id);const we=$("rc_"+w.id);we.querySelector(".rbar").style.height=(frac(w)*100)+"%";we.classList.add("win");we.querySelector(".rnum").textContent=fmt(w.score);we.querySelector(".rpos").textContent="1°";
   FX.crash();FX.fanfare();FX.confetti(9000,320);
   F.classList.remove("duel");F.classList.add("boom");
   $("rTop").innerHTML=`<div class="rwin"><div class="rtro">${U(ART.trophy())}</div><div><div class="rlab">${W("Vince la squadra","Vince")}</div><div class="nm" style="--c:${colOf(w.id)}">${esc(w.name)}</div><div class="pt">${fmt(w.score)} punti${!solo()&&members(w.id).length?" · "+esc(members(w.id).join(", ")):""}</div></div></div>`;
-  $("rBtn").classList.remove("hidden");
   fin={stage:"done",winner:w.id,stopped:fin.stopped};broadcast();
+  setTimeout(()=>$("rBtn")&&$("rBtn").classList.remove("hidden"),fast?300:1400);
   $("bAgain").onclick=()=>{F.classList.add("hidden");fin=null;startGame()};
   $("bHome").onclick=()=>{F.classList.add("hidden");fin=null;go(0)};
 }
@@ -1632,7 +1705,7 @@ function drawJudge(){
 function judgeAll(){judge({t:true,a:found.arts.map((_,i)=>i)})}
 function ui(){
   const has=!!cur;
-  $("roundInfo").textContent=tb?"Spareggio":round?(cfg.mode==="n"?(man?`Manche ${manIdx(round)+1} · ${man.labels[manIdx(round)]} · `:"")+`Canzone ${round} di ${cfg.n}`:`Canzone ${round}`):"Si comincia";
+  $("roundInfo").textContent=tb?"Spareggio":round?(man?manLbl(round)+" · ":"")+(cfg.mode==="n"?`Canzone ${round} di ${cfg.n}`:`Canzone ${round}`):"Si comincia";
   $("nextLbl").textContent=tb?(phase==="idle"?"Via allo spareggio":"Altra canzone"):!round?"Prima canzone":over()&&["revealed","verse","year"].includes(phase)?"Chi ha vinto?":phase==="playing"?"In ascolto…":"Prossima canzone";
   $("bNext").disabled=["loading","answer","playing","ready"].includes(phase);
   $("bReplay").disabled=!has||!["ready","revealed"].includes(phase)||(!!tb&&phase!=="revealed");
@@ -1718,7 +1791,7 @@ document.addEventListener("keydown",e=>{
 
 {const im=new Image();im.alt="Giovani amici a tavola dopo cena che giocano a Indovina la canzone";im.onerror=()=>{document.querySelector(".hero").classList.remove("photo");$("cover").innerHTML=coverSVG();$("cover").querySelector("svg").setAttribute("preserveAspectRatio","xMidYMid slice")};im.src="copertina.jpg";$("cover").replaceChildren(im);document.querySelector(".hero").classList.add("photo")}
 $("hw1").innerHTML=ART.listen();$("hw2").innerHTML=ART.phone();$("hw3").innerHTML=ART.answer();$("hw4").innerHTML=ART.trophy();
-if(location.hash==="#test")window.__T={get cur(){return cur},get found(){return found},get phase(){return phase},noSurprise(){makePlan=()=>({k:0,rounds:new Set(),done:0})},forceVerse(v){forceVerse=v!==false},forceYear(v){forceYear=v!==false},get man(){return man},get yq(){return yq},fetchYear:s=>fetchYear(s),verseScore,plan(){return[...makePlan().rounds].sort((a,b)=>a-b)},get loop(){return audio.loop},resolve:s=>resolve(s)};
+if(location.hash==="#test")window.__T={get cur(){return cur},get found(){return found},get phase(){return phase},noSurprise(){makePlan=()=>({k:0,rounds:new Set(),done:0})},forceVerse(v){forceVerse=v!==false},forceYear(v){forceYear=v!==false},get man(){return man},get yq(){return yq},fetchYear:s=>fetchYear(s),verseScore,plan(){return[...makePlan().rounds].sort((a,b)=>a-b)},get loop(){return audio.loop},resolve:s=>resolve(s),fin(sc){sc.forEach((v,i)=>teams[i]&&(teams[i].score=v));const w=[...teams].sort((a,b)=>b.score-a.score)[0];return finale(w.id)}};
 document.querySelectorAll("[data-ico]").forEach(b=>b.innerHTML=ART.icons[b.dataset.ico]);
 $("artSur").innerHTML=U(ART.mystery());$("artJk").innerHTML=ART.joker();$("artTb").innerHTML=ART.stopwatch();
 drawGenres();drawPts();rulesUI();go(0);
