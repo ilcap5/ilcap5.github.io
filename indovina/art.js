@@ -123,5 +123,16 @@ window.ART = (function () {
       <path d="M58,182 q52,-10 104,0" stroke="${P.sun}" stroke-width="6" fill="none" stroke-linecap="round"/>
     </g>
     <circle cx="186" cy="52" r="14" fill="${P.sun}" stroke="${P.ink}" stroke-width="5"/><path d="M186,44 v9 l6,4" stroke="${P.ink}" stroke-width="4" fill="none" stroke-linecap="round"/>`);
-  return { trophy, double, versus, stopwatch, listen, phone, answer, joker, sing, year, icons };
+  const mystery = () => sv("0 0 220 220", `
+    <defs><linearGradient id="gb" x1="0" x2="1"><stop offset="0" stop-color="#ff5ca8"/><stop offset="1" stop-color="#8338ec"/></linearGradient>
+    <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#ff8cc0"/><stop offset="1" stop-color="#a66bff"/></linearGradient></defs>
+    <ellipse cx="110" cy="204" rx="66" ry="9" fill="#000" opacity=".2"/>
+    ${[[34,46,P.sun],[186,40,P.mint],[22,128,P.blue],[196,120,P.sun]].map(([x,y,c])=>`<path d="M${x},${y-10} l3,7 7,3 -7,3 -3,7 -3,-7 -7,-3 7,-3z" fill="${c}"/>`).join("")}
+    <rect x="50" y="108" width="120" height="86" rx="10" fill="url(#gb)" stroke="${P.ink}" stroke-width="6"/>
+    <rect x="40" y="88" width="140" height="30" rx="8" fill="url(#gl)" stroke="${P.ink}" stroke-width="6"/>
+    <rect x="100" y="88" width="20" height="106" fill="${P.sun}" stroke="${P.ink}" stroke-width="5"/>
+    <path d="M110,88 c-14,-30 -46,-30 -42,-10 c3,14 30,10 42,10 c12,0 39,4 42,-10 c4,-20 -28,-20 -42,10z" fill="${P.sun}" stroke="${P.ink}" stroke-width="5"/>
+    <circle cx="110" cy="152" r="26" fill="#fff" stroke="${P.ink}" stroke-width="5"/>
+    <text x="110" y="168" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="44" fill="${P.pink}">?</text>`);
+  return { trophy, double, versus, stopwatch, listen, phone, answer, joker, sing, year, mystery, icons };
 })();

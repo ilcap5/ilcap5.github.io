@@ -6,7 +6,7 @@
 <title>Indovina la canzone · Gioca</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
 <style>
 body{display:flex;flex-direction:column;min-height:100dvh}
 .bar{height:6px;background:var(--rainbow)}
@@ -18,7 +18,7 @@ body{display:flex;flex-direction:column;min-height:100dvh}
 .tbtn small{font-weight:400;color:var(--mute);font-size:13px}
 .head{border-radius:20px;padding:14px 16px;background:var(--c);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 5px 0 color-mix(in srgb,var(--c) 60%,#000)}
 .head .nm{font-family:var(--D);font-size:28px;line-height:1.05}.head .sc{font-family:var(--D);font-size:38px}
-.zone{flex:1;display:grid;place-items:center;text-align:center;gap:10px;min-height:340px}
+.zone{flex:1;display:grid;place-items:center;text-align:center;gap:10px;min-height:300px}
 .buzz{width:min(76vw,290px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff6aa8,var(--pink) 60%,#c40055);color:#fff;font-family:var(--D);font-size:46px;box-shadow:0 14px 0 #8f003e,0 24px 40px rgba(0,0,0,.25);border:0}
 .buzz:active:not(:disabled){transform:translateY(10px);box-shadow:0 4px 0 #8f003e}
 .buzz:disabled{background:#ddd2dc;box-shadow:0 14px 0 #c2b5c1;opacity:1;color:#fff}
@@ -29,8 +29,24 @@ body{display:flex;flex-direction:column;min-height:100dvh}
 .msg{font-family:var(--D);font-size:30px;line-height:1.1}
 .big{font-family:var(--D);font-size:80px;line-height:1;color:var(--pink)}
 .ans .t{font-family:var(--D);font-size:32px;color:var(--violet)}.ans .a{font-size:19px;color:var(--mute)}
-.scores{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-.scores span{background:#fff;border:2px solid var(--line);border-bottom:5px solid var(--c);border-radius:12px;padding:4px 10px;font-weight:800;font-size:15px}
+.scw{text-align:right}.scw .small{opacity:.9;font-weight:800;margin-top:-2px}
+.phase{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;min-height:34px}
+.phase .st{padding:6px 14px;border-radius:999px;background:var(--ink);color:#fff;font-weight:900;font-size:15px}
+.phase .st.go{background:var(--pink)}.phase .st.me{background:var(--sun);color:var(--ink);animation:jp 1s ease-in-out infinite alternate}.phase .st.ok{background:var(--ok)}
+.phase .badge{margin:0}.phase .man{font-size:13px;font-weight:800;color:var(--mute)}
+.tray{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#fff;border:2px solid var(--line);border-radius:20px;padding:8px}
+.tray button{display:grid;justify-items:center;gap:2px;min-height:68px;padding:8px 6px;border-radius:14px;font-size:15px;line-height:1.15;background:#fbf1f7;color:var(--ink);border:2px solid transparent;box-shadow:none}
+.tray button i{font-style:normal;font-size:22px;line-height:1}
+.tray button small{font-weight:700;font-size:12px;color:var(--mute)}
+.tray button.on{background:var(--sun);border-color:#d99e00}.tray button.live{background:var(--pink);color:#fff}.tray button.live small{color:#fff}
+.tray button.go{background:#e3efff;border-color:var(--blue)}
+.tray #bJolly:not(.on){border:2px dashed var(--sun);background:#fff8e0}
+.tray button:disabled{opacity:.5}
+.rank{display:grid;gap:4px;background:rgba(255,255,255,.7);border-radius:16px;padding:6px}
+.rank div{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;padding:5px 10px;border-radius:10px;border-left:6px solid var(--c);background:#fff;font-weight:800;font-size:15px}
+.rank div.me{background:color-mix(in srgb,var(--c) 16%,#fff)}.rank b{font-family:var(--D);font-weight:400;font-size:20px}
+.rank em{font-style:normal;color:var(--mute);font-size:13px}
+.tbar{height:10px;border-radius:5px;background:#eee;overflow:hidden}.tbar i{display:block;height:100%;background:var(--pink);transition:width .25s linear}
 .net{font-size:13px;color:var(--mute);text-align:center}
 label{font-weight:800;display:block;margin-bottom:6px}
 .aform{display:grid;gap:10px;width:100%;text-align:center}.aform .big{font-size:64px}
@@ -90,7 +106,7 @@ label{font-weight:800;display:block;margin-bottom:6px}
   <section id="sGame" class="hidden" style="display:flex;flex-direction:column;gap:14px;flex:1">
     <div class="head" id="head">
       <div><div class="small" style="opacity:.9" id="me"></div><div class="nm" id="tName"></div></div>
-      <div class="sc" id="tScore">0</div>
+      <div class="scw"><div class="sc" id="tScore">0</div><div class="small" id="tPos"></div></div>
     </div>
     <div class="row" id="editRow">
       <button class="ghost small" id="bRename" style="min-height:40px;padding:6px 12px">Cambia nome squadra</button>
@@ -99,16 +115,18 @@ label{font-weight:800;display:block;margin-bottom:6px}
     </div>
     <div class="hidden" id="tavBox"><div class="avgrid" id="tavGrid"></div></div>
     <div class="row hidden" id="renameRow" style="flex-wrap:nowrap"><input id="rnInput" maxlength="24"><button class="teal" id="bRnOk">Salva</button></div>
+    <div class="phase" id="phase"></div>
     <div class="zone" id="zone"></div>
     <div class="toast hidden" id="toast"></div>
-    <div class="scores" id="scores"></div>
+    <div class="tray hidden" id="tray"></div>
+    <div class="rank" id="scores"></div>
   </section>
   <p class="net" id="net">Connessione…</p>
 </div>
 
-<script src="cover.js?v=13"></script>
-<script src="fx.js?v=13"></script>
-<script src="net.js?v=13"></script>
+<script src="cover.js?v=14"></script>
+<script src="fx.js?v=14"></script>
+<script src="net.js?v=14"></script>
 <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script>
 {
@@ -155,8 +173,10 @@ function render(){
   $("bRename").textContent=V("Cambia nome squadra","Cambia nome");$("bTeamAv").classList.toggle("hidden",SOLO());
   if(S.adj&&S.adj.k!==lastAdj){lastAdj=S.adj.k;const at=S.teams.find(x=>x.id===S.adj.team);if(at){$("toast").innerHTML=`Correzione del conduttore: ${esc(at.name)} <b>${S.adj.pts>0?"+":"−"}${fmt(Math.abs(S.adj.pts))}</b> (${esc(S.adj.why)})`;$("toast").classList.remove("hidden");clearTimeout(tToast);tToast=setTimeout(()=>$("toast").classList.add("hidden"),7000)}}$("bSwitch").textContent=V("Cambia squadra","Cambia avatar");
   $("editRow").classList.toggle("hidden",S.phase==="game"||S.phase==="end");
-  $("scores").innerHTML=S.teams.map(x=>`<span style="--c:${x.c}">${x.av?x.av+" ":""}${esc(x.name)} ${fmt(x.score)}</span>`).join("");
-  zone(t);
+  const ord=[...S.teams].sort((a,b)=>b.score-a.score),pos=x=>1+S.teams.filter(y=>y.score>x.score).length,inGame=S.phase==="game"||S.phase==="end";
+  $("tPos").textContent=inGame&&S.round?`${pos(t)}° su ${S.teams.length}`:"";
+  $("scores").innerHTML=ord.map(x=>`<div class="${x.id===t.id?"me":""}" style="--c:${x.c}"><em>${inGame?pos(x)+"°":""}</em><span>${x.av?x.av+" ":""}${esc(x.name)}</span><b>${fmt(x.score)}</b></div>`).join("");
+  zone(t);phaseRow(t);tray(t);
 }
 function drawTeams(){
   $("teamBox").classList.toggle("hidden",SOLO());$("avBox").classList.toggle("hidden",!SOLO());
@@ -188,16 +208,34 @@ $("bSwitch").onclick=()=>{switching=true;pick=null;render()};
 $("bRename").onclick=()=>{$("renameRow").classList.toggle("hidden");$("rnInput").value=myTeam()?.name||"";$("rnInput").focus()};
 $("bRnOk").onclick=()=>{const n=$("rnInput").value.trim();if(n)net.send("h",{t:"rename",id:me,name:n});$("renameRow").classList.add("hidden")};
 
-function jollyBlock(t,compact){
-  if(!S.jolly)return"";
-  const v=S.jolly[t.id]||0,live=(S.jollyOn||[]).includes(t.id);
-  if(live)return`<div class="jwrap"><span class="jolly live">Jolly in gioco: questa canzone vale doppio</span></div>`;
-  if(compact)return v===1?`<div class="jwrap"><span class="jolly">Jolly pronto per la prossima</span></div>`:"";
-  if(v===2)return`<div class="jwrap"><span class="jolly used">Jolly già usato</span></div>`;
-  if(S.jw)return`<div class="jwrap"><button class="jbtn ${v?"on":""}" id="bJolly">${v?"Jolly pronto · tocca per annullare":"Gioca il jolly sulla prossima canzone"}</button><p class="mute small" style="margin:0">Raddoppia i punti della prossima canzone, anche gli errori. Uno a partita.</p></div>`;
-  return`<div class="jwrap"><span class="jolly">${v?"Jolly pronto per la prossima canzone":"Jolly disponibile tra una canzone e l'altra"}</span></div>`;
+// riga di stato: in che momento siamo, sempre nello stesso punto
+function phaseRow(t){
+  const el=$("phase");if(S.phase!=="game"){el.innerHTML="";return}
+  const st=S.state,sp=S.special,mine=S.ans&&S.ans.team===t.id,q=S.queue.includes(t.id),out=S.out.includes(t.id);
+  const who=S.ans?(S.teams.find(x=>x.id===S.ans.team)||{}).name:"";
+  const [txt,cls]=st==="loading"?["Arriva la canzone",""]:st==="playing"?["🎵 In ascolto","go"]:
+    st==="ready"?(out?["Fuori per questa canzone",""]:["⏸ Musica in pausa","go"]):
+    st==="answer"?(mine?[V("✋ Tocca a voi","✋ Tocca a te"),"me"]:q?["⏳ In coda",""]:["✋ Risponde "+who,""]):
+    st==="revealed"?["Risposta svelata","ok"]:st==="verse"||st==="year"?["⭐ Bonus","me"]:[S.round?"Tra una canzone e l'altra":"Si comincia",""];
+  const badge=sp?`<span class="badge ${sp.type}">${{double:"Punti doppi ×2",h2h:"Testa a testa",tb:"Spareggio"}[sp.type]}</span>`:"";
+  el.innerHTML=`<span class="st ${cls}">${esc(txt)}</span>${badge}${S.man?`<span class="man">Manche ${S.man.i} di ${S.man.k} · ${esc(S.man.label)}</span>`:""}`;
 }
-function bindJolly(){const b=$("bJolly");if(b)b.onclick=()=>{net.send("h",{t:"jolly",id:me});b.disabled=true}}
+// le mosse del giocatore: sempre in basso, sempre nello stesso ordine; se non si possono usare si spiega quando
+function tray(t){
+  const el=$("tray"),st=S.state,sp=S.special,tbm=sp&&sp.type==="tb";
+  if(S.phase!=="game"||!S.jolly||tbm||["verse","year"].includes(st)||(S.ans&&S.ans.team===t.id)){el.classList.add("hidden");return}
+  el.classList.remove("hidden");
+  const v=S.jolly[t.id]||0,live=(S.jollyOn||[]).includes(t.id);
+  const jb=live?`<button class="live" disabled><i>🃏</i>Jolly in gioco<small>questa canzone vale doppio</small></button>`
+    :v===2?`<button disabled><i>🃏</i>Jolly usato<small>uno a partita</small></button>`
+    :S.jw?`<button class="${v?"on":""}" id="bJolly"><i>🃏</i>${v?"Jolly pronto":"Gioca il jolly"}<small>${v?"tocca per annullare":"la prossima vale doppio"}</small></button>`
+    :`<button disabled><i>🃏</i>${v?"Jolly pronto":"Jolly"}<small>${v?"per la prossima canzone":"tra una canzone e l'altra"}</small></button>`;
+  const can=st==="ready"&&!S.ans&&!S.out.includes(t.id)&&!S.queue.includes(t.id);
+  const mb=`<button class="${can?"go":""}" id="bMoreP" ${can?"":"disabled"}><i>⏩</i>Altri ${S.more||3} secondi<small>${can?"fai ripartire la musica":"quando la musica si ferma"}</small></button>`;
+  el.innerHTML=jb+mb;
+  const b=$("bJolly");if(b)b.onclick=()=>{net.send("h",{t:"jolly",id:me});b.disabled=true};
+  const m=$("bMoreP");if(m&&can)m.onclick=()=>{net.send("h",{t:"more",id:me});m.disabled=true;m.querySelector("small").textContent="richiesta inviata"};
+}
 function zone(t){
   clearInterval(ansTimer);
   const z=$("zone"),sp=S.special;
@@ -213,7 +251,7 @@ function zone(t){
   }
   if(S.phase!=="game"){z.innerHTML=`<div><div class="msg">${V("Siete in squadra!","Sei in gioco!")}</div><p class="mute">${V("Aspettate","Aspetta")} che la regia avvii la partita.</p></div>`;return}
   const st=S.state,out=S.out.includes(t.id),qpos=S.queue.indexOf(t.id),mine=S.ans&&S.ans.team===t.id;
-  const badge=(S.man?`<div class="mute small" style="font-weight:800;margin-bottom:6px">Manche ${S.man.i} di ${S.man.k} · ${esc(S.man.label)}</div>`:"")+(sp?`<div class="badge ${sp.type}">${{double:"Punti doppi ×2",h2h:"Testa a testa",tb:"Spareggio"}[sp.type]}</div>`:"");
+  const badge="";
   const inTb=sp&&sp.type==="tb"?sp.teams.includes(t.id):true;
   const h2hMe=sp&&sp.type==="h2h"&&sp.pick&&sp.pick[t.id];
   const blocked=h2hMe&&h2hMe.id!==me;
@@ -256,22 +294,22 @@ function zone(t){
     const L=S.last&&S.last.team===t.id?S.last:null,VR=S.vres;
     const vr=VR?`<div class="vres">${VR.team===t.id?(VR.ok?"Verso giusto! ":"Verso sbagliato. "):esc((S.teams.find(x=>x.id===VR.team)||{}).name||"")+(VR.ok?" ha completato il verso. ":" non ha completato il verso. ")}<br><span class="mute">"${esc(VR.start)} <b>${esc(VR.rest)}</b>"</span>${VR.team===t.id&&VR.pts?` <span class="verdict good" style="margin-top:6px">+${fmt(VR.pts)}</span>`:""}</div>`:"";
     const YR=S.yres,yr=YR?`<div class="vres">${YR.team===t.id?(YR.ok?"Anno giusto! ":"Anno sbagliato. "):esc((S.teams.find(x=>x.id===YR.team)||{}).name||"")+(YR.ok?" ha indovinato l'anno. ":" non ha indovinato l'anno. ")}<span class="mute">Era il <b>${YR.year}</b></span>${YR.team===t.id&&YR.pts?` <span class="verdict good" style="margin-top:6px">+${fmt(YR.pts)}</span>`:""}</div>`:"";
-    z.innerHTML=`<div class="ans">${badge}<p class="mute">La canzone era</p><div class="t">${esc(S.rev.t)}</div><div class="a">${esc(S.rev.a)}</div>${L?`<div class="verdict ${L.kind}">${esc(L.lbl)} ${L.pts>0?"+":""}${fmt(L.pts)}</div>`:""}${vr}${yr}${jollyBlock(t)}</div>`;bindJolly();return}
+    z.innerHTML=`<div class="ans">${badge}<p class="mute">La canzone era</p><div class="t">${esc(S.rev.t)}</div><div class="a">${esc(S.rev.a)}</div>${L?`<div class="verdict ${L.kind}">${esc(L.lbl)} ${L.pts>0?"+":""}${fmt(L.pts)}</div>`:""}${vr}${yr}</div>`;return}
   if(st==="loading"){z.innerHTML=`<div>${badge}<div class="msg">Arriva la canzone…</div></div>`;return}
-  if(st==="idle"||!S.round){z.innerHTML=`<div>${badge}<div class="msg">${sp&&sp.type==="tb"?"Spareggio in arrivo!":"Preparatevi…"}</div>${sp&&sp.type==="tb"?"":jollyBlock(t)}</div>`;bindJolly();return}
+  if(st==="idle"||!S.round){z.innerHTML=`<div>${badge}<div class="msg">${sp&&sp.type==="tb"?"Spareggio in arrivo!":S.round?"Prossima canzone in arrivo":"Si comincia!"}</div><p class="mute">${sp&&sp.type==="tb"?"":V("Tenete il telefono in mano: quando parte la musica, qui compare il pulsante per prenotarvi.","Tieni il telefono in mano: quando parte la musica, qui compare il pulsante per prenotarti.")}</p></div>`;return}
   if(!inTb){z.innerHTML=`<div>${badge}<div class="msg">Spareggio tra ${sp.teams.map(id=>esc(S.teams.find(x=>x.id===id)?.name)).join(" e ")}</div><p class="mute">${V("Voi fate","Tu fai")} il tifo!</p></div>`;return}
   if(mine){
     if(blocked){z.innerHTML=`<div>${badge}<div class="msg">Risponde ${esc(h2hMe.name)}</div><p class="mute">Testa a testa: vietato suggerire!</p></div>`;return}
-    const tick=()=>{const l=Math.max(0,Math.ceil((ansDeadline-Date.now())/1000));const c=$("cd");if(c)c.textContent=l};
+    const tot=(S.ansTot||15)*1000,tick=()=>{const ms=Math.max(0,ansDeadline-Date.now()),l=Math.ceil(ms/1000);const c=$("cd");if(c)c.textContent=l+" s";const b=$("cdb");if(b)b.style.width=Math.min(100,ms/tot*100)+"%"};
     if(answerFor===S.round+":"+t.id+":"+S.out.length&&$("cd")){tick();ansTimer=setInterval(tick,250);return}
     answerFor=S.round+":"+t.id+":"+S.out.length;
     const isTb=sp&&sp.type==="tb",needT=!F||!F.t,needA=!isTb&&(!F||F.a<F.n);
-    z.innerHTML=`<form class="aform" id="aform">${badge}<div class="msg">Tocca a ${h2hMe||SOLO()?"te":"voi"}!</div><div class="big" id="cd"></div>
+    z.innerHTML=`<form class="aform" id="aform">${badge}<div class="msg">${V("Rispondete!","Rispondi!")} <span id="cd" style="color:var(--pink)"></span></div><div class="tbar"><i id="cdb"></i></div>
       <p class="mute" style="margin:0">${V("Rispondete a voce oppure scrivete qui","Rispondi a voce oppure scrivi qui")}</p>
       ${needT?`<input id="fT" placeholder="Titolo" autocomplete="off">`:""}
       ${needA?`<input id="fA" placeholder="${F&&F.n>1?"Cantanti (anche più di uno)":"Cantante"}" autocomplete="off">`:""}
       <button class="pink" id="fSend" type="submit">Invia risposta</button>
-      <button class="ghost" id="fPass" type="button">Passo, non rispondo</button>
+      <button class="ghost" id="fPass" type="button" style="margin-top:8px">Passo: non la so</button>
       <p class="mute small" style="margin:0">${V("Se passate o il tempo scade non perdete punti.","Se passi o il tempo scade non perdi punti.")}</p></form>`;
     $("fPass").onclick=()=>{net.send("h",{t:"pass",id:me});$("fPass").disabled=true;$("fSend").disabled=true;$("fPass").textContent=V("Avete passato","Hai passato")};
     $("aform").onsubmit=e=>{e.preventDefault();const T=($("fT")?.value||"").trim(),A=($("fA")?.value||"").trim();if(!T&&!A)return;net.send("h",{t:"answer",id:me,title:T,artist:A});$("fSend").disabled=true;$("fSend").textContent="Risposta inviata"};
@@ -282,12 +320,10 @@ function zone(t){
   }
   answerFor=null;
   if(qpos>=0){z.innerHTML=`<div>${badge}<button class="buzz mine" disabled>${V("Prenotati","In coda")}</button><p class="msg" style="margin-top:22px">${V("Siete","Sei")} ${qpos+1+(S.ans?1:0)}° in coda</p><p class="mute">${V("Dovrete rispondere quando tocca a voi.","Dovrai rispondere quando tocca a te.")}</p></div>`;return}
-  if(out){z.innerHTML=`<div>${badge}<button class="buzz" disabled>Fuori</button><p class="mute" style="margin-top:22px">${V("Avete già risposto: ora tocca alle altre squadre. Aspettate la prossima canzone.","Hai già risposto: ora tocca agli altri. Aspetta la prossima canzone.")}</p>${jollyBlock(t,true)}</div>`;return}
+  if(out){z.innerHTML=`<div>${badge}<button class="buzz" disabled>Fuori</button><p class="mute" style="margin-top:22px">${V("Avete già risposto: ora tocca alle altre squadre. Aspettate la prossima canzone.","Hai già risposto: ora tocca agli altri. Aspetta la prossima canzone.")}</p></div>`;return}
   if(blocked){z.innerHTML=`<div>${badge}<div class="msg">Testa a testa</div><p style="margin-top:10px">Per la vostra squadra può prenotarsi solo <b>${esc(h2hMe.name)}</b>.</p><p class="mute">Niente suggerimenti!</p></div>`;return}
   const cls=sp?{double:"dbl",tb:"tb",h2h:""}[sp.type]:"";
-  const canMore=st==="ready"&&!S.ans&&!(sp&&sp.type==="tb");
-  z.innerHTML=`<div>${badge}<button class="buzz ${cls}" id="bz">PRENOTA</button>${miss}<p class="mute" style="margin-top:18px">${S.ans?V("Un'altra squadra sta rispondendo: potete mettervi in coda.","Qualcun altro sta rispondendo: puoi metterti in coda."):st==="playing"?V("Ascoltate e prenotatevi!","Ascolta e prenotati!"):S.out.length?V("Chi ha risposto prima è fuori: ora tocca a voi!","Chi ha risposto prima è fuori: ora tocca a te!"):"Chi la sa?"}</p>${canMore?`<button class="ghost morep" id="bMoreP">Fate sentire altri ${S.more||3} secondi</button>`:""}${jollyBlock(t,true)}</div>`;
-  if($("bMoreP"))$("bMoreP").onclick=()=>{net.send("h",{t:"more",id:me});$("bMoreP").disabled=true;$("bMoreP").textContent="Richiesta inviata"};
+  z.innerHTML=`<div>${badge}<button class="buzz ${cls}" id="bz">PRENOTA</button>${miss}<p class="mute" style="margin-top:18px">${S.ans?V("Un'altra squadra sta rispondendo: potete mettervi in coda.","Qualcun altro sta rispondendo: puoi metterti in coda."):st==="playing"?V("Ascoltate e prenotatevi!","Ascolta e prenotati!"):S.out.length?V("Chi ha risposto prima è fuori: ora tocca a voi!","Chi ha risposto prima è fuori: ora tocca a te!"):"Chi la sa?"}</p></div>`;
   $("bz").onclick=()=>{net.send("h",{t:"buzz",id:me,at:hostNow()});const b=$("bz");b.disabled=true;b.classList.add("mine");b.textContent="Inviata";if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}};
 }
 function micSetup(lang){
