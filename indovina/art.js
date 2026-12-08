@@ -112,5 +112,16 @@ window.ART = (function () {
     mic: I(`<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>`),
     gift: I(`<rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M12 9v12M3 13h18M12 9c-2-5-7-5-7-2s5 2 7 2c2 0 7 1 7-2s-5-3-7 2"/>`)
   };
-  return { trophy, double, versus, stopwatch, listen, phone, answer, joker, sing, icons };
+  const year = () => sv("0 0 220 220", `
+    <defs><linearGradient id="yc" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5aa2ff"/><stop offset="1" stop-color="#2563c9"/></linearGradient></defs>
+    <ellipse cx="110" cy="204" rx="64" ry="9" fill="#000" opacity=".18"/>
+    <g transform="rotate(-6 110 110)">
+      <rect x="40" y="46" width="140" height="146" rx="18" fill="#fff" stroke="${P.ink}" stroke-width="6"/>
+      <path d="M40,64 a18,18 0 0 1 18,-18 h104 a18,18 0 0 1 18,18 v26 h-140z" fill="url(#yc)" stroke="${P.ink}" stroke-width="6"/>
+      <rect x="66" y="30" width="12" height="32" rx="6" fill="${P.ink}"/><rect x="142" y="30" width="12" height="32" rx="6" fill="${P.ink}"/>
+      <text x="110" y="160" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="46" fill="${P.ink}">19?</text>
+      <path d="M58,182 q52,-10 104,0" stroke="${P.sun}" stroke-width="6" fill="none" stroke-linecap="round"/>
+    </g>
+    <circle cx="186" cy="52" r="14" fill="${P.sun}" stroke="${P.ink}" stroke-width="5"/><path d="M186,44 v9 l6,4" stroke="${P.ink}" stroke-width="4" fill="none" stroke-linecap="round"/>`);
+  return { trophy, double, versus, stopwatch, listen, phone, answer, joker, sing, year, icons };
 })();

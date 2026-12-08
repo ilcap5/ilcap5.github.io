@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="robots" content="noindex">
+<title>Indovina la canzone · Conduttore</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=13">
+<style>
+body{display:flex;flex-direction:column;min-height:100dvh}
+.bar{height:6px;background:var(--rainbow)}
+.wrap{flex:1;display:flex;flex-direction:column;gap:14px;padding:16px;max-width:520px;width:100%;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800}
+.top small{color:var(--mute);font-weight:700}
+.song{background:var(--ink);color:#fff;border-radius:22px;padding:22px 18px;text-align:center;min-height:190px;display:grid;place-items:center;align-content:center;gap:6px;position:relative;overflow:hidden}
+.song .r{font-size:14px;opacity:.75;font-weight:800}
+.song .t{font-family:var(--D);font-size:34px;line-height:1.1}
+.song .a{font-size:20px;font-weight:800;color:var(--sun)}
+.song.hide .t,.song.hide .a{filter:blur(14px);user-select:none}
+.song.stop{background:var(--ko);animation:pop .3s}
+.st{font-family:var(--D);font-size:26px;text-align:center;line-height:1.15}
+.btns{display:grid;gap:10px}
+.btns button{min-height:60px;font-size:19px}
+.mute{color:var(--mute)}
+.tg{display:flex;justify-content:center}
+.tg button{background:#fff;color:var(--ink);border:2px solid var(--line);min-height:40px;font-size:14px;padding:4px 14px}
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<main class="wrap">
+  <div class="top"><span>Conduttore</span><small id="net">Connessione…</small></div>
+  <div class="song" id="song"><div class="r" id="rnd"></div><div class="t" id="t">In attesa della regia</div><div class="a" id="a"></div></div>
+  <div class="tg"><button id="bHide" type="button">Nascondi la canzone</button></div>
+  <div class="st" id="st"></div>
+  <div class="btns">
+    <button class="pink" id="bRev" type="button">Rivela la risposta</button>
+    <button class="teal" id="bNext" type="button">Prossima canzone</button>
+    <button class="ghost" id="bSwap" type="button">Cambia canzone (non ce l'ho)</button>
+  </div>
+  <p class="mute small" style="text-align:center;margin:0">Fai partire la canzone dal tuo dispositivo. Quando qualcuno si prenota, qui compare STOP: metti in pausa. Non mostrare questo schermo ai giocatori.</p>
+</main>
+<script src="net.js?v=13"></script>
+<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const qs=new URLSearchParams(location.search);
+const room=(qs.get("r")||"").toUpperCase(),key=qs.get("k")||"";let broker=+(qs.get("b")||0)||0;
+let S=null,net=null,hide=false,lastWho="",tRetry=null;
+function connect(){
+  if(net)net.end();
+  net=Net(broker,room,"c"+key,s=>{S=s;clearTimeout(tRetry);render()},st=>{
+    $("net").textContent=st==="on"?"Stanza "+room:"Connessione…";
+    if(st==="on")net.send("h",{t:"cmd",k:key,c:"hello"});
+  });
+  clearTimeout(tRetry);tRetry=setTimeout(()=>{if(!S){broker=broker?0:1;connect()}},8000);
+}
+const cmd=c=>{if(net)net.send("h",{t:"cmd",k:key,c});if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){}};
+$("bRev").onclick=()=>cmd("reveal");$("bNext").onclick=()=>cmd("next");$("bSwap").onclick=()=>cmd("swap");
+$("bHide").onclick=()=>{hide=!hide;$("bHide").textContent=hide?"Mostra la canzone":"Nascondi la canzone";render()};
+function render(){
+  if(!S)return;
+  const s=S.song,st=S.state;
+  $("rnd").textContent=S.tb?"Spareggio":S.round?(S.man?S.man+" · ":"")+(S.total?`Canzone ${S.round} di ${S.total}`:`Canzone ${S.round}`):"";
+  $("t").textContent=S.fin?"Partita finita":s?s.t:"Premi Prossima canzone";
+  $("a").textContent=s&&!S.fin?s.a:"";
+  const stop=!!S.who&&(st==="answer"||st==="playing");
+  $("song").classList.toggle("hide",hide&&!!s);
+  $("song").classList.toggle("stop",stop);
+  $("st").textContent=S.fin?"":st==="loading"?"Arriva la canzone…":stop||st==="answer"?`STOP! Risponde ${S.who}`:st==="playing"?(S.tb?"Fai sentire solo un attimo":"Fai partire la musica"):st==="ready"?"Musica ancora in pausa: falla ripartire":st==="revealed"?"Risposta rivelata":st==="verse"?"Bonus verso in corso":st==="year"?"Bonus anno in corso":"";
+  if(S.who&&S.who!==lastWho&&navigator.vibrate)try{navigator.vibrate([200,80,200])}catch(e){}
+  lastWho=S.who||"";
+  $("bRev").disabled=!S.rev;$("bNext").disabled=!S.next;$("bSwap").disabled=!S.swap;
+}
+if(!room||!key){$("t").textContent="Link non valido: aprilo dalla regia (Canzone sul telefono)"}else connect();
+}
+</script>
+</body>
+</html>

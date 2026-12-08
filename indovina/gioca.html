@@ -6,7 +6,7 @@
 <title>Indovina la canzone · Gioca</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 <style>
 body{display:flex;flex-direction:column;min-height:100dvh}
 .bar{height:6px;background:var(--rainbow)}
@@ -106,9 +106,9 @@ label{font-weight:800;display:block;margin-bottom:6px}
   <p class="net" id="net">Connessione…</p>
 </div>
 
-<script src="cover.js?v=12"></script>
-<script src="fx.js?v=12"></script>
-<script src="net.js?v=12"></script>
+<script src="cover.js?v=13"></script>
+<script src="fx.js?v=13"></script>
+<script src="net.js?v=13"></script>
 <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script>
 {
@@ -119,8 +119,16 @@ const store={get(k,d){try{const v=localStorage.getItem("idcp_"+k);return v===nul
 const qs=new URLSearchParams(location.search);
 let room=(qs.get("r")||"").toUpperCase(),broker=+(qs.get("b")||0)||0;
 let me=store.get("id",null);if(!me){me=Math.random().toString(36).slice(2,12);store.set("id",me)}
-let S=null,net=null,pick=null,switching=false,ansTimer=null,ansDeadline=0,answerFor=null,partied=false,av=store.get("av",null),verseFor=null,vDeadline=0,tRetry=null;
-let lastAdj=null,tToast=null;
+let S=null,net=null,pick=null,switching=false,ansTimer=null,ansDeadline=0,answerFor=null,partied=false,av=store.get("av",null),verseFor=null,vDeadline=0,tRetry=null,yearFor=null,yDeadline=0;
+let lastAdj=null,tToast=null,off=null,awayAt=0;
+// prenotazione equa: l'orologio del telefono viene allineato a quello della regia
+const hostNow=()=>Date.now()+(off||0);
+// anti-Shazam: se si esce dal gioco mentre la musica suona, la regia viene avvisata
+document.addEventListener("visibilitychange",()=>{
+  if(!S||S.phase!=="game"||!net||!myTeam())return;
+  if(document.hidden){if(["playing","ready","answer"].includes(S.state)){awayAt=Date.now();net.send("h",{t:"away",id:me})}}
+  else if(awayAt){net.send("h",{t:"back",id:me,secs:Math.round((Date.now()-awayAt)/1000)});awayAt=0}
+});
 const SOLO=()=>!!S&&S.play==="solo";
 const V=(pl,sg)=>SOLO()?sg:pl; // testi: squadra (voi) o giocatore singolo (tu)
 $("name").value=store.get("name","");
@@ -131,7 +139,7 @@ function start(){
   if(!/^[A-Z]{4}$/.test(room)){show("sCode");$("net").textContent="";return}
   if(!window.mqtt){$("net").textContent="Impossibile collegarsi: controlla la connessione e ricarica.";return}
   if(net)net.end();
-  net=Net(broker,room,"p",s=>{S=s;clearTimeout(tRetry);if(S.ans)ansDeadline=Date.now()+S.ans.left;if(S.verse)vDeadline=Date.now()+S.verse.left;render()},s=>{$("net").textContent=s==="on"?"Collegato alla stanza "+room:"Connessione…";if(s==="on")net.send("h",{t:"hello",id:me})});
+  net=Net(broker,room,"p",s=>{S=s;if(S.now){const o=S.now-Date.now();off=off===null?o:Math.max(off,o)}clearTimeout(tRetry);if(S.ans)ansDeadline=Date.now()+S.ans.left;if(S.verse)vDeadline=Date.now()+S.verse.left;if(S.year)yDeadline=Date.now()+S.year.left;render()},s=>{$("net").textContent=s==="on"?"Collegato alla stanza "+room:"Connessione…";if(s==="on")net.send("h",{t:"hello",id:me})});
   // se la regia non risponde, prova l'altro server: serve quando il codice è scritto a mano
   clearTimeout(tRetry);tRetry=setTimeout(()=>{if(!S){broker=1-broker;$("net").textContent="Provo un altro collegamento…";start()}},8000);
   render();
@@ -205,7 +213,7 @@ function zone(t){
   }
   if(S.phase!=="game"){z.innerHTML=`<div><div class="msg">${V("Siete in squadra!","Sei in gioco!")}</div><p class="mute">${V("Aspettate","Aspetta")} che la regia avvii la partita.</p></div>`;return}
   const st=S.state,out=S.out.includes(t.id),qpos=S.queue.indexOf(t.id),mine=S.ans&&S.ans.team===t.id;
-  const badge=sp?`<div class="badge ${sp.type}">${{double:"Punti doppi ×2",h2h:"Testa a testa",tb:"Spareggio"}[sp.type]}</div>`:"";
+  const badge=(S.man?`<div class="mute small" style="font-weight:800;margin-bottom:6px">Manche ${S.man.i} di ${S.man.k} · ${esc(S.man.label)}</div>`:"")+(sp?`<div class="badge ${sp.type}">${{double:"Punti doppi ×2",h2h:"Testa a testa",tb:"Spareggio"}[sp.type]}</div>`:"");
   const inTb=sp&&sp.type==="tb"?sp.teams.includes(t.id):true;
   const h2hMe=sp&&sp.type==="h2h"&&sp.pick&&sp.pick[t.id];
   const blocked=h2hMe&&h2hMe.id!==me;
@@ -229,10 +237,26 @@ function zone(t){
     return;
   }
   verseFor=null;
+  if(st==="year"&&S.year){
+    const yq=S.year,yt=S.teams.find(x=>x.id===yq.team);
+    if(yq.team!==t.id){yearFor=null;z.innerHTML=`<div><div class="msg">Bonus anno!</div><p style="margin-top:10px"><b>${esc(yt?yt.name:"")}</b> deve dire in che anno è uscita la canzone.</p></div>`;return}
+    const tick=()=>{const c=$("ycd");if(c)c.textContent=Math.max(0,Math.ceil((yDeadline-Date.now())/1000))};
+    if(yearFor===S.round&&$("yIn")){tick();ansTimer=setInterval(tick,250);return}
+    yearFor=S.round;
+    z.innerHTML=`<form class="aform" id="yform"><div class="msg">In che anno è uscita?</div><div class="big" id="ycd" style="color:#2563c9"></div>
+      <input id="yIn" type="number" inputmode="numeric" min="1900" max="2099" placeholder="Per esempio 1984" style="font-size:28px;text-align:center" autocomplete="off">
+      <button class="pink" id="ySend" type="submit">Invia</button>
+      <p class="mute small" style="margin:0">Vale solo l'anno esatto · ${yq.pts>0?"+":""}${fmt(yq.pts)} se è giusto. Una sola risposta.</p></form>`;
+    $("yform").onsubmit=e=>{e.preventDefault();const T=$("yIn").value.trim();if(!/^\d{4}$/.test(T))return;net.send("h",{t:"year",id:me,text:T});$("ySend").disabled=true;$("ySend").textContent="Inviato"};
+    tick();ansTimer=setInterval(tick,250);if(navigator.vibrate)try{navigator.vibrate(200)}catch(e){}
+    return;
+  }
+  yearFor=null;
   if(st==="revealed"&&S.rev){
     const L=S.last&&S.last.team===t.id?S.last:null,VR=S.vres;
     const vr=VR?`<div class="vres">${VR.team===t.id?(VR.ok?"Verso giusto! ":"Verso sbagliato. "):esc((S.teams.find(x=>x.id===VR.team)||{}).name||"")+(VR.ok?" ha completato il verso. ":" non ha completato il verso. ")}<br><span class="mute">"${esc(VR.start)} <b>${esc(VR.rest)}</b>"</span>${VR.team===t.id&&VR.pts?` <span class="verdict good" style="margin-top:6px">+${fmt(VR.pts)}</span>`:""}</div>`:"";
-    z.innerHTML=`<div class="ans">${badge}<p class="mute">La canzone era</p><div class="t">${esc(S.rev.t)}</div><div class="a">${esc(S.rev.a)}</div>${L?`<div class="verdict ${L.kind}">${esc(L.lbl)} ${L.pts>0?"+":""}${fmt(L.pts)}</div>`:""}${vr}${jollyBlock(t)}</div>`;bindJolly();return}
+    const YR=S.yres,yr=YR?`<div class="vres">${YR.team===t.id?(YR.ok?"Anno giusto! ":"Anno sbagliato. "):esc((S.teams.find(x=>x.id===YR.team)||{}).name||"")+(YR.ok?" ha indovinato l'anno. ":" non ha indovinato l'anno. ")}<span class="mute">Era il <b>${YR.year}</b></span>${YR.team===t.id&&YR.pts?` <span class="verdict good" style="margin-top:6px">+${fmt(YR.pts)}</span>`:""}</div>`:"";
+    z.innerHTML=`<div class="ans">${badge}<p class="mute">La canzone era</p><div class="t">${esc(S.rev.t)}</div><div class="a">${esc(S.rev.a)}</div>${L?`<div class="verdict ${L.kind}">${esc(L.lbl)} ${L.pts>0?"+":""}${fmt(L.pts)}</div>`:""}${vr}${yr}${jollyBlock(t)}</div>`;bindJolly();return}
   if(st==="loading"){z.innerHTML=`<div>${badge}<div class="msg">Arriva la canzone…</div></div>`;return}
   if(st==="idle"||!S.round){z.innerHTML=`<div>${badge}<div class="msg">${sp&&sp.type==="tb"?"Spareggio in arrivo!":"Preparatevi…"}</div>${sp&&sp.type==="tb"?"":jollyBlock(t)}</div>`;bindJolly();return}
   if(!inTb){z.innerHTML=`<div>${badge}<div class="msg">Spareggio tra ${sp.teams.map(id=>esc(S.teams.find(x=>x.id===id)?.name)).join(" e ")}</div><p class="mute">${V("Voi fate","Tu fai")} il tifo!</p></div>`;return}
@@ -264,7 +288,7 @@ function zone(t){
   const canMore=st==="ready"&&!S.ans&&!(sp&&sp.type==="tb");
   z.innerHTML=`<div>${badge}<button class="buzz ${cls}" id="bz">PRENOTA</button>${miss}<p class="mute" style="margin-top:18px">${S.ans?V("Un'altra squadra sta rispondendo: potete mettervi in coda.","Qualcun altro sta rispondendo: puoi metterti in coda."):st==="playing"?V("Ascoltate e prenotatevi!","Ascolta e prenotati!"):S.out.length?V("Chi ha risposto prima è fuori: ora tocca a voi!","Chi ha risposto prima è fuori: ora tocca a te!"):"Chi la sa?"}</p>${canMore?`<button class="ghost morep" id="bMoreP">Fate sentire altri ${S.more||3} secondi</button>`:""}${jollyBlock(t,true)}</div>`;
   if($("bMoreP"))$("bMoreP").onclick=()=>{net.send("h",{t:"more",id:me});$("bMoreP").disabled=true;$("bMoreP").textContent="Richiesta inviata"};
-  $("bz").onclick=()=>{net.send("h",{t:"buzz",id:me});const b=$("bz");b.disabled=true;b.classList.add("mine");b.textContent="Inviata";if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}};
+  $("bz").onclick=()=>{net.send("h",{t:"buzz",id:me,at:hostNow()});const b=$("bz");b.disabled=true;b.classList.add("mine");b.textContent="Inviata";if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}};
 }
 function micSetup(lang){
   const R=window.SpeechRecognition||window.webkitSpeechRecognition,b=$("vMic");if(!b)return;
