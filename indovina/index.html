@@ -7,7 +7,7 @@
 <meta name="description" content="Gioco a squadre per serate tra amici: si ascoltano pochi secondi di una canzone e ci si prenota dal telefono per indovinare titolo e cantante.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=18">
 <style>
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px max(4vw,16px);background:var(--violet);color:#fff;position:relative}
 .top::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:var(--rainbow)}
@@ -143,6 +143,11 @@ body.twfull .twist::before{display:none}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .tile{background:#fff;color:var(--ink);border:3px solid var(--line);border-radius:18px;padding:14px;text-align:left;font-weight:700;display:grid;gap:4px;align-content:start}
 .tile strong{font-family:var(--D);font-size:22px;line-height:1.1;font-weight:400}.tile span{font-size:14px;color:var(--mute);font-weight:400}
+.lvt .tile{position:relative}.lvt em{display:flex;gap:4px;align-items:flex-end;height:26px;margin-bottom:6px}
+.lvt em i{width:9px;border-radius:3px;background:var(--c)}.lvt em i:nth-child(1){height:10px}.lvt em i:nth-child(2){height:18px}.lvt em i:nth-child(3){height:26px}
+.lvt em.mx i:nth-child(1){background:#06d6a0}.lvt em.mx i:nth-child(2){background:#fb5607}.lvt em.mx i:nth-child(3){background:#8338ec}
+.lvt em i.off{background:#ece3ef}
+.lvt small{font-size:13px;font-weight:900;color:var(--c);margin-top:4px}
 .tile.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff);box-shadow:0 4px 0 var(--c)}
 .sl{display:grid;gap:10px}
 .sl .val{font-family:var(--D);font-size:44px;line-height:1;color:var(--c)}.sl .val small{font-size:20px;color:var(--mute);margin-left:4px}
@@ -583,7 +588,7 @@ body.game .stage .eq{height:64px;max-width:760px;width:90%;gap:4px}
       <header><b data-ico="src"></b><div><h3>Da dove arriva</h3><p>Anteprime pronte o la vostra musica</p></div></header>
       <div class="body">
         <div class="tiles" id="src">
-          <button class="tile" data-v="web"><strong>Anteprime online</strong><span>Oltre 2.700 brani originali, spesso dal ritornello</span></button>
+          <button class="tile" data-v="web"><strong>Anteprime online</strong><span>Oltre 2.800 brani originali, spesso dal ritornello</span></button>
           <button class="tile" data-v="files"><strong>La tua musica</strong><span>MP3 dal PC: partono dalla prima nota</span></button>
         </div>
         <div class="hidden" id="fileBox" style="display:grid;gap:8px">
@@ -596,6 +601,18 @@ body.game .stage .eq{height:64px;max-width:760px;width:90%;gap:4px}
     <div class="sec" id="secEar" style="--c:#ffbe0b;--hc:#22113f">
       <header><b data-ico="ear"></b><div><h3>Ascolto</h3><p>Quanta musica si sente</p></div></header>
       <div class="body"><div class="sub"><h4>Primo ascolto</h4><div id="slSecs"></div></div><div class="sub"><h4>Ogni volta che chiedete "altri secondi"</h4><div id="slMore"></div></div></div>
+    </div>
+    <div class="sec full" id="secLvl" style="--c:#06d6a0;--hc:#22113f">
+      <header><b data-ico="lvl"></b><div><h3>Difficoltà</h3><p>Quanto sono famose le canzoni che escono</p></div></header>
+      <div class="body">
+        <div class="tiles lvt" id="lvl">
+          <button class="tile" data-v="b" style="--c:#06d6a0"><em><i></i><i class="off"></i><i class="off"></i></em><strong>Base</strong><span>Solo i grandi successi, quelli che conoscono tutti</span><small id="lvN_b"></small></button>
+          <button class="tile" data-v="e" style="--c:#fb5607"><em><i></i><i></i><i class="off"></i></em><strong>Esperto</strong><span>Brani noti ma meno scontati, per chi la musica la ascolta</span><small id="lvN_e"></small></button>
+          <button class="tile" data-v="c" style="--c:#8338ec"><em><i></i><i></i><i></i></em><strong>Campione</strong><span>Le canzoni meno ascoltate: le riconosce solo chi se ne intende</span><small id="lvN_c"></small></button>
+          <button class="tile" data-v="all" style="--c:#ff006e"><em class="mx"><i></i><i></i><i></i></em><strong>Tutti i livelli</strong><span>Un po' di tutto, mescolato: va bene per gruppi di età diverse</span><small id="lvN_all"></small></button>
+        </div>
+        <p class="note" id="lvTxt"></p>
+      </div>
     </div>
     <div class="sec full" style="--c:#fb5607">
       <header><b data-ico="gen"></b><div><h3>Generi</h3><p>Le canzoni escono a caso dai generi scelti</p></div></header>
@@ -749,15 +766,16 @@ body.game .stage .eq{height:64px;max-width:760px;width:90%;gap:4px}
 </div>
 <audio id="player" preload="auto"></audio>
 
-<script src="songs.js?v=17"></script>
-<script src="songs2.js?v=17"></script>
-<script src="songs3.js?v=17"></script>
-<script src="songs4.js?v=17"></script>
-<script src="cover.js?v=17"></script>
-<script src="match.js?v=17"></script>
-<script src="fx.js?v=17"></script>
-<script src="art.js?v=17"></script>
-<script src="net.js?v=17"></script>
+<script src="songs.js?v=18"></script>
+<script src="songs2.js?v=18"></script>
+<script src="songs3.js?v=18"></script>
+<script src="songs4.js?v=18"></script>
+<script src="livelli.js?v=18"></script>
+<script src="cover.js?v=18"></script>
+<script src="match.js?v=18"></script>
+<script src="fx.js?v=18"></script>
+<script src="art.js?v=18"></script>
+<script src="net.js?v=18"></script>
 <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
@@ -783,7 +801,7 @@ const audio=$("player");
 let cfg=Object.assign({mode:"n",n:20,target:15,secs:3,more:3,from:"0",ans:15,src:"web",play:"teams",pts:{both:2,title:1,artist:.5,wrong:-1,bonus:1},genres:Object.keys(SONGS),dbl:true,h2h:true,every:5},store.get("cfg4",{}));
 if(cfg.gv!==3){cfg.genres=Object.keys(SONGS);cfg.gv=3}
 if(cfg.pts.bonus===undefined)cfg.pts.bonus=cfg.pts.verse??1;delete cfg.pts.verse;delete cfg.pts.year;
-if(!Array.isArray(cfg.manG))cfg.manG=[];
+if(!Array.isArray(cfg.manG))cfg.manG=[];if(!["b","e","c","all"].includes(cfg.lvl))cfg.lvl="all";
 if(cfg.manOn===undefined){cfg.manOn=+cfg.man>1;if(cfg.manOn)cfg.manG=Array.from({length:+cfg.man},(_,i)=>cfg.manG[i]||"all")}delete cfg.man;
 if(cfg.manG.length<2)cfg.manG=["all","all"];if(!cfg.manLen)cfg.manLen=6;if(!["web","files"].includes(cfg.src))cfg.src="web";
 const solo=()=>cfg.play==="solo";
@@ -920,7 +938,30 @@ function choice(id,key){
   const draw=()=>el.querySelectorAll("[data-v]").forEach(b=>b.classList.toggle("on",String(cfg[key])===b.dataset.v));redraws.push(draw);
   el.addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;cfg[key]=b.dataset.v;draw();rulesUI()});draw();
 }
-choice("mode","mode");choice("src","src");choice("from","from");
+choice("mode","mode");choice("src","src");choice("from","from");choice("lvl","lvl");
+/* livelli di difficoltà: base (1), esperto (2), campione (3). I brani non in elenco sono "esperto" */
+const LV_B=new Set((window.LIVELLI&&LIVELLI.base)||[]),LV_C=new Set((window.LIVELLI&&LIVELLI.campione)||[]);
+const lvOf=(a,t)=>{const k=a+"|"+t;return LV_B.has(k)?1:LV_C.has(k)?3:2};
+const LVN={b:1,e:2,c:3},LVNAME={1:"Base",2:"Esperto",3:"Campione"};
+// filtra per livello; se i brani non bastano si allarga al livello vicino, prima quello più facile
+function byLevel(list,need){
+  if(cfg.src==="files"||cfg.lvl==="all")return list;
+  const w=LVN[cfg.lvl],near={1:[2,3],2:[1,3],3:[2,1]}[w];let out=list.filter(x=>x.l===w);
+  for(const n of near){if(out.length>=need)break;out=out.concat(list.filter(x=>x.l===n))}
+  return out;
+}
+function drawLvl(){
+  $("secLvl").classList.toggle("hidden",cfg.src==="files");
+  const seen=new Set(),c={1:0,2:0,3:0};
+  for(const g of cfg.genres)for(const s of SONGS[g]||[]){if(seen.has(s))continue;seen.add(s);const[a,t]=s.split("|");c[lvOf(a,t)]++}
+  const f=n=>n.toLocaleString("it-IT")+" canzoni";
+  $("lvN_b").textContent=f(c[1]);$("lvN_e").textContent=f(c[2]);$("lvN_c").textContent=f(c[3]);$("lvN_all").textContent=f(c[1]+c[2]+c[3]);
+  const need=cfg.mode==="n"?cfg.n:30,w=LVN[cfg.lvl];
+  $("lvTxt").textContent=cfg.lvl==="all"?"I livelli si basano sugli ascolti di ogni brano, confrontato con gli altri del suo genere."
+    :c[w]<need?`Con i generi scelti i brani ${LVNAME[w]} sono pochi: se finiscono si aggiungono quelli del livello vicino.`
+    :`Escono solo brani di livello ${LVNAME[w]}, calcolato sugli ascolti di ogni canzone rispetto alle altre del suo genere.`;
+}
+$("lvl").addEventListener("click",drawLvl);
 // manche: per ognuna si sceglie da quali generi arrivano le canzoni
 function manOpts(){return `<option value="all">Tutti i generi scelti</option><option value="rnd">Genere a sorpresa</option>`+Object.entries(GROUPS).map(([h,gs])=>`<optgroup label="${esc(h)}"><option value="g:${esc(h)}">Tutto: ${esc(h)}</option>${gs.filter(g=>SONGS[g]).map(g=>`<option value="x:${esc(g)}">${esc(g)}</option>`).join("")}</optgroup>`).join("")}
 function drawMan(){
@@ -951,6 +992,7 @@ function rulesUI(){
   $("slN").classList.toggle("hidden",cfg.mode!=="n");$("slP").classList.toggle("hidden",cfg.mode!=="pts");$("freeTxt").classList.toggle("hidden",cfg.mode!=="free");
   $("lenTitle").textContent={n:"Quante canzoni",pts:"Quota da raggiungere",free:"Durata"}[cfg.mode];
   $("fileBox").classList.toggle("hidden",cfg.src!=="files");
+  if($("lvTxt"))drawLvl();
   $("surpTxt").textContent=surpTxt();drawMan();
 }
 function drawPts(){
@@ -962,7 +1004,7 @@ function drawGenres(){
   $("gCount").textContent=sel===tot?`${tot.toLocaleString("it-IT")} canzoni da tutti i generi`:`${sel.toLocaleString("it-IT")} canzoni selezionate su ${tot.toLocaleString("it-IT")}`;
   $("ggrp").innerHTML=Object.entries(GROUPS).map(([h,gs])=>{gs=gs.filter(g=>SONGS[g]);const allOn=gs.every(g=>cfg.genres.includes(g));
     return `<div class="gg" style="--gc:${GCOL[h]}"><h4><i></i>${h}<button data-grp="${esc(h)}">${allOn?"Togli il gruppo":"Tutto il gruppo"}</button></h4><div class="gl">${gs.map(g=>{const on=cfg.genres.includes(g);return `<button class="g ${on?"on":""}" data-g="${esc(g)}" aria-pressed="${on}"><i>${on?"✓":""}</i><span>${esc(g)}</span><small>${SONGS[g].length}</small></button>`}).join("")}</div></div>`}).join("");
-  drawAll&&drawAll();drawMem();
+  drawAll&&drawAll();drawMem();drawLvl();
 }
 function drawMem(){const{fresh,tot}=freshCount();$("memTxt").innerHTML=`<b>${fresh.toLocaleString("it-IT")}</b> canzoni mai uscite su ${tot.toLocaleString("it-IT")}. Quando finiscono, si ricomincia il giro.`;$("memReset").disabled=fresh===tot}
 $("ggrp").onclick=e=>{
@@ -1168,7 +1210,7 @@ const manSlot=r=>man?manIdx(r)%man.k:0;
 const manLbl=r=>`Manche ${manIdx(r)+1}${man.n?" di "+man.k:""} · ${man.labels[manSlot(r)]}`;
 const poolFor=r=>man?man.pools[manSlot(r)]:null;
 const prefetch=()=>{nextUp=fetchNext(poolFor(round+1)).catch(()=>null)};
-function songsOf(gs){return gs.flatMap(g=>(SONGS[g]||[]).map(s=>{const[a,t]=s.split("|");return{a,t,g}}))}
+function songsOf(gs){return gs.flatMap(g=>(SONGS[g]||[]).map(s=>{const[a,t]=s.split("|");return{a,t,g,l:lvOf(a,t)}}))}
 // mescola alternando i generi: mai due canzoni di fila dallo stesso genere se si può evitare,
 // così le epoche e gli stili si alternano e ognuno trova la sua canzone
 function mix(list){
@@ -1191,7 +1233,7 @@ function manBuild(sel,picked,need){
   else if(sel.startsWith("g:")&&GROUPS[sel.slice(2)]){gs=GROUPS[sel.slice(2)].filter(g=>SONGS[g]);label=sel.slice(2)}
   else if(sel.startsWith("x:")&&SONGS[sel.slice(2)]){gs=[sel.slice(2)];label=sel.slice(2)}
   if(gs)picked.push(...gs);
-  let l=gs?songsOf(gs):pool.slice();
+  let l=gs?byLevel(songsOf(gs),need*2):pool.slice();
   {const seen=new Set();l=l.filter(x=>{const q=skey(x);if(seen.has(q))return false;seen.add(q);return !taken.has(q)})}
   // prima quelle mai uscite (in fondo: escono per prime), poi, se non bastano, quelle già sentite
   const fresh=l.filter(x=>!used.has(skey(x))),old=l.filter(x=>used.has(skey(x)));
@@ -1251,15 +1293,18 @@ function toggleJolly(id){if(!jollyWindow()||!team(id))return;const v=jolly[id]||
 
 /* ---------- partita ---------- */
 function startGame(){
-  let all=cfg.src==="files"?files.map(f=>({...f})):cfg.genres.flatMap(g=>SONGS[g].map(s=>{const[a,t]=s.split("|");return{a,t,g}}));
+  let all=cfg.src==="files"?files.map(f=>({...f})):songsOf(cfg.genres);
   {const seen=new Set();all=all.filter(x=>{const k=skey(x);if(seen.has(k))return false;seen.add(k);return true})}
+  all=byLevel(all,cfg.mode==="n"?cfg.n+10:40);
   {
     let fresh=all.filter(x=>!used.has(skey(x)));
     const need=Math.min(all.length,cfg.mode==="n"?cfg.n+15:60);
     if(fresh.length<need){all.forEach(x=>used.delete(skey(x)));saveUsed();fresh=all;setTimeout(()=>log("Le canzoni dei generi scelti erano già uscite tutte: si ricomincia il giro."),50)}
     all=fresh;
   }
-  all=mix(all);
+  // prima escono i brani del livello scelto, quelli del livello vicino solo se servono
+  if(cfg.src!=="files"&&cfg.lvl!=="all"){const w=LVN[cfg.lvl];all=[...mix(all.filter(x=>x.l!==w)),...mix(all.filter(x=>x.l===w))]}
+  else all=mix(all);
   jolly={};jollyOn=new Set();
   dropSave();pool=all;taken=new Set();man=makeMan();teams.forEach(t=>t.score=0);round=0;cur=null;hist=[];out.clear();queue=[];answering=null;phase="idle";last=null;special=null;tb=null;fin=null;lastSpecial=-9;plan=makePlan();adj=null;verse=null;vres=null;lastVerse=-9;halfDone=false;yq=null;yres=null;clearTimeout(tVerse);clearInterval(tVerseI);
   $("log").innerHTML="";$("answer").innerHTML="";$("found").innerHTML="";$("disc").classList.remove("rev");$("status").textContent="Pronti?";stageTheme();
@@ -1791,7 +1836,7 @@ document.addEventListener("keydown",e=>{
 
 {const im=new Image();im.alt="Giovani amici a tavola dopo cena che giocano a Indovina la canzone";im.onerror=()=>{document.querySelector(".hero").classList.remove("photo");$("cover").innerHTML=coverSVG();$("cover").querySelector("svg").setAttribute("preserveAspectRatio","xMidYMid slice")};im.src="copertina.jpg";$("cover").replaceChildren(im);document.querySelector(".hero").classList.add("photo")}
 $("hw1").innerHTML=ART.listen();$("hw2").innerHTML=ART.phone();$("hw3").innerHTML=ART.answer();$("hw4").innerHTML=ART.trophy();
-if(location.hash==="#test")window.__T={get cur(){return cur},get found(){return found},get phase(){return phase},noSurprise(){makePlan=()=>({k:0,rounds:new Set(),done:0})},forceVerse(v){forceVerse=v!==false},forceYear(v){forceYear=v!==false},get man(){return man},get yq(){return yq},fetchYear:s=>fetchYear(s),verseScore,plan(){return[...makePlan().rounds].sort((a,b)=>a-b)},get loop(){return audio.loop},resolve:s=>resolve(s),fin(sc){sc.forEach((v,i)=>teams[i]&&(teams[i].score=v));const w=[...teams].sort((a,b)=>b.score-a.score)[0];return finale(w.id)}};
+if(location.hash==="#test")window.__T={get cur(){return cur},get found(){return found},get phase(){return phase},noSurprise(){makePlan=()=>({k:0,rounds:new Set(),done:0})},forceVerse(v){forceVerse=v!==false},forceYear(v){forceYear=v!==false},get man(){return man},get pool(){return pool},get yq(){return yq},fetchYear:s=>fetchYear(s),verseScore,plan(){return[...makePlan().rounds].sort((a,b)=>a-b)},get loop(){return audio.loop},resolve:s=>resolve(s),fin(sc){sc.forEach((v,i)=>teams[i]&&(teams[i].score=v));const w=[...teams].sort((a,b)=>b.score-a.score)[0];return finale(w.id)}};
 document.querySelectorAll("[data-ico]").forEach(b=>b.innerHTML=ART.icons[b.dataset.ico]);
 $("artSur").innerHTML=U(ART.mystery());$("artJk").innerHTML=ART.joker();$("artTb").innerHTML=ART.stopwatch();
 drawGenres();drawPts();rulesUI();go(0);
