@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>Indovina la canzone · Gioca</title>
+<title>Tre Note · Gioca</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="style.css?v=19">
 <style>
 body{display:flex;flex-direction:column;min-height:100dvh}
 .bar{height:6px;background:var(--rainbow)}
@@ -72,6 +72,7 @@ label{font-weight:800;display:block;margin-bottom:6px}
 .toast{background:var(--ink);color:#fff;border-radius:16px;padding:10px 14px;font-weight:800;text-align:center;animation:pop .3s}
 .toast b{color:var(--sun)}
 .sing{font-family:var(--D);font-size:26px;color:var(--pink);margin-top:14px;animation:breathe .8s ease-in-out infinite alternate}
+.gt{font-family:var(--D);font-size:34px;text-align:center;text-transform:uppercase;letter-spacing:2px;color:var(--pink);margin-top:14px;line-height:1}
 .pulse{animation:breathe 1s ease-in-out infinite alternate}@keyframes breathe{to{transform:scale(1.08)}}
 </style>
 </head>
@@ -80,6 +81,7 @@ label{font-weight:800;display:block;margin-bottom:6px}
 <div class="wrap">
   <section id="sCode" class="hidden">
     <div class="cover" id="cover1"></div>
+    <div class="gt">Tre Note</div>
     <h2 style="margin:16px 0 8px">Entra nella partita</h2>
     <label for="code">Codice stanza</label>
     <div class="row" style="flex-wrap:nowrap"><input id="code" maxlength="4" autocomplete="off" style="text-transform:uppercase;letter-spacing:4px;font-weight:800"><button class="pink" id="bCode">Entra</button></div>
@@ -87,6 +89,7 @@ label{font-weight:800;display:block;margin-bottom:6px}
 
   <section id="sJoin" class="hidden">
     <div class="cover" id="cover2"></div>
+    <div class="gt">Tre Note</div>
     <h2 style="margin:16px 0 12px">Chi sei?</h2>
     <label for="name">Il tuo nome</label>
     <input id="name" maxlength="20" autocomplete="given-name" placeholder="Es. Giulia">
@@ -124,9 +127,9 @@ label{font-weight:800;display:block;margin-bottom:6px}
   <p class="net" id="net">Connessione…</p>
 </div>
 
-<script src="cover.js?v=18"></script>
-<script src="fx.js?v=18"></script>
-<script src="net.js?v=18"></script>
+<script src="cover.js?v=19"></script>
+<script src="fx.js?v=19"></script>
+<script src="net.js?v=19"></script>
 <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script>
 {

@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Indovina la canzone</title>
+<title>Tre Note · Indovina la canzone</title>
 <meta name="description" content="Gioco a squadre per serate tra amici: si ascoltano pochi secondi di una canzone e ci si prenota dal telefono per indovinare titolo e cantante.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="style.css?v=19">
 <style>
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px max(4vw,16px);background:var(--violet);color:#fff;position:relative}
 .top::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:var(--rainbow)}
@@ -29,8 +29,11 @@ main{max-width:1240px;margin:0 auto;padding:clamp(22px,3vw,36px) max(4vw,16px) 1
 .heroTxt{position:absolute;left:0;right:0;bottom:0;z-index:2;display:grid;justify-items:center;gap:6px;text-align:center;padding:0 20px clamp(24px,5vh,56px)}
 .hero h1{font-size:clamp(42px,6.4vw,84px);color:#fff;text-shadow:4px 4px 0 var(--pink),8px 8px 0 var(--purple);line-height:1}
 .hero .sub{font-family:Nunito,sans-serif;font-weight:800;font-size:clamp(16px,1.6vw,20px);color:#ffe9b0;margin:4px 0 12px;letter-spacing:.3px}
-.hero.photo h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.hero.photo::after{background:linear-gradient(180deg,rgba(20,4,40,0) 62%,rgba(20,4,40,.75) 86%,rgba(20,4,40,.92) 100%)}
+.hero h1{text-transform:uppercase;letter-spacing:2px}
+.hero .kick{font-family:Nunito,sans-serif;font-weight:900;font-size:clamp(12px,1.2vw,15px);letter-spacing:3px;text-transform:uppercase;color:#fff;background:rgba(255,0,110,.85);padding:5px 14px;border-radius:999px}
+.hero.photo h1{font-size:clamp(48px,7.5vw,104px)}
+@media(max-width:620px){.hero .kick{font-size:11px;letter-spacing:1.5px;white-space:nowrap}}
+.hero.photo::after{background:linear-gradient(180deg,rgba(20,4,40,0) 48%,rgba(20,4,40,.7) 72%,rgba(20,4,40,.94) 100%)}
 .hero.photo .sub{font-size:clamp(18px,2vw,24px)}
 .hero .go{font-size:22px;padding:18px 44px;border-radius:999px;box-shadow:0 6px 0 #9e0045,0 16px 40px rgba(255,0,110,.45)}
 /* pagine */
@@ -475,7 +478,7 @@ body.game .stage .eq{height:64px;max-width:760px;width:90%;gap:4px}
 </head>
 <body>
 <div class="top">
-  <div class="brand"><i></i>Indovina la canzone</div>
+  <div class="brand"><i></i>Tre Note</div>
   <div class="steps" id="steps"></div>
 </div>
 
@@ -484,7 +487,8 @@ body.game .stage .eq{height:64px;max-width:760px;width:90%;gap:4px}
 <section data-step="0" class="hero">
   <div class="cover" id="cover"></div>
   <div class="heroTxt">
-    <h1>Indovina la canzone</h1>
+    <span class="kick">Indovina la canzone · sfida a squadre</span>
+    <h1>Tre Note</h1>
     <p class="sub">Bastano tre note. Chi la riconosce per primo?</p>
     <button class="pink go" id="bStart">Comincia la partita</button>
     <div class="resume hidden" id="resumeBox"><button class="teal" id="bResume">Riprendi la partita</button><span id="resumeTxt"></span><button class="ghost" id="bDrop" type="button">Scarta</button></div>
@@ -766,16 +770,16 @@ body.game .stage .eq{height:64px;max-width:760px;width:90%;gap:4px}
 </div>
 <audio id="player" preload="auto"></audio>
 
-<script src="songs.js?v=18"></script>
-<script src="songs2.js?v=18"></script>
-<script src="songs3.js?v=18"></script>
-<script src="songs4.js?v=18"></script>
-<script src="livelli.js?v=18"></script>
-<script src="cover.js?v=18"></script>
-<script src="match.js?v=18"></script>
-<script src="fx.js?v=18"></script>
-<script src="art.js?v=18"></script>
-<script src="net.js?v=18"></script>
+<script src="songs.js?v=19"></script>
+<script src="songs2.js?v=19"></script>
+<script src="songs3.js?v=19"></script>
+<script src="songs4.js?v=19"></script>
+<script src="livelli.js?v=19"></script>
+<script src="cover.js?v=19"></script>
+<script src="match.js?v=19"></script>
+<script src="fx.js?v=19"></script>
+<script src="art.js?v=19"></script>
+<script src="net.js?v=19"></script>
 <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
@@ -1048,7 +1052,7 @@ function lobby(){
   drawTeamsEdit();
 }
 $("newRoom").onclick=()=>{newRoom();players={};connect();lobby()};
-$("bWa").onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent(`Giochiamo a Indovina la canzone! Entra da qui: ${joinUrl()} (codice stanza ${room})`),"_blank");
+$("bWa").onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent(`Giochiamo a Tre Note, indovina la canzone! Entra da qui: ${joinUrl()} (codice stanza ${room})`),"_blank");
 $("bCopy").onclick=async()=>{const b=$("bCopy");try{await navigator.clipboard.writeText(joinUrl());b.textContent="Link copiato"}catch(e){const r=document.createRange();r.selectNodeContents($("link"));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent="Link selezionato: copialo"}setTimeout(()=>b.textContent="Copia il link",2500)};
 function bigQr(){
   const o=$("bigCode");
