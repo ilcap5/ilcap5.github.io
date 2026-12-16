@@ -7,7 +7,7 @@
 <meta name="description" content="Gioco a squadre per serate tra amici: si ascoltano pochi secondi di una canzone e ci si prenota dal telefono per indovinare titolo e cantante.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="style.css?v=20">
 <style>
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px max(4vw,16px);background:var(--violet);color:#fff;position:relative}
 .top::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:var(--rainbow)}
@@ -75,13 +75,13 @@ body.twfull .twist::before{display:none}
 .dbars{display:flex;justify-content:center;align-items:flex-end;gap:26px;height:190px;margin-top:8px}
 .db{position:relative;width:96px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
 .db i{display:block;width:100%;border-radius:14px 14px 4px 4px}
-.db.a i{height:66%;background:#3a86ff}.db.b i{height:42%;background:var(--pink);animation:dgrow 6s cubic-bezier(.5,0,.2,1) infinite}
+.db.a i{height:66%;background:#3a86ff}.db.b i{height:var(--h0,47%);background:var(--pink);animation:dgrow 6s cubic-bezier(.5,0,.2,1) infinite}
 .db b{font-family:var(--D);font-weight:400;font-size:30px;line-height:1.1;position:relative;height:34px;width:60px;text-align:center}
 .db b s,.db b u{position:absolute;left:0;right:0;text-decoration:none}
 .db b u{opacity:0;color:var(--sun);animation:dnum 6s infinite}.db b s{animation:dold 6s infinite}
 .db span{font-size:13px;font-weight:800;opacity:.75;margin-top:6px}
 .db em{position:absolute;top:-6px;font-style:normal;font-family:var(--D);font-size:30px;color:var(--sun);opacity:0;animation:dplus 6s infinite}
-@keyframes dgrow{0%,25%{height:42%}55%,90%{height:80%}100%{height:42%}}
+@keyframes dgrow{0%,25%{height:var(--h0,47%)}55%,90%{height:var(--h1,71%)}100%{height:var(--h0,47%)}}
 @keyframes dnum{0%,50%{opacity:0}56%,90%{opacity:1}100%{opacity:0}}
 @keyframes dold{0%,50%{opacity:1}56%,90%{opacity:0}100%{opacity:1}}
 @keyframes dplus{0%,24%{opacity:0;transform:translateY(20px)}34%,52%{opacity:1;transform:translateY(-130px)}60%,100%{opacity:0;transform:translateY(-150px)}}
@@ -529,7 +529,7 @@ body.game .stage .eq{height:64px;max-width:760px;width:90%;gap:4px}
       <div class="dlab">Ultima canzone</div>
       <div class="dbars">
         <div class="db a"><b>14</b><i></i><span>In testa</span></div>
-        <div class="db b"><em id="twPlus">+8</em><b><s>9</s><u>17</u></b><i></i><span>Rimonta</span></div>
+        <div class="db b"><em id="twPlus">+5</em><b><s>10</s><u>15</u></b><i></i><span>Rimonta</span></div>
       </div>
       <div class="dnote" id="twNote"></div>
     </div>
@@ -770,16 +770,17 @@ body.game .stage .eq{height:64px;max-width:760px;width:90%;gap:4px}
 </div>
 <audio id="player" preload="auto"></audio>
 
-<script src="songs.js?v=19"></script>
-<script src="songs2.js?v=19"></script>
-<script src="songs3.js?v=19"></script>
-<script src="songs4.js?v=19"></script>
-<script src="livelli.js?v=19"></script>
-<script src="cover.js?v=19"></script>
-<script src="match.js?v=19"></script>
-<script src="fx.js?v=19"></script>
-<script src="art.js?v=19"></script>
-<script src="net.js?v=19"></script>
+<script src="songs.js?v=20"></script>
+<script src="songs2.js?v=20"></script>
+<script src="songs3.js?v=20"></script>
+<script src="songs4.js?v=20"></script>
+<script src="songs5.js?v=20"></script>
+<script src="livelli.js?v=20"></script>
+<script src="cover.js?v=20"></script>
+<script src="match.js?v=20"></script>
+<script src="fx.js?v=20"></script>
+<script src="art.js?v=20"></script>
+<script src="net.js?v=20"></script>
 <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
@@ -793,17 +794,20 @@ const COLORS=["#ff006e","#3a86ff","#fb5607","#8338ec","#06b386","#e8a400","#00b4
 const KEYS=["Q","P","Z","M","X","N","B","Y"];
 const STEPS=["Copertina","Regole","Colpi di scena","Sfida","Musica","Squadre","Partita","Vincitore"];
 const AVS=["🦊","🐼","🐸","🦁","🐙","🦄","🐯","🐨","🐵","🐧","🦉","🐢","🦖","🐝","🐳","🦩","🐶","🐱","🐰","🐻","🐷","🐮","🦋","🐞","🦀","🦈","🐬","🦒","🦓","🐊","🦔","🐉","🎸","🎤","🎧","🥁","🎷","🎺","🎹","🎻","🍕","🍔","🍦","🍩","🌵","🌈","⭐","🔥","⚡","🚀","👑","🎩","🤖","👽","🦸","🧙"];
-const GCOL={"Italiana":"#06b386","Pop e rock internazionale":"#3a86ff","Ritmi dal mondo":"#8338ec","Da ballare":"#ff006e"};
-const GROUPS={"Italiana":["Italiana anni 60 e 70","Italiana anni 80","Italiana anni 90","Italiana anni 2000","Italiana di oggi","Cantautori","Rock italiano","Rap italiano"],
-  "Pop e rock internazionale":["Rock and roll e anni 60","Anni 80 internazionale","Anni 90 e 2000 internazionale","Pop internazionale","Rock","Metal e hard rock"],
-  "Ritmi dal mondo":["Soul e R&B","Rap e hip hop internazionale","Reggae","Reggaeton e latina","K-pop","Jazz, swing e crooner"],
-  "Da ballare":["Dance ed elettronica","Disco e funk"]};
+const GCOL={"Italiana":"#06b386","Internazionale":"#3a86ff","Ritmi dal mondo":"#8338ec"};
+const GROUPS={"Italiana":["Italiana anni 60, 70 e 80","Italiana anni 90 e 2000","Italiana di oggi","Cantautori e rock italiano","Rap italiano"],
+  "Internazionale":["Pop internazionale","Rock e metal","Anni 50 e 60, swing e crooner","Dance ed elettronica"],
+  "Ritmi dal mondo":["Soul, R&B, disco e funk","Rap e hip hop internazionale","Reggaeton, latina e reggae","K-pop"]};
 const PTS=[["both","Titolo e cantante"],["title","Solo titolo"],["artist","Solo cantante"],["wrong","Risposta sbagliata"],["bonus","Bonus"]];
 const store={get(k,d){try{const v=localStorage.getItem("idc2_"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("idc2_"+k,JSON.stringify(v))}catch(e){}}};
 const audio=$("player");
 
 let cfg=Object.assign({mode:"n",n:20,target:15,secs:3,more:3,from:"0",ans:15,src:"web",play:"teams",pts:{both:2,title:1,artist:.5,wrong:-1,bonus:1},genres:Object.keys(SONGS),dbl:true,h2h:true,every:5},store.get("cfg4",{}));
 if(cfg.gv!==3){cfg.genres=Object.keys(SONGS);cfg.gv=3}
+// generi accorpati: le scelte salvate con i nomi vecchi passano ai nomi nuovi
+{const GV=window.GENERI_VECCHI||{},GG={"Pop e rock internazionale":"g:Internazionale","Ritmi dal mondo":"g:Ritmi dal mondo","Da ballare":"x:Dance ed elettronica"};
+ if(Array.isArray(cfg.genres))cfg.genres=[...new Set(cfg.genres.map(g=>SONGS[g]?g:GV[g]).filter(Boolean))];
+ if(Array.isArray(cfg.manG))cfg.manG=cfg.manG.map(v=>typeof v!=="string"?"all":v.startsWith("x:")&&!SONGS[v.slice(2)]?(GV[v.slice(2)]?"x:"+GV[v.slice(2)]:"all"):v.startsWith("g:")&&GG[v.slice(2)]?GG[v.slice(2)]:v)}
 if(cfg.pts.bonus===undefined)cfg.pts.bonus=cfg.pts.verse??1;delete cfg.pts.verse;delete cfg.pts.year;
 if(!Array.isArray(cfg.manG))cfg.manG=[];if(!["b","e","c","all"].includes(cfg.lvl))cfg.lvl="all";
 if(cfg.manOn===undefined){cfg.manOn=+cfg.man>1;if(cfg.manOn)cfg.manG=Array.from({length:+cfg.man},(_,i)=>cfg.manG[i]||"all")}delete cfg.man;
@@ -916,9 +920,12 @@ document.querySelector(".twgrid").onclick=e=>{const c=e.target.closest(".tw");if
 $("twZoom").onclick=()=>$("twZoom").classList.add("hidden");
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("twZoom").classList.add("hidden");$("avPop").classList.add("hidden")}});
 function drawTwist(){
-  const g=cfg.pts.both*4,lead=14,from=lead-g+3;
+  // massimo in una canzone: risposta completa raddoppiata (jolly o punti doppi, mai insieme) più la domanda bonus
+  const bon=cfg.pts.bonus||0,g=cfg.pts.both*2+bon,lead=14,from=Math.max(0,lead-g+1),top=Math.max(lead,from+g),h=v=>Math.round(v/top*80)+"%";
+  document.querySelector(".db.a i").style.height=h(lead);
+  const bi=document.querySelector(".db.b i");bi.style.setProperty("--h0",h(from));bi.style.setProperty("--h1",h(from+g));
   document.querySelector(".db.b s").textContent=fmt(from);document.querySelector(".db.b u").textContent=fmt(from+g);$("twPlus").textContent="+"+fmt(g);
-  $("twNote").textContent=`Con jolly e sorprese si possono fare ${fmt(g)} punti in una canzone`;
+  $("twNote").textContent=bon?`Con jolly e bonus si fanno fino a ${fmt(g)} punti in una canzone`:`Con il jolly si fanno fino a ${fmt(g)} punti in una canzone`;
   $("twFoot").textContent=surpTxt();
 }
 /* ---------- regole: cursori, scelte, interruttori ---------- */
