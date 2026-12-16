@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mercante in Fiera</title>
-<meta name="claude:search" content="Il Mercante in Fiera, gioco di carte da tavolo per le feste, da giocare sulla TV con i telefoni come mazzo personale. Si comprano carte all'incanto con fiches virtuali, si vendono e si scambiano durante le estrazioni, vince chi tiene le carte premio fino alla fine. Grafica natalizia elegante, verde bosco e oro, con due mazzi illustrati: classico e natalizio.">
+<title>Il Mercanteo in Fiera</title>
+<meta name="claude:search" content="Il Mercanteo in Fiera, gioco di carte da tavolo per le feste, da giocare sulla TV con i telefoni come mazzo personale. Si comprano carte all'incanto con fiches virtuali, si vendono e si scambiano durante le estrazioni, vince chi tiene le carte premio fino alla fine. Grafica natalizia elegante, verde bosco e oro, con due mazzi illustrati: classico e natalizio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=IM+Fell+English:ital@0;1&family=Petit+Formal+Script&family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1241,7 +1241,7 @@ $('setup').addEventListener('click',e=>{
   if(ds.del){S.players=S.players.filter(p=>p.id!==ds.del);if(S.merc===ds.del)S.merc=null;renderSetup();sync();return}
   if(ds.demo){toggleDemo();return}
   if(ds.copy){const l=joinLink(),ok=()=>{$('cpOk').textContent='Copiato!'};try{navigator.clipboard.writeText(l).then(ok,()=>prompt('Copia il link',l))}catch(x){prompt('Copia il link',l)}return}
-  if(ds.share){navigator.share({title:'Mercante in Fiera',text:'Entra nella partita del Mercante in Fiera:',url:joinLink()}).catch(()=>{});return}
+  if(ds.share){navigator.share({title:'Il Mercanteo in Fiera',text:'Entra nella partita del Mercanteo in Fiera:',url:joinLink()}).catch(()=>{});return}
   if(ds.merc&&!spinning){S.merc=ds.merc;renderSetup();sync();return}
   if(ds.draw){drawMerc();return}
   if(ds.preset){Object.assign(S.cfg,PRESETS[ds.preset].v,{mode:ds.preset});saveCfg();return}
@@ -1283,7 +1283,7 @@ function renderTV(){
   if($('setup').classList.contains('on')){if([0,3,6].includes(S.step)&&!spinning)renderSetup();return}
   if(!$('game').classList.contains('on'))return;
   const d=CARTE.deck(S.deck),a=S.auc,merc=P(S.merc),sec=secretNow(),ti=TRI[S.ph]??0;
-  $('gTop').innerHTML=`<h1>Mercante in Fiera</h1><ol class="track">${TRACK.map(([k,l],i)=>`<li class="${i<ti?'done':''}${i===ti?' on':''}">${l}</li>`).join('')}</ol>`+
+  $('gTop').innerHTML=`<h1>Il Mercanteo in Fiera</h1><ol class="track">${TRACK.map(([k,l],i)=>`<li class="${i<ti?'done':''}${i===ti?' on':''}">${l}</li>`).join('')}</ol>`+
     `<span class="cnt mcn">${CR} <b>${esc(merc?merc.name:'')}</b></span><button class="btn ghost" id="tHist">Storico · H</button><button class="btn ghost" id="tGuide">Come si gioca</button><button class="btn ghost" id="tExit">Esci</button>`;
   $('tGuide').onclick=openGuide;$('tHist').onclick=openHist;$('tExit').onclick=exitGame;
   let L=`<div class="pot${potBump?' bump':''}" id="pot"><small>il piatto</small><b>${S.pot}</b><em>${S.ph==='classifica'?'fiches distribuite':'fiches in palio'}</em>${S.cfg.eur?`<em class="eu">≈ ${eurOf(S.pot)}</em>`:''}</div>`;potBump=false;
@@ -1445,7 +1445,7 @@ async function phoneMain(){
   document.body.classList.remove('tv');show('phone');
   const root=$('phone');let pid=ls.get('pid',null);if(!pid||!/^[a-z0-9]{8}$/.test(pid)){pid=rid(8);ls.set('pid',pid)}
   let name=ls.get('name',''),myAv=ls.get('av',null)||AVS[Math.random()*AVS.length|0];
-  const ask=()=>{root.innerHTML=`<form class="join" id="jf">${pic('suonatore','jcard')}<h1>Mercante in Fiera</h1><p class="note">Scrivi il nome che vedranno gli altri sulla TV.</p><input id="jn" maxlength="18" autocomplete="nickname" placeholder="Il tuo nome" value="${esc(name)}" required>${avPick(myAv)}<button class="btn gold">Entra in fiera</button></form>`;
+  const ask=()=>{root.innerHTML=`<form class="join" id="jf">${pic('suonatore','jcard')}<h1>Il Mercanteo in Fiera</h1><p class="note">Scrivi il nome che vedranno gli altri sulla TV.</p><input id="jn" maxlength="18" autocomplete="nickname" placeholder="Il tuo nome" value="${esc(name)}" required>${avPick(myAv)}<button class="btn gold">Entra in fiera</button></form>`;
     avBind(root,k=>{myAv=k;ls.set('av',k)});
     $('jf').onsubmit=e=>{e.preventDefault();const v=$('jn').value.trim();if(!v)return;name=v;ls.set('name',v);go()};if(!name)$('jn').focus()};
   let ui=null,bus=null,seen=false;
@@ -1474,7 +1474,7 @@ async function phoneMain(){
 // pagina aperta dal telefono senza QR: si entra con il codice della partita
 function phoneEntry(){
   document.body.classList.remove('tv');show('phone');
-  $('phone').innerHTML=`<form class="join" id="jc">${pic('suonatore','jcard')}<h1>Mercante in Fiera</h1><p class="note">Scrivi il tuo nome e il codice che vedi sulla TV.</p>
+  $('phone').innerHTML=`<form class="join" id="jc">${pic('suonatore','jcard')}<h1>Il Mercanteo in Fiera</h1><p class="note">Scrivi il tuo nome e il codice che vedi sulla TV.</p>
     <input id="jn" maxlength="18" autocomplete="nickname" placeholder="Il tuo nome" value="${esc(ls.get('name',''))}" required>
     <input id="jk" maxlength="5" autocapitalize="characters" autocomplete="off" placeholder="Codice (es. K7M2Q)" class="codein">${avPick(ls.get('av',null))}
     <button class="btn gold">Entra in fiera</button><button type="button" class="btn ghost" id="jtv">Questo schermo è la TV</button></form>`;
