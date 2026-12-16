@@ -237,7 +237,21 @@ section{display:none}section.on{display:block}
 .gdlg .gt h2{font-size:clamp(34px,3.6vw,72px)}
 .gdlg .gt p.big{font-size:clamp(20px,1.8vw,34px)}
 .gdlg .gs{gap:clamp(24px,5vw,110px)}
-.gdlg .gstage>.ga{transform:scale(1.5)}
+.gdlg .gstage>.ga{scale:1.5}
+.gstage{cursor:zoom-in}.gt h2,.gt p.big{cursor:zoom-in}#guideOv .gstage,#guideOv .gt h2,#guideOv .gt p.big{cursor:pointer}
+.fxl{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:inherit;z-index:0}
+.gstage>.ga{position:relative;z-index:1;animation:push 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes push{from{opacity:0;filter:blur(6px);translate:0 14px}to{opacity:1;filter:none;translate:0 0}}
+.fxl .rays{position:absolute;left:50%;top:50%;width:180%;aspect-ratio:1;translate:-50% -50%;background:repeating-conic-gradient(from 0deg,rgba(255,215,130,.10) 0 6deg,transparent 6deg 18deg);mask:radial-gradient(closest-side,#000 20%,transparent 75%);-webkit-mask:radial-gradient(closest-side,#000 20%,transparent 75%);animation:rays 26s linear infinite}
+@keyframes rays{to{rotate:360deg}}
+.fxl .spot{position:absolute;top:-30%;left:-40%;width:60%;height:160%;background:linear-gradient(90deg,transparent,rgba(255,236,180,.16),transparent);rotate:18deg;animation:sweep 5.5s ease-in-out infinite}
+@keyframes sweep{0%{translate:0 0}50%{translate:230% 0}100%{translate:0 0}}
+.fxl .spk{position:absolute;width:calc(6px*var(--s));aspect-ratio:1;background:radial-gradient(circle,#fff6d8 0 20%,rgba(255,210,120,.8) 35%,transparent 70%);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:twk 2.4s ease-in-out var(--d) infinite;opacity:0}
+@keyframes twk{0%,100%{opacity:0;scale:.3}50%{opacity:1;scale:1.2}}
+.fxl .flare{position:absolute;left:50%;top:50%;width:140%;aspect-ratio:1;translate:-50% -50%;background:radial-gradient(circle,rgba(255,244,210,.85) 0,rgba(255,200,90,.35) 18%,transparent 48%);opacity:0;animation:flare 1.2s ease-out var(--fl) both;mix-blend-mode:screen}
+@keyframes flare{0%{opacity:0;scale:.3}25%{opacity:1;scale:1}100%{opacity:0;scale:1.4}}
+@media (prefers-reduced-motion:reduce){.fxl,.gstage>.ga{animation:none!important}.fxl{display:none}}
+
 .sexit{position:absolute;top:clamp(10px,1.6vh,22px);right:clamp(14px,2vw,40px);z-index:5;min-height:38px!important;padding:6px 16px!important}
 #setup{position:relative}
 .gdlg>.x{position:absolute;right:18px;top:18px;z-index:2}
@@ -266,7 +280,7 @@ section{display:none}section.on{display:block}
 /* mercante */
 .merc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(18px,2.6vw,48px);min-height:100%}
 .mhero{position:relative;border-radius:20px;overflow:hidden;min-height:clamp(320px,56vh,600px);box-shadow:inset 0 0 0 2px var(--brz),0 14px 34px rgba(60,30,8,.35)}
-.mimg{position:absolute;inset:0;background:url(img/copertina.webp) 46% 36%/auto 210% no-repeat}
+.mimg{position:absolute;inset:0;background:url(img/mercante-hero.webp) 50% 0/100% auto no-repeat #f1dfb6}
 @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.08) translateY(-2%)}}
 .mcap{position:absolute;left:0;right:0;bottom:0;padding:clamp(60px,9vh,110px) clamp(16px,1.8vw,30px) clamp(14px,1.8vh,24px);background:linear-gradient(180deg,transparent,rgba(248,235,203,.92) 42%,#f3dfb3)}
 .mcap small{font:italic clamp(14px,1vw,19px) var(--fell);color:#8a5a2b}
@@ -479,8 +493,9 @@ section{display:none}section.on{display:block}
 #demo .bar{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 16px;background:#0a1a13;font-size:13px;color:var(--mut)}
 #demo .bar span{flex:1}
 #demo .in{flex:1;overflow:auto;background:radial-gradient(120% 80% at 50% 0%,#2d5a2c,#163420 60%,#0f2416)}
-#demoBtn{position:fixed;right:14px;top:14px;z-index:29;min-height:40px}
-@media (min-width:901px){body.demo main{margin-right:min(400px,calc(100vw - 28px))}body.demo #demo{top:14px;height:auto}}
+#demoBtn{position:fixed;right:104px;top:14px;z-index:29;min-height:40px}
+#musBtn{position:fixed;left:14px;bottom:14px;z-index:29;min-height:38px;padding:6px 14px;font-size:.9rem;opacity:.85;background:rgba(10,30,20,.7)}#musBtn.off{opacity:.5;text-decoration:line-through}
+#demo:not([hidden]){animation:demoIn .4s cubic-bezier(.2,.8,.2,1)}@keyframes demoIn{from{transform:translateX(110%)}to{transform:none}}
 
 
 
@@ -529,6 +544,20 @@ body.tv main{position:relative;z-index:2}
 .tvp{transition:box-shadow .3s,border-color .3s}
 #gTop .mcn .crn{color:var(--gold2)}
 .tvp .nm .crn{width:1em;height:.8em}
+.ph .box{animation:phIn .38s cubic-bezier(.2,.8,.2,1) both}
+@keyframes phIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.ph header{position:sticky;top:8px;z-index:5;transition:box-shadow .3s}
+.ph button{transition:transform .12s ease,filter .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.ph button:active{transform:scale(.95);filter:brightness(1.08)}
+.ph [data-r="hd"] button{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.ph [data-r="hd"] button:active{transform:translateY(-6px) scale(.97)}
+.ph .pst{transition:background .4s}
+.ph [data-bid]{position:relative;overflow:hidden}
+.ph [data-bid]::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,240,200,.45) 50%,transparent 70%);transform:translateX(-120%);animation:shine 2.8s ease-in-out infinite}
+@keyframes shine{60%,100%{transform:translateX(120%)}}
+.sheet>div{animation:sheetUp .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.ph .box,.sheet>div,.ph [data-bid]::after{animation:none}}
 .ph .pm b.bump{display:block;animation:bump .45s cubic-bezier(.3,1.8,.5,1)}
 .ph .pn small .crn{width:1.2em;height:.95em}
 .join .jcard{width:110px;margin:0 auto 6px;transform:rotate(-4deg);animation:pop .6s cubic-bezier(.3,1.6,.5,1) both}
@@ -589,6 +618,7 @@ body.tv main{position:relative;z-index:2}
 
 <div id="demo" hidden><div class="bar"><span>Il tuo telefono (prova)</span><button class="btn ghost" id="demoHide" style="min-height:36px;padding:0 14px">Nascondi</button></div><div class="in" id="demoIn"></div></div>
 <button class="btn gold" id="demoBtn" hidden>Mostra il telefono</button>
+<button class="btn ghost" id="musBtn" hidden aria-label="Musica di sottofondo">♪ Musica</button>
 
 <script src="qrcode.js"></script>
 <script src="carte.js"></script>
@@ -601,7 +631,7 @@ const ls={get(k,d){try{const v=localStorage.getItem('mif-'+k);return v===null?d:
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const rid=(n=8)=>Math.random().toString(36).slice(2,2+n).padEnd(n,'x');
 const AVC=['#d6aa4c','#e7a0a0','#a9cbe3','#bcd27a','#f2c94c','#e0a46a','#c9b3e6','#9fd8c4','#f3a6c4','#d3d5d0','#f0d38a','#b9895d'];
-const AVS=['mercante','suonatore','sarta','pagliaccio','cacciatore','cappellaio','lattante','babbo','befana','pupazzo','schiaccianoci','gatto','volpe','orso','civetta','leone','lepre','scimmia','cervo','gallo','riccio','elefante','oca','asino'];
+const AVS=['mercante','banditore','indovina','saltimbanco','mangiafuoco','arrotino','spazzacamino','suonatore','sarta','pagliaccio','cacciatore','cappellaio','lattante','babbo','befana','pupazzo','schiaccianoci','gatto','volpe','orso','civetta','leone','lepre','scimmia','cervo','gallo','riccio','elefante','oca','asino'];
 const av=(p,i)=>p.av?`<span class="av pic" style="background-image:url(img/av/${p.av}.webp)"></span>`:`<span class="av" style="background:${AVC[i%AVC.length]}">${esc((p.name||'?').trim().charAt(0).toUpperCase())}</span>`;
 // scelta dell'avatar sul telefono: una fila di ritratti presi dalle carte
 const avPick=cur=>`<div class="avp"><small>Scegli il tuo personaggio</small><div class="avs">${AVS.map(k=>`<button type="button" class="avb${k===cur?' on':''}" data-av="${k}" style="background-image:url(img/av/${k}.webp)" aria-label="${k}"></button>`).join('')}</div></div>`;
@@ -618,7 +648,17 @@ addEventListener('click',awake);document.addEventListener('visibilitychange',()=
 // ===== suoni (sintetizzati, nessun file) =====
 let AC=null;
 function tone(f,d,type='sine',v=.18,when=0,slide=0){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime+when,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
+// rumore filtrato: fruscii, tamburi, folla
+function noise(d,v=.15,when=0,f=1200,q=.8,sweep=0){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime+when,n=AC.sampleRate*d|0,b=AC.createBuffer(1,n,AC.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=Math.random()*2-1;
+  const src=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain();src.buffer=b;fl.type='bandpass';fl.frequency.setValueAtTime(f,t);if(sweep)fl.frequency.exponentialRampToValueAtTime(sweep,t+d);fl.Q.value=q;
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+Math.min(.04,d/3));g.gain.exponentialRampToValueAtTime(.0001,t+d);src.connect(fl).connect(g).connect(AC.destination);src.start(t);src.stop(t+d)}catch(e){}}
 const SFX={
+  whoosh(w=0){noise(.35,.22,w,500,.7,3200)},
+  coin(w=0){tone(2093,.12,'square',.035,w);tone(2637,.18,'sine',.06,w+.03)},
+  thud(w=0){tone(110,.25,'sine',.35,w,55);noise(.12,.12,w,300)},
+  roll(d=1.6,w=0){for(let t=0;t<d;t+=.045)noise(.05,.05+.12*(t/d),w+t,180+t*60,1.2)},
+  sparkle(w=0){[1568,2093,2637,3136].forEach((f,i)=>tone(f,.25,'sine',.05,w+i*.06))},
+  crowd(w=0){noise(1.2,.08,w,700,.4,1100)},
   gavel(){tone(160,.18,'triangle',.5,0,60);tone(120,.25,'triangle',.4,.16,50)},
   bid(){tone(880,.08,'sine',.12);tone(1320,.1,'sine',.08,.05)},
   flip(){tone(500,.12,'triangle',.15,0,900);tone(260,.2,'sine',.1,.08)},
@@ -627,6 +667,29 @@ const SFX={
   fanfare(){[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.35,'triangle',.16,i*.14))},
 };
 
+// musica di sottofondo: un valzer da organetto di fiera, scritto per il gioco
+const MUSIC=(()=>{
+  const B=60/150,M=[[67,1],[72,1],[76,1],[79,2],[76,1],[77,1],[81,1],[77,1],[76,2],[72,1],[74,1],[77,1],[71,1],[74,2],[67,1],[77,1],[76,1],[74,1],[72,3],
+    [76,1],[79,1],[84,1],[81,2],[76,1],[77,1],[81,1],[84,1],[79,2],[76,1],[74,1],[79,1],[83,1],[81,1],[79,1],[77,1],[76,1],[74,1],[67,1],[72,3]];
+  const CH=[[48,52,55],[48,52,55],[41,45,48],[48,52,55],[43,47,53],[43,47,53],[43,47,53],[48,52,55],[48,52,55],[45,48,52],[41,45,48],[48,52,55],[43,47,50],[43,47,53],[48,52,55],[48,52,55]];
+  let on=false,timer=null,next=0,mi=0,beat=0,mel=0,out=null;
+  const hz=m=>440*Math.pow(2,(m-69)/12);
+  function note(m,t,d,type,v,vib){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=hz(m);
+    if(vib){const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=5.5;lg.gain.value=hz(m)*.012;l.connect(lg).connect(o.frequency);l.start(t);l.stop(t+d)}
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.05)}
+  function tick(){while(next<AC.currentTime+.4){const bar=Math.floor(beat/3)%16,pos=beat%3,ch=CH[bar];
+      if(pos===0)note(ch[0]-12,next,B*.9,'triangle',.5);else ch.forEach(m=>note(m+12,next,B*.35,'square',.06));
+      if(mel<=0){const [m,d]=M[mi];note(m,next,B*d*.92,'square',.13,1);note(m+12,next,B*d*.9,'sine',.07);mel=d;mi=(mi+1)%M.length}
+      mel--;beat++;next+=B}}
+  return{get on(){return on},start(){if(on)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume();
+      if(!out){out=AC.createGain();const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;out.connect(lp).connect(AC.destination)}
+      out.gain.cancelScheduledValues(AC.currentTime);out.gain.setValueAtTime(.0001,AC.currentTime);out.gain.exponentialRampToValueAtTime(.09,AC.currentTime+1.5);
+      on=true;next=AC.currentTime+.1;timer=setInterval(tick,100);tick()}catch(e){}},
+    stop(){if(!on)return;on=false;clearInterval(timer);try{out.gain.cancelScheduledValues(AC.currentTime);out.gain.setValueAtTime(out.gain.value,AC.currentTime);out.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.6)}catch(e){}},
+    duck(x){if(on&&out)try{out.gain.setTargetAtTime(x?.025:.09,AC.currentTime,.3)}catch(e){}}};
+})();
+function musicPref(){return ls.get('music',true)}
+function musicBtn(){const b=$('musBtn');if(!b)return;b.classList.toggle('off',!MUSIC.on);b.innerHTML=MUSIC.on?'♪ Musica':'♪ Musica spenta'}
 // ===== collegamento: programma locale (TV + telefoni sulla rete di casa) =====
 async function localBus(role,onMsg){
   try{
@@ -801,7 +864,7 @@ function next(){
     case 'deal':case 'incanto':if(S.auc)return;if(S.queue.length){S.ph='incanto';openAuc(S.queue.shift(),null,S.cfg.price)}else toPremi();break;
     case 'premi':S.ph='estrazioni';log('Iniziano le estrazioni. La fiera resta aperta: si vende e si compra');flash('Iniziano le estrazioni','chi trova la sua carta la perde');break;
     case 'estrazioni':if(S.auc)return;if(S.pile.length)draw();else{S.ph='finale';S.offers=[];flash('Si scoprono i premi','dal più piccolo al più grande')}break;
-    case 'finale':if(S.drum)return;if(S.rev<S.prizes.length){if(S.rev===S.prizes.length-1){S.drum=Date.now()+4600;SFX.drum();log('Rullo di tamburi per il premio principale')}else reveal()}else endGame();break;
+    case 'finale':if(S.drum)return;if(S.rev<S.prizes.length){if(S.rev===S.prizes.length-1){S.drum=Date.now()+4600;MUSIC.duck(1);setTimeout(()=>MUSIC.duck(0),6500);SFX.drum();log('Rullo di tamburi per il premio principale')}else reveal()}else endGame();break;
     case 'spareggio':if(S.gold.card==null)goldDraw();else{S.winner=S.gold.win;S.ph='classifica';SFX.fanfare();FX.after(()=>FX.confetti(160))}break;
     case 'classifica':S.ph='lobby';S.step=6;S.auc=null;S.winner=null;S.gold=null;for(const p of S.players){p.cards=[];p.dead=[];p.money=S.cfg.start}show('setup');break;
   }
@@ -933,27 +996,43 @@ function gAnim(a){
     case 'fine':return`<div class="ga ga-fine">${pic('orso2','drum')}<div class="rev">${pic('forziere','glow')}<b>+ 125 fiches</b></div></div>`;
   }
 }
+// luce di scena, raggi, scintille e un lampo nel momento chiave di ogni regola
+const GFX={scopo:[1.6,'coins'],ruoli:[.9,'rise'],deal:[.9,'deal'],asta:[2.7,'gavel'],premi:[.9,'drop'],estr:[1.3,'flip'],fine:[1.8,'fanfare']};
+function fxLayer(a){const fl=(GFX[a]||[1])[0];return`<div class="fxl" aria-hidden="true"><i class="rays"></i><i class="spot"></i>${[...Array(14)].map((_,i)=>`<i class="spk" style="left:${(i*53)%96+2}%;top:${(i*37)%88+6}%;--d:${((i*.31)%2.4).toFixed(2)}s;--s:${(.6+(i%4)*.25).toFixed(2)}"></i>`).join('')}<i class="flare" style="--fl:${fl}s"></i></div>`}
+let gsT=[];
+function gSound(a){gsT.forEach(clearTimeout);gsT=[];const at=(t,f)=>gsT.push(setTimeout(f,t*1000));
+  SFX.whoosh();
+  switch(a){
+    case 'scopo':for(let i=0;i<10;i++)at(.25+i*.22,()=>SFX.coin());at(1.6,()=>SFX.chime());break;
+    case 'ruoli':[0,.3,.6].forEach((t,i)=>at(t+.1,()=>{SFX.whoosh();tone(660+i*220,.3,'triangle',.08,.15)}));at(1,()=>SFX.sparkle());break;
+    case 'deal':for(let i=0;i<5;i++)at(.1+i*.16,()=>noise(.16,.18,0,1800,.9,600));at(.9,()=>{SFX.coin();SFX.coin(.08)});break;
+    case 'asta':at(2.2,()=>SFX.crowd());at(2.7,()=>{SFX.gavel();SFX.sparkle(.1)});break;
+    case 'premi':[0,.3,.6].forEach(t=>at(t+.25,()=>SFX.thud()));at(1,()=>SFX.sparkle());break;
+    case 'estr':at(.1,()=>SFX.roll(.9));at(1.2,()=>SFX.flip());at(2,()=>{SFX.thud();tone(196,.6,'sawtooth',.06,0,98)});break;
+    case 'fine':at(.05,()=>SFX.roll(1.7));at(1.8,()=>{SFX.fanfare();SFX.crowd(.2)});break;
+  }}
 let tickT=0;
 function gStart(root){
-  clearTimeout(tickT);const b=root.querySelector('[data-tick]');if(!b||RM)return;
+  clearTimeout(tickT);if(root.querySelector('.gstage'))gSound(GS[G.c].a);const b=root.querySelector('[data-tick]');if(!b||RM)return;
   const seq=[[10,'Anna'],[12,'Marco'],[15,'Giulia'],[20,'Marco']];let i=0;
   const go=()=>{const [v,w]=seq[i];b.textContent=v;root.querySelector('[data-who]').textContent=w;b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');SFX.bid&&i&&tone(880,.05,'sine',.05);if(++i<seq.length)tickT=setTimeout(go,620)};go();
 }
 function guideHTML(over){
   const s=GS[G.c],last=G.c===GS.length-1;
   return`<div class="guide2"><nav class="gdots" aria-label="Regole">${GS.map((x,i)=>`<button data-gc="${i}" class="${i===G.c?'on':i<G.c?'done':''}"><i>${i<G.c?'✓':i+1}</i><span>${x.k}</span></button>`).join('')}</nav>
-  <div class="gs" data-k="${G.c}"><button class="gstage" data-replay="1" aria-label="Rivedi l'animazione">${gAnim(s.a)}<em class="replay">${over?'↻ tocca per rivedere':'⤢ tocca per lo schermo intero'}</em></button>
+  <div class="gs" data-k="${G.c}"><button class="gstage" data-replay="1" aria-label="Rivedi l'animazione">${fxLayer(s.a)}${gAnim(s.a)}<em class="replay">${over?'↻ tocca per rivedere':'⤢ tocca per lo schermo intero'}</em></button>
   <div class="gt"><span class="gnum">${G.c+1}<small>/${GS.length}</small></span><h2>${s.t}</h2><p class="big">${s.p}</p>
   <div class="gnavb"><button class="btn ghost" data-gc="${G.c-1}" ${G.c?'':'disabled'}>‹ Indietro</button>${last?(over?`<button class="btn redb" data-gclose="1">${S&&S.ph!=='lobby'?'Torna alla partita':'Chiudi'}</button>`:'<span class="mut gend">Invio per andare avanti ›</span>'):`<button class="btn redb" data-gc="${G.c+1}">Avanti ›</button>`}</div></div></div></div>`;
 }
 function guideClick(e){const c=e.target.closest('[data-gc]'),r=e.target.closest('[data-replay]');if(c&&!c.disabled){G.c=Math.max(0,Math.min(GS.length-1,+c.dataset.gc));return true}if(r)return true;return false}
 function drawGuideOv(){$('guideIn').innerHTML=guideHTML(true);gStart($('guideIn'))}
+function closeGuideOv(){$('guideOv').hidden=true;if($('setup').classList.contains('on')&&S&&S.step===1)renderSetup()}
 function openGuide(){G.c=0;drawGuideOv();$('guideOv').hidden=false;$('guideX').focus()}
-$('guideOv').onclick=e=>{if(e.target===$('guideOv')||e.target.closest('[data-gclose]')){$('guideOv').hidden=true;return}if(guideClick(e))drawGuideOv()};
-$('guideX').onclick=()=>{$('guideOv').hidden=true};
+$('guideOv').onclick=e=>{if(e.target===$('guideOv')||e.target.closest('[data-gclose]')){closeGuideOv();return}if(guideClick(e))drawGuideOv()};
+$('guideX').onclick=closeGuideOv;
 addEventListener('keydown',e=>{
   const ov=!$('guideOv').hidden,st=$('setup').classList.contains('on')&&S&&S.step===1;
-  if(ov&&e.key==='Escape'){$('guideOv').hidden=true;return}
+  if(ov&&e.key==='Escape'){e.stopImmediatePropagation();closeGuideOv();return}
   if(!(ov||st)||e.target.closest('input,select'))return;
   const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;
   const n=G.c+d;if(n<0||n>=GS.length)return;G.c=n;ov?drawGuideOv():renderSetup();
@@ -1003,8 +1082,8 @@ function renderSetup(){
     case 4:{const sumTxt=`${c.start} fiches · ${e.per} carte a testa · ${c.extra} all'incanto · ${c.prizes} premi · aste da ${c.secs}″`;
       h=`<div class="sh"><div><small>Passo 5 di ${STEPS.length}</small><h2>Formato e posta</h2><p class="lead">Scegli quanto dura la partita e, se volete, quanto vale in euro.</p></div></div>
       <div class="presets">${Object.entries(PRESETS).map(([k,p])=>{const x=eff(Object.assign({},c,p.v),n);return`<button class="opt pre${c.mode===k?' on':''}" data-preset="${k}"><i class="ck">✓</i>${pic(p.img)}<div><b>${p.t}</b><span>${p.s}</span><div class="keys"><span><em>${p.v.start}</em> fiches</span><span><em>${x.per}</em> carte a testa</span><span><em>${p.v.extra}</em> all'incanto</span><span><em>${p.v.prizes}</em> premi</span></div><span class="min">circa ${x.min} minuti</span></div></button>`}).join('')}</div>
-      <div class="eurbar"><div class="eh">${pic('forziere','tiny')}<div><h3>Si gioca con soldi veri?</h3><p class="note">Sposta il cursore: è il massimo che ognuno può perdere, fino a 150 €. Le fiches si convertono da sole.</p></div></div>
-        <div class="er"><input type="range" min="0" max="150" step="5" value="${c.eur||0}" data-eur="1" aria-label="Quota a testa in euro"><div class="ticks">${[0,25,50,75,100,125,150].map(v=>`<span>${v?v+' €':'0'}</span>`).join('')}</div></div>
+      <div class="eurbar"><div class="eh">${pic('forziere','tiny')}<div><h3>Si gioca con soldi veri?</h3><p class="note">Sposta il cursore: è il massimo che ognuno può perdere, fino a 50 €. Le fiches si convertono da sole.</p></div></div>
+        <div class="er"><input type="range" min="0" max="50" step="1" value="${c.eur||0}" data-eur="1" aria-label="Quota a testa in euro"><div class="ticks">${[0,10,20,30,40,50].map(v=>`<span>${v?v+' €':'0'}</span>`).join('')}</div></div>
         <div class="eo" id="eurOut">${eurOut(c,n)}</div></div>
       <details class="pers" ${persOpen?'open':''}><summary><b>Personalizza i numeri</b><span>${c.mode==='custom'?'personalizzato: ':''}${sumTxt}</span></summary>
       <div class="groups">${GROUPS.map(([t,a])=>`<div class="grp"><h3>${t}</h3>${a.map(([k,l,s])=>`<div class="set"><b>${l}</b><div class="step"><button data-k="${k}" data-d="-1" aria-label="Meno">−</button><output>${c[k]}</output><button data-k="${k}" data-d="1" aria-label="Più">+</button></div><small>${k==='per'&&e.per<c.per?`con ${n} giocatori ne bastano ${e.per}`:k==='prizes'?'piatto diviso '+SPLIT[c.prizes].join(' · ')+' %':s}</small></div>`).join('')}</div>`).join('')}</div></details>`;
@@ -1031,7 +1110,7 @@ function renderSetup(){
   if(st===0)drawQR();else joinHint();
   if(st===3&&lastMerc===S.merc&&sp.querySelector('.mban.pop'))FX.confetti(50);
   const pd=sp.querySelector('details.pers');if(pd)pd.addEventListener('toggle',()=>{persOpen=pd.open});
-  const r=sp.querySelector('[data-eur]');if(r){const paint=()=>r.style.setProperty('--v',(r.value/150*100)+'%');paint();
+  const r=sp.querySelector('[data-eur]');if(r){const paint=()=>r.style.setProperty('--v',(r.value/50*100)+'%');paint();
     r.addEventListener('input',()=>{S.cfg.eur=+r.value;paint();$('eurOut').innerHTML=eurOut(S.cfg,S.players.length);$('sHint').textContent=(S.cfg.mode==='custom'?'Formato personalizzato':`Formato ${PRESETS[S.cfg.mode].t}`)+(S.cfg.eur?` · ${S.cfg.eur} € a testa`:'')});
     r.addEventListener('change',()=>{ls.set('cfg4',S.cfg);sync()})}
 }
@@ -1041,7 +1120,7 @@ $('sBack').onclick=()=>goStep(S.step-1);
 $('sExit').onclick=()=>{if(DEMO)toggleDemo();show('cover')};
 $('sNext').onclick=()=>goStep(S.step+1);
 $('setup').addEventListener('click',e=>{
-  if(S.step===1&&(guideClick(e)||e.target.closest('[data-gfull]'))){drawGuideOv();$('guideOv').hidden=false;return}
+  if(S.step===1){if(e.target.closest('.gstage,.gt h2,.gt p.big')){drawGuideOv();$('guideOv').hidden=false;return}if(guideClick(e)){renderSetup();return}}
   const b=e.target.closest('button');if(!b)return;const ds=b.dataset;
   if(ds.st!=null){goStep(+ds.st);return}
   if(ds.deck){deckType=ds.deck;ls.set('deck',deckType);S.deck=deckType;renderSetup();sync();return}
@@ -1143,24 +1222,26 @@ function Phone(root,send){
   let V=null,sheet=null,sel={to:null,price:10},gn=20;
   root.innerHTML=`<div class="ph"><header><span class="av" data-r="av"></span><div class="pn" data-r="pn"></div><div class="pm"><b data-r="pm">–</b><small data-r="pe">fiches</small></div></header><div class="pst" data-r="st">In attesa della TV…</div><div data-r="mc"></div><div data-r="gd"></div><div data-r="au"></div><div data-r="of"></div><div class="box"><h3>Le tue carte</h3><div class="hand" data-r="hd"></div><p class="hint" data-r="hn"></p></div><div class="box" data-r="pz"></div></div>`;
   const r=k=>root.querySelector(`[data-r="${k}"]`);
+  // riscrive un riquadro solo se cambia: niente sfarfallii, le animazioni non ripartono
+  const W=k=>({set html(h){const e=r(k);if(e._h!==h){e._h=h;e.innerHTML=h}}});
   const cardName=c=>CARTE.deck(V.deck)[c].n;
   function view(v){V=v;draw()}
   function draw(){
     const v=V;if(!v)return;
     {const e=r('av');if(v.me.av){e.className='av pic';e.textContent='';e.style.backgroundImage=`url(img/av/${v.me.av}.webp)`}else e.textContent=(v.me.name||'?').charAt(0).toUpperCase()}
-    r('pn').innerHTML=`${esc(v.me.name)}${v.me.merc?`<small>${CR} Sei il mercante</small>`:''}`;if(r('pm').textContent!==String(v.me.money)&&r('pm').textContent!=='–'){r('pm').classList.remove('bump');void r('pm').offsetWidth;r('pm').classList.add('bump')}r('pm').textContent=v.me.money;r('pe').textContent=v.fv?'≈ '+euro(v.me.money*v.fv):'fiches';
+    W('pn').html=`${esc(v.me.name)}${v.me.merc?`<small>${CR} Sei il mercante</small>`:''}`;if(r('pm').textContent!==String(v.me.money)&&r('pm').textContent!=='–'){r('pm').classList.remove('bump');void r('pm').offsetWidth;r('pm').classList.add('bump')}r('pm').textContent=v.me.money;r('pe').textContent=v.fv?'≈ '+euro(v.me.money*v.fv):'fiches';
     let st=v.phase,sub=v.last;
     if(v.ph==='lobby'){st='Sei dentro! La fiera sta per aprire';sub='Sulla TV: '+v.step}
     if(v.ph==='estrazioni'&&v.lastDraw)st=v.lastDraw.mine?'Hai perso '+cardName(v.lastDraw.c):'Estrazioni · restano '+v.left+' carte';
     if(v.drum)st='Rullo di tamburi… guarda la TV';
     if(v.ph==='classifica'){st=`Partita finita: sei ${v.rank}° con ${fiches(v.me.money)}`;if(v.fv){const d=(v.me.money-v.start)*v.fv;sub=d>0?`Ricevi ${euro(d)}`:d<0?`Versi ${euro(-d)}`:'Pari: nessun euro da versare'}}
-    r('st').innerHTML=`${esc(st)}${sub?`<small>${esc(sub)}</small>`:''}`;
+    W('st').html=`${esc(st)}${sub?`<small>${esc(sub)}</small>`:''}`;
     // comandi del mercante
-    r('mc').innerHTML=v.me.merc&&v.ph==='lobby'?`<div class="box mrc"><h3>Sei il mercante</h3><p class="small" style="margin:0;color:#ffe3a6">Quando sulla TV si apre la fiera, porti avanti la partita da qui: incanto, aste, estrazioni e premi.</p></div>`:
+    W('mc').html=v.me.merc&&v.ph==='lobby'?`<div class="box mrc"><h3>Sei il mercante</h3><p class="small" style="margin:0;color:#ffe3a6">Quando sulla TV si apre la fiera, porti avanti la partita da qui: incanto, aste, estrazioni e premi.</p></div>`:
       v.me.merc&&(v.act||v.auc)?`<div class="box mrc"><h3>Comandi del mercante</h3>${v.auc?`<button class="btn redb" data-a="hammer">Aggiudica</button>`:''}${v.act?`<button class="btn gold" data-a="next">${esc(v.act)}</button>`:''}</div>`:'';
     // carta d'oro
     const g=v.gold;
-    r('gd').innerHTML=g&&v.ph==='spareggio'?(g.card!=null?`<div class="box mrc"><h3>Carta d'oro: numero ${g.card+1}</h3><p class="small" style="margin:0;color:#ffe3a6">${g.winMe?'Hai vinto lo spareggio!':'Vince '+esc(g.win)}</p></div>`:
+    W('gd').html=g&&v.ph==='spareggio'?(g.card!=null?`<div class="box mrc"><h3>Carta d'oro: numero ${g.card+1}</h3><p class="small" style="margin:0;color:#ffe3a6">${g.winMe?'Hai vinto lo spareggio!':'Vince '+esc(g.win)}</p></div>`:
       g.me?(g.pick!=null?`<div class="box mrc"><h3>Hai scelto il ${g.pick}</h3><p class="small" style="margin:0;color:#ffe3a6">Aspetta l'estrazione della carta d'oro.</p></div>`:
       `<div class="box mrc"><h3>Parità: scegli il tuo numero</h3><p class="small" style="margin:0;color:#ffe3a6">Da 1 a ${CARTE.size}. Vince chi si avvicina di più alla carta d'oro.</p><div class="pick"><button data-gn="-5">−5</button><button data-gn="-1">−</button><output>${gn}</output><button data-gn="1">+</button><button data-gn="5">+5</button></div><button class="btn gold" data-gold="1">Conferma il ${gn}</button></div>`):
       `<div class="box"><h3>Spareggio in corso</h3><p class="small" style="margin:0">${g.names.map(esc).join(' e ')} scelgono un numero.</p></div>`):'';
@@ -1168,19 +1249,19 @@ function Phone(root,send){
     const a=v.auc;
     if(a){const need=a.best?a.best.amt+1:a.min,steps=[need,need+4,need+9];
       const can=!a.mineSell&&!(a.best&&a.best.me)&&!v.capped;
-      r('au').innerHTML=`<div class="box"><h3>${a.seller?(a.mineSell?'La tua carta è all\'asta':esc(a.seller)+' vende all\'asta'):a.card==null?"All'incanto, al buio":"All'incanto"}</h3><div class="au">${a.card==null?back(v.deck):face(a.card,v.deck)}<div><div class="w">${a.card==null?'Carta coperta':esc(cardName(a.card))}</div><div class="t">${a.best?a.best.amt:a.min}</div><div class="w">${a.best?(a.best.me?'<b>La tua offerta è la più alta</b>':'offerta di <b>'+esc(a.best.name)+'</b>'):'base d\'asta'}</div><div class="tm">${a.left} secondi</div></div></div>${can?`<div class="bids">${steps.map((x,i)=>`<button class="btn ${i?'ghost':'gold'}" data-bid="${x}" ${x>v.me.money?'disabled':''}>Offri ${x}</button>`).join('')}</div>`:v.capped&&!a.mineSell?`<p class="warn" style="margin:0">Hai già ${CAP} carte vive: non puoi rilanciare.</p>`:''}</div>`}
-    else r('au').innerHTML='';
+      W('au').html=`<div class="box"><h3>${a.seller?(a.mineSell?'La tua carta è all\'asta':esc(a.seller)+' vende all\'asta'):a.card==null?"All'incanto, al buio":"All'incanto"}</h3><div class="au">${a.card==null?back(v.deck):face(a.card,v.deck)}<div><div class="w">${a.card==null?'Carta coperta':esc(cardName(a.card))}</div><div class="t">${a.best?a.best.amt:a.min}</div><div class="w">${a.best?(a.best.me?'<b>La tua offerta è la più alta</b>':'offerta di <b>'+esc(a.best.name)+'</b>'):'base d\'asta'}</div><div class="tm">${a.left} secondi</div></div></div>${can?`<div class="bids">${steps.map((x,i)=>`<button class="btn ${i?'ghost':'gold'}" data-bid="${x}" ${x>v.me.money?'disabled':''}>Offri ${x}</button>`).join('')}</div>`:v.capped&&!a.mineSell?`<p class="warn" style="margin:0">Hai già ${CAP} carte vive: non puoi rilanciare.</p>`:''}</div>`}
+    else W('au').html='';
     // offerte
     let of='';
     for(const o of v.inOffer)of+=`<div class="box offer"><h3>${esc(o.from)} ti offre una carta</h3><div class="au">${face(o.card,v.deck)}<div><div class="w">${esc(cardName(o.card))}</div><div class="t">${o.price}</div><div class="w">fiches</div></div></div>${v.capped?`<p class="warn" style="margin:0">Hai già ${CAP} carte vive: non puoi comprarla.</p>`:''}<div class="two"><button class="btn ghost" data-rep="${esc(o.id)}" data-ok="0">Rifiuta</button><button class="btn gold" data-rep="${esc(o.id)}" data-ok="1" ${o.price>v.me.money||v.capped?'disabled':''}>Compra</button></div></div>`;
     for(const o of v.outOffer)of+=`<div class="box"><p class="small" style="margin:0">Offerta a <b>${esc(o.to)}</b>: ${esc(cardName(o.card))} per ${fiches(o.price)}. In attesa di risposta…</p><button class="btn ghost" data-wd="${esc(o.id)}">Ritira l'offerta</button></div>`;
-    r('of').innerHTML=of;
+    W('of').html=of;
     // mano
-    r('hd').innerHTML=v.cards.length?v.cards.map(x=>`<button data-c="${x.c}" ${x.dead||!v.market||x.lock?'tabindex="-1"':''} aria-label="${esc(cardName(x.c))}">${face(x.c,v.deck,x.dead?'dead':'')}${x.lock&&!x.dead?'<span class="tag">in vendita</span>':''}</button>`).join(''):'<p class="hint" style="grid-column:1/-1;margin:0">Nessuna carta per ora.</p>';
+    W('hd').html=v.cards.length?v.cards.map(x=>`<button data-c="${x.c}" ${x.dead||!v.market||x.lock?'tabindex="-1"':''} aria-label="${esc(cardName(x.c))}">${face(x.c,v.deck,x.dead?'dead':'')}${x.lock&&!x.dead?'<span class="tag">in vendita</span>':''}</button>`).join(''):'<p class="hint" style="grid-column:1/-1;margin:0">Nessuna carta per ora.</p>';
     const lv=v.cards.filter(x=>!x.dead).length;
     r('hn').textContent=v.market?(lv?'Tocca una carta viva per venderla o metterla all\'asta.':'Non hai più carte vive: puoi ancora comprare.'):v.ph==='lobby'||v.ph==='finale'||v.ph==='classifica'||v.ph==='spareggio'?'':'Il mercato si apre quando i premi sono sul banco.';
     // premi
-    r('pz').innerHTML=`<h3>Piatto: ${v.pot} fiches</h3>`+(v.prizes.length?`<p class="small" style="margin:0">${v.prizes.slice().reverse().map(x=>x.open?`${x.amt} → ${x.win?esc(x.win):'nessuno'}${x.mine?' (tu!)':''}`:`${x.amt} coperto`).join(' · ')}</p>`:`<p class="small" style="margin:0">${v.ph==='lobby'?'Le regole della partita sono sulla TV.':'I premi si scoprono dopo l\'incanto.'}</p>`)+(v.sec?'<p class="small" style="margin:0">Saldi segreti: le fiches degli altri non si vedono.</p>':'');
+    W('pz').html=`<h3>Piatto: ${v.pot} fiches</h3>`+(v.prizes.length?`<p class="small" style="margin:0">${v.prizes.slice().reverse().map(x=>x.open?`${x.amt} → ${x.win?esc(x.win):'nessuno'}${x.mine?' (tu!)':''}`:`${x.amt} coperto`).join(' · ')}</p>`:`<p class="small" style="margin:0">${v.ph==='lobby'?'Le regole della partita sono sulla TV.':'I premi si scoprono dopo l\'incanto.'}</p>`)+(v.sec?'<p class="small" style="margin:0">Saldi segreti: le fiches degli altri non si vedono.</p>':'');
     if(sheet)drawSheet();
   }
   root.addEventListener('click',e=>{
@@ -1268,11 +1349,13 @@ function toggleDemo(){
   if(DEMO){DEMO=false;S.players=S.players.filter(p=>!bot[p.id]&&p.id!=='me');for(const k in bot)delete bot[k];if(!P(S.merc))S.merc=null;
     document.body.classList.remove('demo');$('demo').hidden=true;$('demoBtn').hidden=true;$('demoIn').innerHTML='';demoPhone=null}
   else{DEMO=true;addPlayer('me','Tu');BOTN.forEach((n,i)=>{const id='bot'+i+'xx';if(addPlayer(id,n))bot[id]={thr:12+Math.random()*16|0,t:0}});
-    document.body.classList.add('demo');$('demo').hidden=false;$('demoBtn').hidden=true;
+    $('demo').hidden=true;$('demoBtn').hidden=false;
     demoPhone=Phone($('demoIn'),m=>setTimeout(()=>onHostMsg('me-conn',Object.assign({pid:'me'},m)),60))}
   if($('setup').classList.contains('on'))renderSetup();sync();
 }
 $('demoHide').onclick=()=>{$('demo').hidden=true;$('demoBtn').hidden=false;document.body.classList.remove('demo')};
+$('musBtn').onclick=()=>{awake();if(MUSIC.on){MUSIC.stop();ls.set('music',false)}else{MUSIC.start();ls.set('music',true)}setTimeout(musicBtn,50)};
+addEventListener('keydown',e=>{if((e.key==='m'||e.key==='M')&&!PH&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))$('musBtn').click()});
 $('demoBtn').onclick=()=>{$('demo').hidden=false;$('demoBtn').hidden=true;document.body.classList.add('demo')};
 function bots(){
   const now=Date.now(),ids=Object.keys(bot).filter(id=>P(id));
@@ -1301,7 +1384,7 @@ async function hostConnect(){
   if(b){BASE=location.origin+location.pathname+location.search;b.onopen=()=>b.send('*',{t:'host'});b.send('*',{t:'host'})}
   drawQR();
 }
-$('bGo').onclick=()=>{awake();if(!S||S.ph!=='lobby')S=fresh();S.cfg=loadCfg();ls.del('state');S.step=0;G.c=0;show('setup');sync()};
+$('bGo').onclick=()=>{awake();if(musicPref())MUSIC.start();$('musBtn').hidden=false;musicBtn();if(!S||S.ph!=='lobby')S=fresh();S.cfg=loadCfg();ls.del('state');S.step=0;G.c=0;show('setup');sync()};
 addEventListener('keydown',e=>{if(e.key==='Enter'&&$('cover').classList.contains('on')&&!PH){e.preventDefault();$('bGo').click()}});
 $('bResume').onclick=()=>{const sv=ls.get('state',null);if(!sv)return;S=Object.assign(fresh(),sv);deckType=S.deck;S.players.forEach(p=>p.on=false);if(S.auc)S.auc.ends=Date.now()+S.auc.tot*1000;if(S.drum)S.drum=Date.now()+1500;show('game');sync()};
 
