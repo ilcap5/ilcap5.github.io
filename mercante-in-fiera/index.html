@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mercante in Fiera</title>
+<meta name="claude:search" content="Il Mercante in Fiera, gioco di carte da tavolo per le feste, da giocare sulla TV con i telefoni come mazzo personale. Si comprano carte all'incanto con fiches virtuali, si vendono e si scambiano durante le estrazioni, vince chi tiene le carte premio fino alla fine. Grafica natalizia elegante, verde bosco e oro, con due mazzi illustrati: classico e natalizio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=IM+Fell+English:ital@0;1&family=Petit+Formal+Script&family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--g0:#0d1a12;--g1:#12281b;--g2:#1b3a26;--g3:#24502f;--gold:#e0a84a;--gold2:#ffd58a;--red:#8e1c12;--red2:#b8321f;--iv:#f6e7c3;--mut:#c9c3a8;--line:rgba(224,168,74,.45);--ink:#3a2a1f;--deco:'Berkshire Swash','Playfair Display',Georgia,serif;--fell:'IM Fell English',Georgia,serif;--serif:'Playfair Display',Georgia,'Times New Roman',serif;--sans:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--g1);color:var(--iv);font:16px/1.5 var(--sans);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body.tv{background:#0d1a12 url(img/tavolo.webp) center/100% 100% fixed}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+button:disabled{cursor:default;opacity:.42}
+h1,h2,h3{font-family:var(--serif);font-weight:700;margin:0;line-height:1.05}
+h1,h2{font-family:var(--deco);font-weight:400}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;padding:.6em 1.4em;border-radius:999px;font-weight:700;letter-spacing:.01em;transition:transform .12s,filter .12s}
+.btn:not(:disabled):active{transform:scale(.97)}
+.gold{background:linear-gradient(180deg,#ffd58a,#e0a84a 55%,#b97d2c);color:#3a1d08;box-shadow:0 2px 0 #7d4f17,0 8px 24px rgba(0,0,0,.35)}
+.ghost{border:1.5px solid var(--line);color:var(--gold2);background:rgba(10,20,12,.45)}
+.redb{background:linear-gradient(180deg,#c0402a,#8e1c12);color:#fff3dc;box-shadow:0 2px 0 #5a0f08}
+.card{position:relative;aspect-ratio:2/3;width:100%;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+.card svg,.card img{display:block;width:100%;height:100%;border-radius:6%}
+.card::before{content:'';position:absolute;inset:0;border-radius:6%;background:var(--grain);mix-blend-mode:multiply;opacity:.4;pointer-events:none}
+.art path:not([stroke]),.art circle:not([stroke]),.art ellipse:not([stroke]),.art rect:not([stroke]){stroke:rgba(70,40,20,.55);stroke-width:.55px}
+.card.dead svg,.card.dead img{filter:grayscale(1) brightness(.6)}
+.card.dead::after{content:'USCITA';position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-18deg);border:3px solid #e0566a;color:#ff8a98;font:800 clamp(10px,1.1em,26px)/1 var(--sans);padding:.2em .4em;border-radius:6px;letter-spacing:.08em;background:rgba(40,0,6,.55);z-index:1}
+section{display:none}section.on{display:block}
+[hidden]{display:none!important}
+
+/* ===== copertina ===== */
+#cover.on{display:grid;place-items:center;min-height:100vh;background:#0b130e}
+.cv{position:relative;width:min(100vw,177.7vh);aspect-ratio:1672/941;container-type:inline-size}
+.cv>img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cv-plank{position:absolute;left:5%;right:5%;top:77.5%;bottom:5.5%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1cqw;text-align:center}
+.cv-plank p{margin:0;font:italic 1.75cqw/1.25 var(--fell);color:#fff0cf;text-shadow:0 2px 6px rgba(40,15,0,.85)}
+.cv-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:.9cqw}
+.cv-btns .btn{font-size:clamp(14px,1.35cqw,26px);min-height:clamp(44px,3.3cqw,64px);padding:0 1.6em}
+.cv .seg{margin:0}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:4px;background:rgba(20,10,4,.45);margin-top:3vh}
+.seg button{min-height:40px;padding:0 1.2em;border-radius:999px;font-weight:700;color:#f6e7c3}
+.seg button.on{background:var(--gold);color:#3a1d08}
+@media (max-aspect-ratio:1/1){#cover.on{align-content:start;overflow:hidden}.cv{width:100%}.cv-plank{position:static;margin-top:100%;padding:22px 16px 30px;gap:14px}.cv-plank p{font-size:18px}.cv-btns{gap:10px}.cv-btns .btn{font-size:16px;min-height:48px}.cv{aspect-ratio:auto}.cv>img{position:static;height:auto;aspect-ratio:1672/941}.cv-plank{margin-top:0}}
+
+/* ===== lobby ===== */
+#lobby.on{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr) minmax(0,1fr);gap:2vw;min-height:100vh;padding:7.5vh 6.2vw 8vh}
+.pane{background:rgba(8,22,12,.5);backdrop-filter:blur(2px);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,2vw,36px);display:flex;flex-direction:column;gap:14px}
+.pane h2{font-size:clamp(24px,2.2vw,42px);color:var(--gold2)}
+.qr{background:var(--iv);border-radius:16px;padding:12px;width:100%;max-width:min(26vw,48vh);align-self:center;aspect-ratio:1}
+.qr svg{width:100%;height:100%;display:block}
+.qr.none{display:grid;place-items:center;color:#3a2f22;text-align:center;font-size:15px;aspect-ratio:auto;padding:22px}
+.url{font:700 clamp(15px,1.25vw,24px) var(--sans);color:var(--gold2);text-align:center;overflow-wrap:anywhere}
+.note{color:var(--mut);font-size:clamp(14px,.95vw,18px)}
+.set{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 14px;padding:10px 0;border-bottom:1px solid rgba(214,170,76,.15)}
+.set b{font-weight:600;font-size:clamp(15px,1.05vw,20px)}
+.set small{grid-column:1/-1;color:var(--mut);font-size:clamp(13px,.85vw,16px);margin-top:-4px}
+.step{display:inline-flex;align-items:center;gap:6px}
+.step button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);font-size:22px;font-weight:700;color:var(--gold2)}
+.step output{min-width:2.6em;text-align:center;font:800 clamp(18px,1.4vw,26px) var(--sans)}
+.mini{display:flex;gap:8px;justify-content:center;margin:6px 0}
+.mini .card{width:min(5.6vw,72px)}
+.plist{display:flex;flex-direction:column;gap:8px;overflow:auto}
+.pl{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:14px;background:rgba(255,255,255,.04)}
+.av{flex:none;width:2.4em;height:2.4em;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#2a1d08;background:var(--gold)}
+.pl .nm{flex:1;font-weight:700;font-size:clamp(16px,1.2vw,24px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl .ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--mut);font-size:20px}
+.pl .ic.crown{color:var(--gold2);background:rgba(214,170,76,.18)}
+.dot{width:10px;height:10px;border-radius:50%;background:#62d98c;flex:none;box-shadow:0 0 8px #62d98c}
+.dot.off{background:#6c6c6c;box-shadow:none}
+.empty{color:var(--mut);text-align:center;padding:24px 8px;border:1.5px dashed var(--line);border-radius:14px}
+
+/* ===== partita (TV) ===== */
+#game.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr) minmax(0,1.15fr);grid-template-rows:auto minmax(0,1fr) auto;gap:1.6vh 1.6vw;height:100vh;padding:7.5vh 6.2vw 8vh}
+#gTop{grid-column:1/-1;display:flex;align-items:center;gap:2vw;flex-wrap:wrap}
+#gTop h1{font-size:clamp(22px,2.3vw,44px);color:var(--gold2);text-shadow:0 2px 0 #5a0f08}
+#gTop .ph{font:700 clamp(14px,1.2vw,22px) var(--sans);color:var(--iv);background:var(--red);padding:.35em 1em;border-radius:999px}
+#gTop .sp{flex:1}
+#gTop .cnt{color:var(--mut);font-size:clamp(14px,1.1vw,20px)}
+#gTop .cnt b{color:var(--iv);font-size:1.25em}
+#gLeft,#gRight{display:flex;flex-direction:column;gap:1.4vh;overflow:hidden}
+.pot{text-align:center;padding:1.6vh 1vw;border-radius:20px;background:linear-gradient(180deg,rgba(214,170,76,.22),rgba(214,170,76,.06));border:1px solid var(--line)}
+.pot small{display:block;color:var(--gold2);font-weight:700;font-size:clamp(13px,1vw,19px)}
+.pot b{display:block;font:800 clamp(34px,4.2vw,84px)/1.05 var(--serif);color:var(--iv)}
+.pot em{font-style:normal;color:var(--mut);font-size:clamp(12px,.9vw,17px)}
+.prz{display:grid;grid-template-columns:clamp(34px,3.2vw,64px) minmax(0,1fr);align-items:center;gap:.8vw;padding:.8vh .8vw;border-radius:14px;background:rgba(0,0,0,.18)}
+.prz .card{filter:none}
+.prz b{font:800 clamp(18px,1.7vw,34px) var(--serif);color:var(--gold2)}
+.prz span{display:block;color:var(--mut);font-size:clamp(12px,.9vw,17px)}
+.prz.won{background:rgba(214,170,76,.16)}
+.prz.won span{color:var(--iv);font-weight:700}
+#gStage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;border-radius:28px;background:radial-gradient(70% 60% at 50% 45%,rgba(255,213,138,.16),transparent 70%),rgba(8,22,12,.28);border:1px solid var(--line);padding:2vh 2vw;overflow:hidden;text-align:center}
+.st-k{font:700 clamp(15px,1.3vw,26px) var(--sans);color:var(--gold2)}
+.st-t{font:400 clamp(28px,3.4vw,68px)/1.1 var(--deco);color:#fff0cf}
+.st-s{color:var(--mut);font-size:clamp(15px,1.25vw,24px);max-width:36em}
+.big{width:min(19vw,40vh)}
+.row{display:flex;gap:1.4vw;justify-content:center;align-items:flex-end;flex-wrap:wrap}
+.row .card{width:min(10vw,24vh)}
+.pc{display:flex;flex-direction:column;align-items:center;gap:.6vh}
+.pc b{font:800 clamp(18px,1.7vw,34px) var(--serif);color:var(--gold2)}
+.pc span{font-weight:700;font-size:clamp(14px,1.1vw,22px)}
+.auc{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:3vw;text-align:left}
+.auc .st-t{font-size:clamp(26px,2.7vw,56px)}
+#gStage{container-type:inline-size}
+@container (max-width:540px){.auc{grid-template-columns:1fr;justify-items:center;text-align:center;gap:1.5vh}.auc .big{width:min(30vh,44cqw)}.auc .st-t{margin:.1em 0 .2em!important}.bid small{display:none}.bid b{font-size:clamp(40px,9cqw,90px)}.ring{margin:1vh auto 0;width:clamp(60px,10cqw,100px)}}
+.bid b{display:block;font:800 clamp(48px,6.4vw,128px)/1 var(--serif);color:var(--gold2)}
+.bid span{display:block;font-size:clamp(18px,1.7vw,34px);font-weight:700}
+.bid small{display:block;color:var(--mut);font-size:clamp(14px,1.1vw,22px);margin-top:1vh}
+.ring{--p:1;width:clamp(70px,7vw,140px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;margin-top:2vh;background:conic-gradient(var(--gold) calc(var(--p)*360deg),rgba(255,255,255,.08) 0);position:relative}
+.ring::before{content:'';position:absolute;inset:9%;border-radius:50%;background:var(--g1)}
+.ring i{position:relative;font:800 clamp(26px,2.6vw,52px) var(--sans);font-style:normal}
+.ring.hot{background:conic-gradient(var(--red2) calc(var(--p)*360deg),rgba(255,255,255,.08) 0)}
+.flip{animation:flip .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes flip{0%{transform:perspective(900px) rotateY(90deg) scale(.7);opacity:.2}60%{transform:perspective(900px) rotateY(-8deg) scale(1.04);opacity:1}100%{transform:none}}
+.pop{animation:pop .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:none;opacity:1}}
+.glow{filter:drop-shadow(0 0 28px rgba(240,211,138,.75)) drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+.tvp{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.8vw;padding:.9vh .9vw;border-radius:14px;background:rgba(255,255,255,.045);border:1px solid transparent}
+.tvp.best{border-color:var(--gold);background:rgba(214,170,76,.14)}
+.tvp .av{width:2.1em;height:2.1em;font-size:clamp(13px,1vw,19px)}
+.tvp .nm{font-weight:700;font-size:clamp(15px,1.15vw,22px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tvp .sub{display:flex;align-items:center;gap:.5em;color:var(--mut);font-size:clamp(12px,.85vw,16px)}
+.tvp .mo{font:800 clamp(17px,1.35vw,26px) var(--sans);text-align:right}
+.tvp .mo small{display:block;font:500 clamp(11px,.75vw,14px) var(--sans);color:var(--mut)}
+.pips{display:flex;gap:3px}
+.pips i{width:.55em;height:.85em;border-radius:2px;background:var(--gold)}
+.pips i.x{background:#555}
+#gLog{grid-column:1/-1;display:flex;align-items:center;gap:1.4vw;min-height:5vh;overflow:hidden}
+#gLog .lg{flex:1;display:flex;gap:2vw;overflow:hidden;white-space:nowrap;color:var(--mut);font-size:clamp(14px,1.05vw,20px)}
+#gLog .lg span{flex:none}
+#gLog .lg span:first-child{color:var(--iv);font-weight:600}
+#gCtl{display:flex;gap:10px;flex:none}
+#gCtl .btn{font-size:clamp(15px,1.05vw,20px);min-height:50px}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:1.6vw;margin-top:1vh}
+.podium div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:.6vh;width:min(12vw,170px)}
+.podium .av{width:3.2em;height:3.2em;font-size:clamp(14px,1.2vw,22px)}
+.podium b{font-weight:800;font-size:clamp(16px,1.3vw,26px)}
+.podium span{color:var(--gold2);font-weight:800;font-size:clamp(15px,1.2vw,24px)}
+.podium em{display:block;width:100%;border-radius:12px 12px 0 0;background:linear-gradient(180deg,var(--gold),#8a6424);font:800 clamp(28px,2.8vw,56px) var(--serif);color:#2a1d08;display:grid;place-items:center}
+.flash{position:fixed;left:50%;top:9vh;transform:translate(-50%,-30px);opacity:0;pointer-events:none;z-index:40;background:radial-gradient(#f7e9c6,#e9cf98);border:3px double #c48f2e;color:#8e1c12;border-radius:18px;padding:1.6vh 2.4vw;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5);transition:opacity .35s,transform .35s;max-width:80vw}
+.flash.show{opacity:1;transform:translate(-50%,0)}
+.flash b{display:block;font:400 clamp(24px,2.6vw,50px)/1.15 var(--deco)}
+.flash span{color:var(--ink)}
+.flash span{font-weight:600;font-size:clamp(14px,1.2vw,22px)}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(10,8,4,.78);display:grid;place-items:center;padding:12px}
+.parch{position:relative;width:min(980px,100%);max-height:94vh;overflow:auto;border-radius:16px;padding:clamp(22px,3.4vw,48px) clamp(18px,3.4vw,52px);color:var(--ink);background:var(--grain),radial-gradient(90% 80% at 50% 40%,#f8ebcb,#efd7a5 65%,#d6ad6a);background-blend-mode:multiply;box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 0 0 5px #f3dfb3,inset 0 0 0 7px #c48f2e,inset 0 0 0 9px #f3dfb3,inset 0 0 0 10px #c48f2e}
+.parch .hc{position:absolute;width:44px;height:44px;pointer-events:none}
+.parch .x{position:absolute;right:16px;top:16px;color:#8e1c12;border-color:#c48f2e;background:#f8ebc9}
+.rtabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 40px 18px 0}
+.rtabs button{min-height:40px;padding:0 12px;border-radius:999px;border:1.5px solid #c48f2e;color:#6b3a14;font:15px var(--fell);background:rgba(255,248,230,.5)}
+.rtabs button.on{background:#8e1c12;border-color:#8e1c12;color:#fff3dc}
+.rbody{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(18px,3vw,40px);align-items:center;min-height:min(52vh,440px)}
+.rbody .ill{display:flex;justify-content:center;gap:4%}
+.rbody .ill .card{width:min(100%,220px)}
+.rbody .ill.n2 .card,.rbody .ill.n3 .card{width:min(48%,160px)}
+.rbody .ill.n3 .card{width:min(31%,120px)}
+.rbody small{display:block;font:italic 17px var(--fell);color:#8a5a2b}
+.rbody h2{color:#8e1c12;font-size:clamp(32px,3.8vw,56px);margin:.1em 0 .35em}
+.rbody p{font:clamp(17px,1.6vw,21px)/1.5 var(--fell);margin:0 0 .7em}
+.rbody p b{color:#8e1c12;font-weight:400;font-style:italic}
+.rnav{display:flex;align-items:center;gap:12px;margin-top:18px}
+.rnav span{flex:1;text-align:center;font:italic 16px var(--fell);color:#8a5a2b}
+.rnav .ghost{color:#6b3a14;border-color:#c48f2e;background:rgba(255,248,230,.5)}
+@media (max-width:700px){.rbody{grid-template-columns:1fr}.rbody .ill .card{width:min(46%,150px)}.rbody .ill.n3 .card{width:30%}}
+
+/* ===== telefono ===== */
+.ph{display:flex;flex-direction:column;gap:12px;padding:14px 14px 28px;max-width:520px;margin:0 auto;min-height:100%}
+.ph header{display:flex;align-items:center;gap:10px}
+.ph header .av{width:44px;height:44px}
+.ph .pn{flex:1;font:700 20px var(--serif);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ph .pn small{display:block;font:600 13px var(--sans);color:var(--gold2)}
+.ph .pm{text-align:right}
+.ph .pm b{display:block;font:800 28px/1 var(--sans);color:var(--gold2)}
+.ph .pm small{color:var(--mut);font-size:13px}
+.pst{background:rgba(0,0,0,.22);border-radius:14px;padding:10px 14px;font-weight:600;font-size:15px}
+.pst small{display:block;color:var(--mut);font-weight:500;font-size:13px}
+.box{border:1px solid var(--line);border-radius:18px;padding:14px;background:rgba(8,22,12,.62);display:flex;flex-direction:column;gap:10px}
+.box h3{font-size:18px;color:var(--gold2)}
+.box .btn{width:100%}
+.mrc{border-color:var(--gold);background:linear-gradient(180deg,rgba(214,170,76,.18),rgba(214,170,76,.04))}
+.au{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center}
+.au .t{font:800 34px/1 var(--serif);color:var(--gold2)}
+.au .w{font-weight:600;font-size:14px;color:var(--mut)}
+.au .w b{color:var(--iv)}
+.au .tm{font-weight:800;font-size:15px;color:var(--iv)}
+.bids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bids .btn{padding:.5em .4em;font-size:16px;min-height:52px}
+.hand{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px}
+.hand button{padding:0;border-radius:10px;position:relative}
+.hand button .tag{position:absolute;left:6px;right:6px;bottom:6px;background:var(--red);color:#fff;font-size:11px;font-weight:700;border-radius:6px;padding:2px 4px}
+.hand .card.dead::after{font-size:12px}
+.hint{color:var(--mut);font-size:14px}
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(3,12,8,.8);display:flex;align-items:flex-end;justify-content:center}
+.sheet>div{width:min(520px,100%);max-height:94vh;overflow:auto;background:var(--g2);border-radius:22px 22px 0 0;padding:18px 16px 26px;display:flex;flex-direction:column;gap:12px;border-top:2px solid var(--gold)}
+.sheet .top{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:12px;align-items:center}
+.sheet h3{font-size:22px;color:var(--gold2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);font-weight:700}
+.chips button.on{background:var(--gold);color:#2a1d08;border-color:var(--gold)}
+.x{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);font-size:22px;color:var(--gold2)}
+.join{display:flex;flex-direction:column;gap:14px;padding:8vh 20px;max-width:440px;margin:0 auto;text-align:center}
+.join h1{font-size:44px;color:var(--gold2);text-shadow:0 2px 0 #5a0f08}
+.join input{font:600 20px var(--sans);padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:rgba(0,0,0,.3);color:var(--iv);text-align:center}
+.offer{border-color:var(--red2);background:rgba(154,42,54,.25)}
+.offer .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.small{font-size:14px;color:var(--mut)}
+#phone.on{display:block;min-height:100vh;background:#12281b url(img/tavolo.webp) center/cover fixed}
+
+/* prova: telefono a lato */
+#demo{position:fixed;right:14px;bottom:14px;z-index:30;width:min(380px,calc(100vw - 28px));height:min(720px,calc(100vh - 28px));border-radius:30px;border:3px solid #333;background:var(--g1);box-shadow:0 30px 80px rgba(0,0,0,.6);display:flex;flex-direction:column;overflow:hidden}
+#demo .bar{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 16px;background:#0a1a13;font-size:13px;color:var(--mut)}
+#demo .bar span{flex:1}
+#demo .in{flex:1;overflow:auto}
+#demoBtn{position:fixed;right:14px;bottom:14px;z-index:29}
+@media (min-width:901px){body.demo main{margin-right:min(400px,calc(100vw - 28px))}body.demo #game.on{height:100vh}body.demo #demo{top:14px;height:auto}}
+
+@media (max-width:900px){
+  #cover.on{grid-template-columns:1fr;text-align:center;padding:6vh 20px}
+  .cv-btns{justify-content:center}.cv-txt p{margin-inline:auto}
+  .fan{height:52vh}.fan .card{width:min(30vw,22vh)}
+  #lobby.on{grid-template-columns:1fr;padding:20px 14px}
+  .qr{max-width:260px}
+  #game.on{grid-template-columns:1fr;grid-template-rows:none;height:auto;min-height:100vh;padding:14px}
+  #gStage{min-height:62vh;order:1}#gTop{order:0}#gRight{order:2}#gLeft{order:3}#gLog{order:4;flex-wrap:wrap}
+  .big{width:min(48vw,36vh)}.row .card{width:min(24vw,20vh)}
+  .auc{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .mini .card{width:64px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="tv">
+
+<main>
+<section id="cover" class="on">
+  <div class="cv">
+    <img src="img/copertina.webp" alt="Il mercante mostra un ventaglio di carte tra i banchi della fiera di Natale, con l'oca, il pagliaccio, il gallo, la botte, la lanterna e il gatto">
+    <div class="cv-plank">
+      <p>Comprate all'incanto, vendete al momento giusto e tenete duro fino all'ultima carta.</p>
+      <div class="cv-btns">
+        <button class="btn gold" id="bNew">Nuova partita</button>
+        <button class="btn ghost" id="bResume" hidden>Riprendi la partita</button>
+        <button class="btn ghost" id="bRules">Come si gioca</button>
+        <button class="btn ghost" id="bDemo">Partita di prova</button>
+      </div>
+      <div class="seg" role="group" aria-label="Mazzo"><button data-deck="classico">Mazzo classico</button><button data-deck="natale">Mazzo di Natale</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="lobby">
+  <div class="pane">
+    <h2>Entrate in fiera</h2>
+    <div id="qr" class="qr"></div>
+    <div class="url" id="qrUrl"></div>
+    <p class="note" id="qrNote"></p>
+  </div>
+  <div class="pane">
+    <h2>Regole della serata</h2>
+    <div class="set"><b>Mazzo</b><div class="seg" style="margin:0" role="group" aria-label="Mazzo"><button data-deck="classico">Classico</button><button data-deck="natale">Natale</button></div></div>
+    <div class="mini" id="miniDeck"></div>
+    <div id="sets"></div>
+  </div>
+  <div class="pane">
+    <h2 id="plTitle">Giocatori</h2>
+    <p class="note">Tocca la corona per scegliere il mercante: conduce la partita dal suo telefono e intanto gioca come gli altri.</p>
+    <div class="plist" id="plist"></div>
+    <div style="flex:1"></div>
+    <button class="btn gold" id="bStart" disabled>Si apre la fiera</button>
+    <button class="btn ghost" id="bRules2">Come si gioca</button>
+    <button class="btn ghost" id="bBack">Torna alla copertina</button>
+  </div>
+</section>
+
+<section id="game">
+  <div id="gTop"></div>
+  <div id="gLeft"></div>
+  <div id="gStage"></div>
+  <div id="gRight"></div>
+  <div id="gLog"><div class="lg" id="lg"></div><div id="gCtl"></div></div>
+</section>
+
+<section id="phone"></section>
+</main>
+
+<div class="flash" id="flash" aria-live="polite"><b></b><span></span></div>
+
+<div class="modal" id="rules" hidden><div class="parch" role="dialog" aria-modal="true" aria-labelledby="rT">
+  <span class="hc" id="hc"></span>
+  <button class="x" id="rulesX" aria-label="Chiudi">✕</button>
+  <nav class="rtabs" id="rtabs" aria-label="Regole"></nav>
+  <div class="rbody" id="rbody"></div>
+  <div class="rnav"><button class="btn ghost" id="rPrev">Indietro</button><span id="rPos"></span><button class="btn redb" id="rNext">Avanti</button></div>
+</div></div>
+
+<div id="demo" hidden><div class="bar"><span>Il tuo telefono (prova)</span><button class="btn ghost" id="demoHide" style="min-height:36px;padding:0 14px">Nascondi</button></div><div class="in" id="demoIn"></div></div>
+<button class="btn gold" id="demoBtn" hidden>Mostra il telefono</button>
+
+<script src="qrcode.js"></script>
+<script src="carte.js"></script>
+<script>
+{
+// ===== utilità =====
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k,d){try{const v=localStorage.getItem('mif-'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('mif-'+k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem('mif-'+k)}catch(e){}}};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const rid=(n=8)=>Math.random().toString(36).slice(2,2+n).padEnd(n,'x');
+const AVC=['#d6aa4c','#e7a0a0','#a9cbe3','#bcd27a','#f2c94c','#e0a46a','#c9b3e6','#9fd8c4','#f3a6c4','#d3d5d0','#f0d38a','#b9895d'];
+const av=(p,i)=>`<span class="av" style="background:${AVC[i%AVC.length]}">${esc((p.name||'?').trim().charAt(0).toUpperCase())}</span>`;
+const face=(id,deck,cls='')=>`<div class="card ${cls}">${CARTE.face(id,deck)}</div>`;
+const back=(deck,cls='')=>`<div class="card ${cls}">${CARTE.back(deck)}</div>`;
+const fiches=n=>n===1?'1 fiche':n+' fiches';
+// grana della carta: rumore generato una volta sola
+try{const cv=document.createElement('canvas');cv.width=cv.height=160;const x=cv.getContext('2d'),im=x.createImageData(160,160);for(let i=0;i<im.data.length;i+=4){const v=200+Math.random()*55|0;im.data[i]=v;im.data[i+1]=v*.97|0;im.data[i+2]=v*.9|0;im.data[i+3]=255}x.putImageData(im,0,0);document.documentElement.style.setProperty('--grain',`url(${cv.toDataURL()})`)}catch(e){}
+// schermo sempre acceso (TV e telefoni), dove il browser lo permette
+let wl=null;const awake=()=>{try{if(!wl&&navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{wl=l;l.addEventListener('release',()=>wl=null)}).catch(()=>{})}catch(e){}};
+addEventListener('click',awake);document.addEventListener('visibilitychange',()=>{if(!document.hidden)awake()});
+
+// ===== suoni (sintetizzati, nessun file) =====
+let AC=null;
+function tone(f,d,type='sine',v=.18,when=0,slide=0){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime+when,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const SFX={
+  gavel(){tone(160,.18,'triangle',.5,0,60);tone(120,.25,'triangle',.4,.16,50)},
+  bid(){tone(880,.08,'sine',.12);tone(1320,.1,'sine',.08,.05)},
+  flip(){tone(500,.12,'triangle',.15,0,900);tone(260,.2,'sine',.1,.08)},
+  dead(){tone(220,.3,'sawtooth',.08,0,110)},
+  chime(){[784,988,1175,1568].forEach((f,i)=>tone(f,.5,'sine',.12,i*.09))},
+  fanfare(){[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.35,'triangle',.16,i*.14))},
+};
+
+// ===== collegamento: programma locale (TV + telefoni sulla rete di casa) =====
+async function localBus(role,onMsg){
+  try{
+    if(!/^https?:$/.test(location.protocol))return null;
+    const r=await fetch('/info',{cache:'no-store'});if(!r.ok)return null;const info=await r.json();if(!info||!info.mercante)return null;
+    const id=rid(10);const es=new EventSource('/events?id='+id+'&role='+role);
+    es.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}onMsg(m.from,m.data||{})};
+    const bus={id,base:info.url,urls:info.urls||[],es,send:(to,data)=>fetch('/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({from:id,to,data})}).catch(()=>{})};
+    es.onopen=()=>bus.onopen&&bus.onopen();
+    return bus;
+  }catch(e){return null}
+}
+
+// ===== collegamento via internet: basta il link, nessun programma da avviare =====
+let BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+{const q=new URLSearchParams(location.search).get('broker');if(q&&/^wss?:\/\//.test(q))BROKERS=[q]}
+const loadMqtt=()=>window.mqtt?Promise.resolve(true):new Promise(res=>{const sc=document.createElement('script');sc.src='mqtt.min.js';sc.onload=()=>res(!!window.mqtt);sc.onerror=()=>res(false);document.head.appendChild(sc)});
+async function mqttBus(role,code,bi,onMsg){
+  if(!BROKERS[bi]||!(await loadMqtt()))return null;
+  const id=rid(10),base='mercante-fiera-gs/'+code+'/';
+  return new Promise(res=>{
+    let done=false,c;
+    try{c=mqtt.connect(BROKERS[bi],{clientId:'mif_'+id,clean:true,reconnectPeriod:2500,connectTimeout:7000,
+      will:role==='phone'?{topic:base+'h',payload:JSON.stringify({from:id,data:{t:'gone',id}}),qos:0,retain:false}:undefined})}catch(e){return res(null)}
+    const bus={id,code,bi,mqtt:true,onopen:null,send:(to,data)=>{try{c.publish(base+(to==='host'?'h':to==='*'?'all':'c/'+to),JSON.stringify({from:id,data}),{qos:0})}catch(e){}}};
+    c.on('connect',()=>{c.subscribe(role==='host'?[base+'h']:[base+'c/'+id,base+'all']);if(!done){done=true;res(bus)}else if(bus.onopen)bus.onopen()});
+    c.on('message',(t,m)=>{let x;try{x=JSON.parse(m.toString())}catch(e){return}if(!x||x.from===id)return;onMsg(x.from,x.data||{})});
+    setTimeout(()=>{if(!done){done=true;try{c.end(true)}catch(e){}res(null)}},8000);
+  });
+}
+
+// ====================================================================
+// TV: il banco della fiera. Tiene lo stato della partita e lo manda ai telefoni.
+// ====================================================================
+const PH=/^#tel/.test(location.hash);
+const DEF={start:100,price:10,per:3,extra:4,prizes:3,secs:15};
+const SPLIT={1:[100],2:[60,40],3:[50,30,20],4:[40,30,20,10],5:[35,25,20,12,8]};
+const LIM={start:[50,500,10],price:[1,50,1],per:[1,6,1],extra:[0,10,1],prizes:[1,5,1],secs:[8,30,1]};
+const PHASE={lobby:'In attesa',deal:'Distribuzione',incanto:"All'incanto",premi:'I premi',estrazioni:'Estrazioni',finale:'Si scoprono i premi',classifica:'Classifica'};
+let deckType=ls.get('deck','classico');
+let S=null,BUS=null,DEMO=false,BASE='',LINKING=false;
+const CODE=(()=>{let c=ls.get('code',null);if(!c||!/^[a-z0-9]{5}$/.test(c)){c=rid(5);ls.set('code',c)}return c})();
+const conn={};               // id giocatore -> id del collegamento
+let demoPhone=null;
+
+function fresh(){return{ph:'lobby',deck:deckType,cfg:Object.assign({},DEF,ls.get('cfg',{})),players:[],merc:null,pot:0,queue:[],qTot:0,auc:null,prizes:[],pile:[],drawn:[],pileTot:0,last:null,offers:[],log:[],n:0,rev:0,flash:null}}
+const P=id=>S.players.find(p=>p.id===id);
+const nm=id=>{const p=P(id);return p?p.name:'?'};
+const ownerOf=c=>S.players.find(p=>p.cards.includes(c));
+const live=p=>p.cards.filter(c=>!p.dead.includes(c));
+const marketOpen=()=>S.ph==='premi'||S.ph==='estrazioni';
+function log(t){S.log.unshift(t);S.log.length=Math.min(S.log.length,8)}
+function flash(t,s){S.flash={t,s,n:++S.n}}
+
+function addPlayer(id,name){
+  name=String(name||'').trim().slice(0,18)||'Giocatore';
+  let p=P(id);
+  if(p){p.name=S.ph==='lobby'?name:p.name;p.on=true;return p}
+  if(S.ph!=='lobby'||S.players.length>=12)return null;
+  if(S.players.some(q=>q.name.toLowerCase()===name.toLowerCase()))name+=' '+(S.players.length+1);
+  p={id,name,money:S.cfg.start,cards:[],dead:[],on:true};S.players.push(p);
+  if(!S.merc)S.merc=id;
+  return p;
+}
+
+function startGame(){
+  const n=S.players.length;if(n<2)return;
+  if(!P(S.merc))S.merc=S.players[0].id;
+  const c=S.cfg,per=Math.max(1,Math.min(c.per,Math.floor(CARTE.size/n)));
+  const ids=shuffle([...Array(CARTE.size).keys()]);
+  S.deck=deckType;S.pot=0;S.auc=null;S.prizes=[];S.pile=[];S.drawn=[];S.offers=[];S.log=[];S.last=null;S.rev=0;
+  for(const p of S.players){p.money=c.start;p.cards=[];p.dead=[];for(let k=0;k<per;k++){p.cards.push(ids.pop());p.money-=c.price;S.pot+=c.price}}
+  S.queue=ids.splice(0,Math.min(c.extra,ids.length));S.qTot=S.queue.length;S.per=per;
+  S.ph='deal';log(`Distribuite ${per} carte a testa a ${fiches(c.price)} l'una`);
+  flash('Si apre la fiera!',`${per} carte a testa, piatto di ${fiches(S.pot)}`);SFX.chime();
+  show('game');sync();
+}
+function openAuc(card,seller,min){S.auc={card,seller,min:Math.max(1,min|0),best:null,ends:Date.now()+S.cfg.secs*1000,tot:S.cfg.secs,vals:{}};
+  log(seller?`${nm(seller)} mette all'asta una carta (base ${min})`:`All'incanto la carta n. ${card+1}`);SFX.flip()}
+function closeAuc(){
+  const a=S.auc;if(!a)return;S.auc=null;
+  if(a.best){const b=P(a.best.id),s=a.seller&&P(a.seller);b.money-=a.best.amt;
+    if(s){s.cards=s.cards.filter(c=>c!==a.card);s.money+=a.best.amt}else S.pot+=a.best.amt;
+    b.cards.push(a.card);
+    log(`${b.name} si aggiudica ${CARTE.deck(S.deck)[a.card].n} per ${fiches(a.best.amt)}`);flash('Aggiudicata!',`a ${b.name} per ${fiches(a.best.amt)}`);SFX.gavel();
+  }else{log(a.seller?`Nessuna offerta: la carta resta a ${nm(a.seller)}`:'Nessuna offerta: la carta esce dal gioco');flash('Nessuna offerta',a.seller?`la carta resta a ${nm(a.seller)}`:'la carta torna nel banco');SFX.dead()}
+  if(S.ph==='incanto'&&!S.queue.length)log('Incanto finito: il mercante scopre i premi');
+}
+function bid(id,amt){
+  const a=S.auc,p=P(id);amt=Math.floor(+amt);if(!a||!p||id===a.seller||(a.best&&a.best.id===id))return;
+  const need=a.best?a.best.amt+1:a.min;if(!(amt>=need)||amt>p.money)return;
+  a.best={id,amt};a.ends=Math.max(a.ends,Date.now()+8000);SFX.bid();sync();
+}
+function toPremi(){
+  const inPlay=shuffle(S.players.flatMap(p=>p.cards));
+  const k=Math.max(1,Math.min(S.cfg.prizes,inPlay.length-1));
+  const sp=SPLIT[k]||SPLIT[3];let am=sp.map(x=>Math.floor(S.pot*x/100));am[0]+=S.pot-am.reduce((a,b)=>a+b,0);
+  S.prizes=am.slice().sort((a,b)=>a-b).map((amt,i)=>({card:inPlay[i],amt,win:null,open:false}));
+  S.pile=inPlay.slice(k);S.pileTot=S.pile.length;S.ph='premi';
+  log(`Sul banco ${k} carte premio coperte: si dividono ${fiches(S.pot)}`);flash('I premi sono sul banco',`${k} carte coperte per ${fiches(S.pot)}`);SFX.chime();
+}
+function draw(){
+  const c=S.pile.pop(),o=ownerOf(c);S.drawn.push(c);if(o)o.dead.push(c);
+  S.offers=S.offers.filter(x=>x.card!==c);
+  S.last={card:c,owner:o&&o.id,n:++S.n};
+  log(`Esce ${CARTE.deck(S.deck)[c].n}: la perde ${o?o.name:'il banco'}`);SFX.flip();setTimeout(SFX.dead,450);
+  if(!S.pile.length){log('Mazzo finito: si scoprono i premi');}
+}
+function reveal(){
+  const pr=S.prizes[S.rev];if(!pr)return;const o=ownerOf(pr.card);pr.open=true;pr.win=o?o.id:null;if(o)o.money+=pr.amt;S.rev++;
+  S.last={prize:S.rev-1,n:++S.n};
+  const last=S.rev===S.prizes.length;
+  log(`${last?'Premio principale':'Premio'} di ${fiches(pr.amt)}: ${CARTE.deck(S.deck)[pr.card].n}, vince ${o?o.name:'nessuno'}`);
+  flash(o?o.name:'Nessuno',`${last?'vince il premio principale':'vince'}: ${fiches(pr.amt)}`);last?SFX.fanfare():SFX.chime();
+}
+function actLabel(){
+  switch(S.ph){
+    case 'deal':return S.queue.length?"Apri l'incanto":'Scopri i premi';
+    case 'incanto':return S.auc?null:S.queue.length?`Prossima carta all'incanto (${S.qTot-S.queue.length+1} di ${S.qTot})`:'Scopri i premi';
+    case 'premi':return 'Inizia le estrazioni';
+    case 'estrazioni':return S.auc?null:S.pile.length?'Estrai una carta':'Scopri i premi';
+    case 'finale':return S.rev<S.prizes.length?(S.rev===S.prizes.length-1?'Scopri il premio principale':'Scopri il prossimo premio'):'Classifica finale';
+    case 'classifica':return 'Nuova partita';
+  }return null;
+}
+function next(){
+  switch(S.ph){
+    case 'deal':case 'incanto':if(S.auc)return;if(S.queue.length){S.ph='incanto';openAuc(S.queue.shift(),null,S.cfg.price)}else toPremi();break;
+    case 'premi':S.ph='estrazioni';log('Iniziano le estrazioni. La fiera resta aperta: si può vendere e comprare');flash('Iniziano le estrazioni','chi trova la sua carta la perde');break;
+    case 'estrazioni':if(S.auc)return;if(S.pile.length)draw();else{S.ph='finale';S.offers=[];flash('Si scoprono i premi','dal più piccolo al più grande')}break;
+    case 'finale':if(S.rev<S.prizes.length)reveal();else{S.ph='classifica';SFX.fanfare()}break;
+    case 'classifica':S.ph='lobby';S.auc=null;for(const p of S.players){p.cards=[];p.dead=[];p.money=S.cfg.start}show('lobby');break;
+  }
+  sync();
+}
+function hammer(){if(S.auc){closeAuc();sync()}}
+function act(a){if(a==='next')next();else if(a==='hammer')hammer()}
+
+// messaggi in arrivo dai telefoni
+function onHostMsg(from,m){
+  if(!S)return;
+  if(m.t==='gone'){for(const [pid,c] of Object.entries(conn))if(c===m.id){const p=P(pid);if(p){p.on=false;renderTV()}}return}
+  if(from==='server')return;
+  const pid=typeof m.pid==='string'&&/^[a-z0-9]{4,20}$/.test(m.pid)?m.pid:null;if(!pid)return;
+  if(m.t==='hello'){conn[pid]=from;const p=addPlayer(pid,m.name);if(!p){BUS&&BUS.send(from,{t:'full',ph:S.ph});return}p.on=true;sync();return}
+  const p=P(pid);if(!p)return;conn[pid]=from;p.on=true;
+  switch(m.t){
+    case 'act':if(pid===S.merc)act(m.a);break;
+    case 'bid':bid(pid,m.amt);break;
+    case 'sell':sell(p,m);break;
+    case 'reply':reply(p,m);break;
+    case 'withdraw':S.offers=S.offers.filter(o=>!(o.id===m.id&&o.from===pid));sync();break;
+  }
+}
+function sell(p,m){
+  const c=+m.card,price=Math.max(1,Math.min(999,Math.floor(+m.price||0)));
+  if(!marketOpen()||!p.cards.includes(c)||p.dead.includes(c)||(S.auc&&S.auc.card===c)||S.offers.some(o=>o.card===c))return;
+  if(m.to==='asta'){if(S.auc)return;openAuc(c,p.id,price)}
+  else{const t=P(m.to);if(!t||t.id===p.id)return;S.offers.push({id:rid(6),from:p.id,to:t.id,card:c,price,ends:Date.now()+45000});log(`${p.name} fa un'offerta a ${t.name}`)}
+  sync();
+}
+function reply(p,m){
+  const o=S.offers.find(x=>x.id===m.id&&x.to===p.id);if(!o)return;S.offers=S.offers.filter(x=>x!==o);
+  const s=P(o.from);
+  if(m.ok&&s&&s.cards.includes(o.card)&&!s.dead.includes(o.card)&&p.money>=o.price){
+    s.cards=s.cards.filter(c=>c!==o.card);p.cards.push(o.card);p.money-=o.price;s.money+=o.price;
+    log(`${s.name} ha venduto una carta a ${p.name}`);flash('Affare fatto',`${s.name} vende a ${p.name}`);SFX.gavel();
+  }else log(`${p.name} rifiuta l'offerta di ${s?s.name:'?'}`);
+  sync();
+}
+
+// vista personale per ogni telefono: solo le proprie carte
+function viewFor(p){
+  const a=S.auc,others=S.players.filter(q=>q.id!==p.id);
+  return{ph:S.ph,phase:PHASE[S.ph],deck:S.deck,
+    me:{id:p.id,name:p.name,money:p.money,merc:p.id===S.merc},
+    cards:p.cards.map(c=>({c,dead:p.dead.includes(c),lock:!!(a&&a.card===c)||S.offers.some(o=>o.card===c)})),
+    players:S.players.map(q=>({id:q.id,name:q.name,money:q.money,live:live(q).length,merc:q.id===S.merc})),
+    others:others.map(q=>({id:q.id,name:q.name})),
+    pot:S.pot,prizes:S.prizes.map(x=>({amt:x.amt,open:x.open,win:x.win?nm(x.win):null,card:x.open?x.card:null,mine:x.open&&x.win===p.id})),
+    auc:a?{card:a.card,seller:a.seller?nm(a.seller):null,mineSell:a.seller===p.id,best:a.best?{name:nm(a.best.id),amt:a.best.amt,me:a.best.id===p.id}:null,min:a.min,left:Math.max(0,Math.ceil((a.ends-Date.now())/1000))}:null,
+    inOffer:S.offers.filter(o=>o.to===p.id).map(o=>({id:o.id,from:nm(o.from),card:o.card,price:o.price})),
+    outOffer:S.offers.filter(o=>o.from===p.id).map(o=>({id:o.id,to:nm(o.to),card:o.card,price:o.price})),
+    act:p.id===S.merc?actLabel():null,market:marketOpen(),
+    last:S.log[0]||'',left:S.pile.length,tot:S.pileTot,rank:S.ph==='classifica'?[...S.players].sort((x,y)=>y.money-x.money).findIndex(q=>q.id===p.id)+1:0,
+    lastDraw:S.last&&S.last.card!=null?{c:S.last.card,mine:S.last.owner===p.id}:null};
+}
+let saveT=0;
+function sync(){
+  if(!S)return;
+  for(const p of S.players){const v=viewFor(p);if(DEMO){if(p.id==='me'&&demoPhone)demoPhone.view(v)}else if(BUS&&conn[p.id])BUS.send(conn[p.id],{t:'view',v})}
+  renderTV();
+  if(!DEMO&&Date.now()-saveT>1500){saveT=Date.now();ls.set('state',S)}
+}
+let lastSec=-1;
+setInterval(()=>{
+  if(!S)return;const now=Date.now();
+  if(S.auc){if(now>=S.auc.ends){closeAuc();sync()}else{const s=Math.ceil((S.auc.ends-now)/1000);if(s!==lastSec){lastSec=s;sync()}}}
+  const before=S.offers.length;S.offers=S.offers.filter(o=>o.ends>now);if(S.offers.length!==before)sync();
+  if(DEMO)bots();
+},250);
+
+// ===== schermate TV =====
+function show(id){document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('on',s.id===id));if(id==='lobby')renderLobby();if(id==='cover')renderCover()}
+function renderCover(){
+  document.querySelectorAll('[data-deck]').forEach(b=>b.classList.toggle('on',b.dataset.deck===deckType));
+  const sv=ls.get('state',null);$('bResume').hidden=!(sv&&sv.ph&&!['lobby','classifica'].includes(sv.ph));
+}
+document.querySelectorAll('[data-deck]').forEach(b=>b.onclick=()=>{deckType=b.dataset.deck;ls.set('deck',deckType);if(S)S.deck=deckType;renderCover();if($('lobby').classList.contains('on'))renderLobby()});
+
+const SETS=[['start','Fiches iniziali','quante ne ha ognuno all\'inizio'],['price','Prezzo di una carta','nella distribuzione e base d\'asta'],['per','Carte a testa','distribuite a prezzo fisso'],['extra',"Carte all'incanto",'vanno al miglior offerente'],['prizes','Premi','carte coperte che si dividono il piatto'],['secs',"Secondi d'asta",'il tempo riparte a ogni rilancio']];
+function renderLobby(){
+  if(!S)return;
+  $('miniDeck').innerHTML=(deckType==='natale'?[6,15,32,39]:[0,16,24,33]).map(c=>face(c,deckType)).join('');
+  const c=S.cfg;
+  $('sets').innerHTML=SETS.map(([k,l,h])=>`<div class="set"><b>${l}</b><div class="step"><button data-k="${k}" data-d="-1" aria-label="Meno">−</button><output>${c[k]}</output><button data-k="${k}" data-d="1" aria-label="Più">+</button></div><small>${k==='prizes'?'Divisione del piatto: '+SPLIT[c.prizes].map(x=>x+'%').join(' · '):h}</small></div>`).join('');
+  const n=S.players.length;$('plTitle').textContent=`Giocatori (${n} di 12)`;
+  $('plist').innerHTML=n?S.players.map((p,i)=>`<div class="pl"><i class="dot${p.on?'':' off'}"></i>${av(p,i)}<span class="nm">${esc(p.name)}</span><button class="ic${p.id===S.merc?' crown':''}" data-merc="${esc(p.id)}" aria-label="Fai mercante" title="Mercante">♛</button><button class="ic" data-del="${esc(p.id)}" aria-label="Togli" title="Togli">✕</button></div>`).join(''):`<div class="empty">Ancora nessuno. Inquadrate il QR con il telefono.</div>`;
+  $('bStart').disabled=n<2;
+  $('bStart').textContent=n<2?'Servono almeno 2 giocatori':'Si apre la fiera';
+}
+$('sets').onclick=e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k,[lo,hi,st]=LIM[k];S.cfg[k]=Math.max(lo,Math.min(hi,S.cfg[k]+st*+b.dataset.d));ls.set('cfg',S.cfg);renderLobby();sync()};
+$('plist').onclick=e=>{const m=e.target.closest('[data-merc]'),d=e.target.closest('[data-del]');if(m){S.merc=m.dataset.merc;sync();renderLobby()}if(d){S.players=S.players.filter(p=>p.id!==d.dataset.del);if(S.merc===d.dataset.del)S.merc=S.players[0]?.id||null;renderLobby();sync()}};
+$('bStart').onclick=()=>{startGame()};
+$('bBack').onclick=()=>{if(DEMO)endDemo();show('cover')};
+
+function drawQR(){
+  if(DEMO){$('qr').className='qr none';$('qr').innerHTML='<div><b>Partita di prova</b><br>Tu giochi dal telefono qui a lato, gli altri sono giocatori virtuali.</div>';$('qrUrl').textContent='';$('qrNote').textContent='Nella partita vera qui compare il QR: ognuno lo inquadra con il proprio telefono.';return}
+  if(LINKING){$('qr').className='qr none';$('qr').innerHTML='<div>Collegamento in corso…</div>';$('qrUrl').textContent='';$('qrNote').textContent='';return}
+  if(!BUS){$('qr').className='qr none';$('qr').innerHTML='<div>Da questa pagina i telefoni non si possono collegare. Apri il gioco dal suo link.</div>';$('qrUrl').textContent='';$('qrNote').innerHTML='Si può comunque fare una partita di prova. <button class="btn ghost" id="reLink" style="min-height:40px;margin-top:8px">Riprova il collegamento</button>';const rl=$('reLink');if(rl)rl.onclick=hostConnect;return}
+  if(BUS.mqtt){const url=BASE+'#tel-'+CODE+'-'+BUS.bi;$('qr').className='qr';try{const q=qrcode(0,'M');q.addData(url);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){$('qr').textContent=url}
+    $('qrUrl').textContent='Codice partita: '+CODE.toUpperCase();$('qrNote').textContent='Basta inquadrare il QR: funziona con il Wi‑Fi di casa o con la rete del telefono.';return}
+  const url=BASE+'#tel';$('qr').className='qr';
+  try{const q=qrcode(0,'M');q.addData(url);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){$('qr').textContent=url}
+  $('qrUrl').textContent=url;
+  $('qrNote').innerHTML='Telefoni sullo stesso Wi‑Fi di questo computer.'+(BUS.urls.length>1?` Se un telefono non si collega prova un altro indirizzo: <select id="ipSel">${BUS.urls.map(u=>`<option value="${esc(u.url)}"${u.url===BASE?' selected':''}>${esc(u.url)}</option>`).join('')}</select>`:'');
+  const sel=$('ipSel');if(sel)sel.onchange=()=>{BASE=sel.value;ls.set('base',BASE);drawQR()};
+}
+
+let shownN=0,flashN=0,flashT=null;
+function renderTV(){
+  if(!S)return;
+  if($('lobby').classList.contains('on')){renderLobby();return}
+  if(!$('game').classList.contains('on'))return;
+  const d=CARTE.deck(S.deck),a=S.auc,merc=P(S.merc);
+  $('gTop').innerHTML=`<h1>Mercante in Fiera</h1><span class="ph">${PHASE[S.ph]}</span><span class="sp"></span>`+
+    (S.ph==='estrazioni'||S.ph==='finale'?`<span class="cnt">Carte da estrarre <b>${S.pile.length}</b> di ${S.pileTot}</span>`:'')+
+    `<span class="cnt">Mercante <b>${esc(merc?merc.name:'')}</b></span>`;
+  // piatto e premi
+  let L=`<div class="pot"><small>Piatto</small><b>${S.pot}</b><em>${S.ph==='classifica'?'fiches distribuite':'fiches in palio'}</em></div>`;
+  if(S.prizes.length){L+=S.prizes.map((x,i)=>`<div class="prz${x.open?' won':''}">${x.open?face(x.card,S.deck):back(S.deck)}<div><b>${x.amt}</b><span>${x.open?(x.win?'vince '+esc(nm(x.win)):'nessun vincitore'):i===S.prizes.length-1?'premio principale':'premio '+(i+1)}</span></div></div>`).reverse().join('')}
+  else L+=`<p class="note" style="text-align:center">I premi si decidono dopo l'incanto: ${S.cfg.prizes} carte coperte si divideranno il piatto.</p>`;
+  $('gLeft').innerHTML=L;
+  // giocatori
+  const order=S.ph==='classifica'?[...S.players].sort((x,y)=>y.money-x.money):S.players;
+  $('gRight').innerHTML=order.map(p=>{const i=S.players.indexOf(p),lv=live(p).length;
+    return`<div class="tvp${a&&a.best&&a.best.id===p.id?' best':''}">${av(p,i)}<div><div class="nm">${p.id===S.merc?'♛ ':''}${esc(p.name)}</div><div class="sub"><i class="dot${p.on||DEMO?'':' off'}"></i><span class="pips">${p.cards.map(c=>`<i class="${p.dead.includes(c)?'x':''}"></i>`).join('')}</span>${lv} ${lv===1?'carta viva':'carte vive'}</div></div><div class="mo">${p.money}<small>fiches</small></div></div>`}).join('');
+  // palco
+  $('gStage').innerHTML=stage(d,a);
+  const nw=S.last?S.last.n:0;if(nw!==shownN){shownN=nw;const el=$('gStage').querySelector('.anim');if(el)el.classList.add(S.ph==='finale'?'pop':'flip')}
+  // registro e comandi
+  $('lg').innerHTML=S.log.slice(0,3).map(t=>`<span>${esc(t)}</span>`).join('');
+  const lab=actLabel();
+  $('gCtl').innerHTML=(a?`<button class="btn redb" id="tHam">Aggiudica</button>`:'')+(lab?`<button class="btn gold" id="tNext">${esc(lab)}</button>`:'');
+  if($('tHam'))$('tHam').onclick=hammer;if($('tNext'))$('tNext').onclick=next;
+  // annuncio
+  if(S.flash&&S.flash.n!==flashN){flashN=S.flash.n;const f=$('flash');f.querySelector('b').textContent=S.flash.t;f.querySelector('span').textContent=S.flash.s;f.classList.add('show');clearTimeout(flashT);flashT=setTimeout(()=>f.classList.remove('show'),2600)}
+}
+function stage(d,a){
+  if(a){const left=Math.max(0,Math.ceil((a.ends-Date.now())/1000)),p=Math.max(0,Math.min(1,(a.ends-Date.now())/(a.tot*1000)));
+    return`<div class="auc"><div class="big anim">${face(a.card,S.deck,'glow')}</div><div class="bid"><div class="st-k">${a.seller?esc(nm(a.seller))+' mette all\'asta':"All'incanto"}</div><div class="st-t" style="margin:.2em 0 .5em">${esc(d[a.card].n)}</div>${a.best?`<b>${a.best.amt}</b><span>offerta di ${esc(nm(a.best.id))}</span>`:`<b>${a.min}</b><span>base d'asta</span>`}<small>Rilanciate dal telefono. Il tempo riparte a ogni offerta.</small><div class="ring${left<=5?' hot':''}" style="--p:${p.toFixed(3)}"><i>${left}</i></div></div></div>`}
+  switch(S.ph){
+    case 'deal':return`<div class="row">${[0,1,2,3,4].map(i=>`<div class="card" style="width:min(9vw,20vh);transform:rotate(${(i-2)*7}deg)">${CARTE.back(S.deck)}</div>`).join('')}</div><div class="st-t">Carte distribuite</div><div class="st-s">${S.per} carte a testa a ${fiches(S.cfg.price)} l'una. Guardate il telefono: le vostre carte le vedete solo voi.${S.queue.length?` Poi ${S.queue.length} carte andranno all'incanto.`:''}</div>`;
+    case 'incanto':return`<div class="big">${back(S.deck)}</div><div class="st-t">${S.queue.length?`Prossima carta all'incanto`:'Incanto chiuso'}</div><div class="st-s">${S.queue.length?`Ne restano ${S.queue.length} di ${S.qTot}.`:'Il mercante scopre i premi.'}</div>`;
+    case 'premi':return`<div class="st-k">Montepremi</div><div class="row">${S.prizes.map((x,i)=>`<div class="pc"><div class="card anim" style="width:min(${i===S.prizes.length-1?12:9}vw,${i===S.prizes.length-1?28:22}vh)">${CARTE.back(S.deck)}</div><b>${x.amt}</b></div>`).join('')}</div><div class="st-s">Queste carte restano coperte fino alla fine. Chi tiene la carta uguale incassa il premio. Da adesso si può vendere e comprare.</div>`;
+    case 'estrazioni':{if(!S.last||S.last.card==null)return`<div class="big">${back(S.deck)}</div><div class="st-t">Pronti alla prima estrazione</div><div class="st-s">Chi ha la carta uguale a quella estratta la perde.</div>`;
+      const o=S.last.owner?P(S.last.owner):null;return`<div class="st-k">Estratta</div><div class="big anim">${face(S.last.card,S.deck,'glow')}</div><div class="st-t">${esc(d[S.last.card].n)}</div><div class="st-s">${o?`La perde <b style="color:var(--iv)">${esc(o.name)}</b>`:'Nessuno la aveva'}${S.pile.length?` · restano ${S.pile.length} carte`:' · mazzo finito'}</div>`}
+    case 'finale':return`<div class="st-k">${S.rev<S.prizes.length?'Si scoprono i premi':'Tutti i premi assegnati'}</div><div class="row">${S.prizes.map((x,i)=>`<div class="pc"><div class="card${x.open&&i===S.rev-1?' anim glow':''}" style="width:min(${i===S.prizes.length-1?13:10}vw,${i===S.prizes.length-1?30:24}vh)">${x.open?CARTE.face(x.card,S.deck):CARTE.back(S.deck)}</div><b>${x.amt}</b><span>${x.open?(x.win?esc(nm(x.win)):'nessuno'):'&nbsp;'}</span></div>`).join('')}</div>`;
+    case 'classifica':{const r=[...S.players].sort((x,y)=>y.money-x.money),top=[r[1],r[0],r[2]].filter(Boolean),h={0:'22vh',1:'15vh',2:'10vh'};
+      return`<div class="st-k">Classifica finale</div><div class="st-t">Vince ${esc(r[0].name)}</div><div class="podium">${top.map(p=>{const k=r.indexOf(p);return`<div>${av(p,S.players.indexOf(p))}<b>${esc(p.name)}</b><span>${p.money}</span><em style="height:${h[k]}">${k+1}</em></div>`}).join('')}</div>`}
+  }
+  return'';
+}
+addEventListener('keydown',e=>{
+  if(PH||!S||!$('game').classList.contains('on')||!$('rules').hidden||e.target.closest('input,select'))return;const k=e.key.toLowerCase();
+  if(k==='enter'){e.preventDefault();next()}else if(k==='a')hammer();else if(k==='f'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(x){}}
+});
+
+// ====================================================================
+// TELEFONO: le proprie carte, i rilanci, le vendite. Disegnato da una "vista" mandata dalla TV.
+// ====================================================================
+function Phone(root,send){
+  let V=null,sheet=null,sel={to:null,price:10};
+  root.innerHTML=`<div class="ph"><header><span class="av" data-r="av"></span><div class="pn" data-r="pn"></div><div class="pm"><b data-r="pm">–</b><small>fiches</small></div></header><div class="pst" data-r="st">In attesa della TV…</div><div data-r="mc"></div><div data-r="au"></div><div data-r="of"></div><div class="box"><h3>Le tue carte</h3><div class="hand" data-r="hd"></div><p class="hint" data-r="hn"></p></div><div class="box" data-r="pz"></div></div>`;
+  const r=k=>root.querySelector(`[data-r="${k}"]`);
+  const cardName=c=>CARTE.deck(V.deck)[c].n;
+  function view(v){V=v;draw()}
+  function draw(){
+    const v=V;if(!v)return;
+    r('av').textContent=(v.me.name||'?').charAt(0).toUpperCase();
+    r('pn').innerHTML=`${esc(v.me.name)}${v.me.merc?'<small>♛ Sei il mercante</small>':''}`;r('pm').textContent=v.me.money;
+    let st=v.phase,sub=v.last;
+    if(v.ph==='lobby'){st='Sei dentro! Aspettiamo che si apra la fiera';sub='Il mercante avvia la partita dalla TV'}
+    if(v.ph==='estrazioni'&&v.lastDraw)st=v.lastDraw.mine?'Hai perso '+cardName(v.lastDraw.c):'Estrazioni · restano '+v.left+' carte';
+    if(v.ph==='classifica')st=`Partita finita: sei ${v.rank}° con ${fiches(v.me.money)}`;
+    r('st').innerHTML=`${esc(st)}${sub?`<small>${esc(sub)}</small>`:''}`;
+    // comandi del mercante
+    r('mc').innerHTML=v.me.merc&&(v.act||v.auc)?`<div class="box mrc"><h3>Comandi del mercante</h3>${v.auc?`<button class="btn redb" data-a="hammer">Aggiudica ora</button>`:''}${v.act?`<button class="btn gold" data-a="next">${esc(v.act)}</button>`:''}</div>`:'';
+    // asta
+    const a=v.auc;
+    if(a){const need=a.best?a.best.amt+1:a.min,steps=[need,need+4,need+9];
+      const can=!a.mineSell&&!(a.best&&a.best.me);
+      r('au').innerHTML=`<div class="box"><h3>${a.seller?(a.mineSell?'La tua carta è all\'asta':esc(a.seller)+' vende all\'asta'):"All'incanto"}</h3><div class="au">${face(a.card,v.deck)}<div><div class="w">${esc(cardName(a.card))}</div><div class="t">${a.best?a.best.amt:a.min}</div><div class="w">${a.best?(a.best.me?'<b>La tua offerta è la più alta</b>':'offerta di <b>'+esc(a.best.name)+'</b>'):'base d\'asta'}</div><div class="tm">${a.left} secondi</div></div></div>${can?`<div class="bids">${steps.map((x,i)=>`<button class="btn ${i?'ghost':'gold'}" data-bid="${x}" ${x>v.me.money?'disabled':''}>Offri ${x}</button>`).join('')}</div>`:''}</div>`}
+    else r('au').innerHTML='';
+    // offerte
+    let of='';
+    for(const o of v.inOffer)of+=`<div class="box offer"><h3>${esc(o.from)} ti offre una carta</h3><div class="au">${face(o.card,v.deck)}<div><div class="w">${esc(cardName(o.card))}</div><div class="t">${o.price}</div><div class="w">fiches</div></div></div><div class="two"><button class="btn ghost" data-rep="${esc(o.id)}" data-ok="0">Rifiuta</button><button class="btn gold" data-rep="${esc(o.id)}" data-ok="1" ${o.price>v.me.money?'disabled':''}>Compra</button></div></div>`;
+    for(const o of v.outOffer)of+=`<div class="box"><p class="small" style="margin:0">Offerta a <b>${esc(o.to)}</b>: ${esc(cardName(o.card))} per ${fiches(o.price)}. In attesa di risposta…</p><button class="btn ghost" data-wd="${esc(o.id)}">Ritira l'offerta</button></div>`;
+    r('of').innerHTML=of;
+    // mano
+    r('hd').innerHTML=v.cards.length?v.cards.map(x=>`<button data-c="${x.c}" ${x.dead||!v.market||x.lock?'tabindex="-1"':''} aria-label="${esc(cardName(x.c))}">${face(x.c,v.deck,x.dead?'dead':'')}${x.lock&&!x.dead?'<span class="tag">in vendita</span>':''}</button>`).join(''):'<p class="hint" style="grid-column:1/-1;margin:0">Nessuna carta per ora.</p>';
+    const lv=v.cards.filter(x=>!x.dead).length;
+    r('hn').textContent=v.market?(lv?'Tocca una carta viva per venderla o metterla all\'asta.':'Non hai più carte vive: puoi ancora comprare.'):v.ph==='lobby'?'':v.ph==='finale'||v.ph==='classifica'?'':'Il mercato si apre quando i premi sono sul banco.';
+    // premi
+    r('pz').innerHTML=`<h3>Piatto: ${v.pot} fiches</h3>`+(v.prizes.length?`<p class="small" style="margin:0">${v.prizes.slice().reverse().map(x=>x.open?`${x.amt} → ${x.win?esc(x.win):'nessuno'}${x.mine?' (tu!)':''}`:`${x.amt} coperto`).join(' · ')}</p>`:`<p class="small" style="margin:0">I premi si scoprono dopo l'incanto.</p>`);
+    if(sheet)drawSheet();
+  }
+  root.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b||!V)return;
+    if(b.dataset.a){send({t:'act',a:b.dataset.a});return}
+    if(b.dataset.bid){send({t:'bid',amt:+b.dataset.bid});try{navigator.vibrate&&navigator.vibrate(40)}catch(x){}return}
+    if(b.dataset.rep){send({t:'reply',id:b.dataset.rep,ok:b.dataset.ok==='1'});return}
+    if(b.dataset.wd){send({t:'withdraw',id:b.dataset.wd});return}
+    if(b.dataset.c!=null){const x=V.cards.find(y=>y.c===+b.dataset.c);if(x&&!x.dead&&!x.lock&&V.market)openSheet(x.c)}
+  });
+  function openSheet(c){sheet={c};sel={to:null,price:sel.price||10};const el=document.createElement('div');el.className='sheet';el.innerHTML='<div></div>';document.body.appendChild(el);sheet.el=el;
+    el.addEventListener('click',e=>{if(e.target===el){closeSheet();return}const b=e.target.closest('button');if(!b)return;
+      if(b.dataset.close)closeSheet();
+      else if(b.dataset.to){sel.to=b.dataset.to;drawSheet()}
+      else if(b.dataset.pd){sel.price=Math.max(1,Math.min(999,sel.price+ +b.dataset.pd));drawSheet()}
+      else if(b.dataset.go==='p'&&sel.to){send({t:'sell',card:sheet.c,to:sel.to,price:sel.price});closeSheet()}
+      else if(b.dataset.go==='a'){send({t:'sell',card:sheet.c,to:'asta',price:sel.price});closeSheet()}});
+    drawSheet()}
+  function closeSheet(){if(sheet&&sheet.el)sheet.el.remove();sheet=null}
+  function drawSheet(){const v=V,c=sheet.c,x=v.cards.find(y=>y.c===c);if(!x||x.dead||!v.market){closeSheet();return}
+    sheet.el.firstChild.innerHTML=`<div class="top">${face(c,v.deck)}<div><h3>${esc(cardName(c))}</h3><p class="small" style="margin:.3em 0 0">Decidi tu il prezzo. Vale lo stesso per l'offerta diretta e per la base d'asta.</p></div><button class="x" data-close="1" aria-label="Chiudi">✕</button></div>
+    <div class="set" style="border:0"><b>Prezzo</b><div class="step"><button data-pd="-5">−5</button><button data-pd="-1">−</button><output>${sel.price}</output><button data-pd="1">+</button><button data-pd="5">+5</button></div></div>
+    <h3 style="font-size:17px">Vendi a un giocatore</h3><div class="chips">${v.others.map(o=>`<button data-to="${esc(o.id)}" class="${sel.to===o.id?'on':''}">${esc(o.name)}</button>`).join('')}</div>
+    <button class="btn gold" data-go="p" ${sel.to?'':'disabled'}>Proponi a ${sel.to?esc((v.others.find(o=>o.id===sel.to)||{}).name):'…'} per ${sel.price}</button>
+    <h3 style="font-size:17px;margin-top:6px">Oppure mettila all'asta</h3><button class="btn ghost" data-go="a" ${v.auc?'disabled':''}>${v.auc?'C\'è già un\'asta in corso':'Asta con base '+sel.price}</button>`}
+  return{view};
+}
+
+// telefono vero (pagina aperta dal QR)
+async function phoneMain(){
+  document.body.classList.remove('tv');show('phone');
+  const root=$('phone');let pid=ls.get('pid',null);if(!pid||!/^[a-z0-9]{8}$/.test(pid)){pid=rid(8);ls.set('pid',pid)}
+  let name=ls.get('name','');
+  const ask=()=>{root.innerHTML=`<form class="join" id="jf"><h1>Mercante in Fiera</h1><p class="note">Scrivi il nome che vedranno gli altri sulla TV.</p><input id="jn" maxlength="18" autocomplete="nickname" placeholder="Il tuo nome" value="${esc(name)}" required><button class="btn gold">Entra in fiera</button></form>`;
+    $('jf').onsubmit=e=>{e.preventDefault();const v=$('jn').value.trim();if(!v)return;name=v;ls.set('name',v);go()};$('jn').focus()};
+  let ui=null,bus=null;
+  const hello=()=>bus&&bus.send('host',{t:'hello',pid,name});
+  async function go(){
+    const box=document.createElement('div');root.innerHTML='';root.appendChild(box);
+    ui=Phone(box,m=>bus&&bus.send('host',Object.assign({pid},m)));
+    const hm=location.hash.match(/^#tel-([a-z0-9]{5})-(\d)$/);
+    const onm=(from,m)=>{
+      if(m.t==='host')hello();
+      else if(m.t==='view')ui.view(m.v);
+      else if(m.t==='full'){root.innerHTML=`<div class="join"><h1>Partita in corso</h1><p class="note">La fiera è già aperta. Aspetta la prossima partita e inquadra di nuovo il QR.</p><button class="btn ghost" onclick="location.reload()">Riprova</button></div>`}
+    };
+    if(hm){for(let k=0;k<3&&!bus;k++)bus=await mqttBus('phone',hm[1],+hm[2],onm)}else bus=await localBus('phone',onm);
+    if(!bus){root.innerHTML=`<div class="join"><h1>Niente collegamento</h1><p class="note">Controlla la connessione del telefono e inquadra di nuovo il QR sulla TV.</p><button class="btn gold" onclick="location.reload()">Riprova</button></div>`;return}
+    bus.onopen=hello;hello();
+  }
+  name?go():ask();
+}
+
+// ====================================================================
+// PARTITA DI PROVA: tu giochi dal telefono a lato, gli altri sono giocatori virtuali
+// ====================================================================
+const BOTN=['Anna','Marco','Giulia','Luca','Sara','Paolo'];
+const bot={};
+function startDemo(){
+  DEMO=true;S=fresh();S.deck=deckType;
+  addPlayer('me','Tu');BOTN.forEach((n,i)=>{addPlayer('bot'+i+'xx',n);bot['bot'+i+'xx']={thr:12+Math.random()*16|0,t:0}});
+  S.merc='me';
+  document.body.classList.add('demo');$('demo').hidden=false;$('demoBtn').hidden=true;
+  demoPhone=Phone($('demoIn'),m=>setTimeout(()=>onHostMsg('me-conn',Object.assign({pid:'me'},m)),60));
+  show('lobby');drawQR();sync();
+}
+function endDemo(){DEMO=false;document.body.classList.remove('demo');$('demo').hidden=true;$('demoBtn').hidden=true;$('demoIn').innerHTML='';demoPhone=null;S=fresh();}
+$('demoHide').onclick=()=>{$('demo').hidden=true;$('demoBtn').hidden=false;document.body.classList.remove('demo')};
+$('demoBtn').onclick=()=>{$('demo').hidden=false;$('demoBtn').hidden=true;document.body.classList.add('demo')};
+function bots(){
+  const now=Date.now(),ids=Object.keys(bot);
+  const a=S.auc;
+  if(a){for(const id of shuffle(ids.slice())){const p=P(id);if(!p||id===a.seller||(a.best&&a.best.id===id))continue;
+      a.vals[id]=a.vals[id]||Math.round(a.min*(1.1+Math.random()*1.6)+Math.random()*8);
+      const need=a.best?a.best.amt+1:a.min,amt=need+(Math.random()<.3?4:0);
+      if(now>(bot[id].t||0)&&Math.random()<.07&&amt<=Math.min(a.vals[id],p.money-5)){bot[id].t=now+1200;bid(id,amt);break}}}
+  for(const o of S.offers.slice())if(bot[o.to]&&now-(o.ends-45000)>1800){const p=P(o.to);onHostMsg('b',{pid:o.to,t:'reply',id:o.id,ok:o.price<=bot[o.to].thr&&p.money>=o.price+5})}
+  if(S.ph==='estrazioni'&&!a){
+    if(Math.random()<.006){const id=ids[Math.random()*ids.length|0],p=P(id),l=live(p);if(l.length>1)onHostMsg('b',{pid:id,t:'sell',card:l[0],to:'asta',price:6+(Math.random()*8|0)})}
+    if(Math.random()<.008&&!S.offers.some(o=>o.to==='me')){const id=ids[Math.random()*ids.length|0],p=P(id),l=live(p);if(l.length)onHostMsg('b',{pid:id,t:'sell',card:l[l.length-1],to:'me',price:8+(Math.random()*12|0)})}
+  }
+}
+
+// ===== avvio =====
+async function hostConnect(){
+  if(LINKING)return;
+  let b=await localBus('host',(f,m)=>onHostMsg(f,m));
+  if(b){BUS=b;const pref=ls.get('base',null);BASE=(b.urls.find(u=>u.url===pref)||{}).url||b.base;b.send('*',{t:'host'});drawQR();return}
+  if(!/^https?:$/.test(location.protocol)||/claude|anthropic/.test(location.hostname)){drawQR();return}
+  LINKING=true;drawQR();
+  for(let i=0;i<BROKERS.length&&!b;i++)b=await mqttBus('host',CODE,i,(f,m)=>onHostMsg(f,m));
+  LINKING=false;BUS=b;
+  if(b){BASE=location.origin+location.pathname+location.search;b.onopen=()=>b.send('*',{t:'host'});b.send('*',{t:'host'})}
+  drawQR();
+}
+const RULES=[
+  {k:'La fiera',ill:[[0]],t:'Benvenuti alla fiera',p:["Il Mercante in Fiera è il gioco delle feste: si comprano carte, si vendono, si rilancia e si spera.","Ognuno gioca dal proprio telefono, dove vede solo le sue carte. Sulla TV si vedono le aste, le estrazioni e il montepremi.","<b>Vince chi chiude la partita con più fiches.</b>"]},
+  {k:'Il mercante',ill:[[1]],t:'Il mercante',p:["Prima di iniziare si sceglie il mercante, toccando la corona accanto al suo nome.","Dal suo telefono <b>fa avanzare la partita</b>: apre l'incanto, batte le aste, gira le carte, scopre i premi.","Intanto gioca come tutti gli altri: compra, vende e rilancia."]},
+  {k:'Distribuzione',ill:[['b'],['b'],['b']],t:'Si distribuiscono le carte',p:["All'apertura della fiera ognuno riceve qualche carta a prezzo fisso, pagata con le sue fiches.","<b>Tutte le fiches spese finiscono nel piatto</b>: è il montepremi della partita.","Le carte arrivano sul telefono. Gli altri sanno quante ne avete, non quali."]},
+  {k:"L'incanto",ill:[[2]],t:"L'incanto",p:["Alcune carte vanno all'asta, una alla volta. Si rilancia dal telefono con i tasti Offri.","<b>Il tempo riparte a ogni rilancio.</b> Il mercante può aggiudicare quando vuole.","Anche queste fiches vanno nel piatto. Se nessuno offre, la carta torna nel banco."]},
+  {k:'I premi',ill:[['b'],['b'],['b']],t:'I premi coperti',p:["Dal secondo mazzo il mercante mette sul banco alcune carte coperte: sono i premi.","Il piatto si divide tra loro: il premio più grande è l'ultimo a essere scoperto.","<b>Chi alla fine avrà ancora la carta uguale a un premio, lo incassa.</b>"]},
+  {k:'Estrazioni',ill:[['o']],t:'Le estrazioni',p:["Il mercante gira le carte rimaste, una alla volta. <b>Chi ha la carta uguale la perde.</b>","Tra un'estrazione e l'altra la fiera è aperta: toccando una propria carta la si può vendere a un giocatore a scelta, al prezzo che si decide, oppure metterla all'asta.","Chi riceve un'offerta può comprare o rifiutare. Sulla TV si vede solo che c'è stato un affare."]},
+  {k:'Il finale',ill:[[37]],t:'Il gran finale',p:["Finito il mazzo, si scoprono i premi dal più piccolo al più grande.","Chi ha in mano le carte premiate incassa le fiches. Poi la classifica e, se volete, la rivincita.","<b>Consiglio da mercante:</b> a volte conviene vendere una carta prima che esca, a volte conviene tenerla fino all'ultimo."]},
+];
+let rI=0;
+function drawRules(){
+  const r=RULES[rI],d=deckType;
+  $('rtabs').innerHTML=RULES.map((x,i)=>`<button class="${i===rI?'on':''}" data-r="${i}">${i+1}. ${esc(x.k)}</button>`).join('');
+  const ill=r.ill.map(([c])=>c==='b'?back(d):c==='o'?face(26,d):face(c,d)).join('');
+  $('rbody').innerHTML=`<div class="ill n${r.ill.length}">${ill}</div><div><small>Regola ${rI+1} di ${RULES.length}</small><h2 id="rT">${esc(r.t)}</h2>${r.p.map(x=>`<p>${x}</p>`).join('')}</div>`;
+  $('rPos').textContent=`${rI+1} / ${RULES.length}`;$('rPrev').disabled=rI===0;$('rNext').textContent=rI===RULES.length-1?'Si gioca!':'Avanti';
+}
+function openRules(){rI=0;drawRules();$('rules').hidden=false;$('rNext').focus()}
+const closeRules=()=>{$('rules').hidden=true};
+$('hc').outerHTML=[[0,0,0],[1,0,90],[1,1,180],[0,1,270]].map(([x,y,r])=>`<svg class="hc" viewBox="0 0 20 20" style="${x?'right':'left'}:6px;${y?'bottom':'top'}:6px">${CARTE.holly(8,8,r)}</svg>`).join('');
+$('bRules').onclick=openRules;$('bRules2').onclick=openRules;$('rulesX').onclick=closeRules;
+$('rules').onclick=e=>{if(e.target===$('rules'))closeRules()};
+$('rtabs').onclick=e=>{const b=e.target.closest('[data-r]');if(b){rI=+b.dataset.r;drawRules()}};
+$('rPrev').onclick=()=>{if(rI>0){rI--;drawRules()}};$('rNext').onclick=()=>{if(rI<RULES.length-1){rI++;drawRules()}else closeRules()};
+addEventListener('keydown',e=>{if($('rules').hidden)return;if(e.key==='Escape')closeRules();else if(e.key==='ArrowRight')$('rNext').click();else if(e.key==='ArrowLeft')$('rPrev').click()});
+$('bDemo').onclick=()=>{startDemo()};
+$('bNew').onclick=()=>{if(DEMO)endDemo();const keep=S&&S.ph==='lobby'?S.players:[];S=fresh();S.players=keep;ls.del('state');show('lobby');drawQR();sync()};
+$('bResume').onclick=()=>{const sv=ls.get('state',null);if(!sv)return;S=sv;deckType=S.deck;S.players.forEach(p=>p.on=false);if(S.auc)S.auc.ends=Date.now()+S.auc.tot*1000;show('game');sync()};
+
+if(PH)phoneMain();
+else{
+  S=fresh();renderCover();
+  hostConnect();
+}
+}
+</script>
+</body>
+</html>
