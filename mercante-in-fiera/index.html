@@ -552,13 +552,21 @@ body.tv main{position:relative;z-index:2}
 .podium div{animation:dropIn .7s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(.4s + (2 - var(--k))*.35s)}
 .podium em{transform-origin:bottom;animation:grow .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.4s + (2 - var(--k))*.35s)}
 @keyframes grow{from{transform:scaleY(0)}to{transform:none}}
-#gStage.still>*,#gStage.still .dealrow .card,#gStage.still .pc.drop,#gStage.still .podium div,#gStage.still .podium em,#gStage.still .st-t.win,#gStage.still .lot .lc{animation:none}
+#gStage.still>*,#gStage.still .dealrow .card,#gStage.still .pc.drop,#gStage.still .podium div,#gStage.still .podium em,#gStage.still .st-t.win,#gStage.still .lot .lc{animation:none}#gStage.still .lotbox.shk{animation-name:boxShake}
 .podium span small{display:block;font:600 clamp(12px,.9vw,17px) var(--sans);color:var(--iv)}
 .flash.show{animation:flashIn .55s cubic-bezier(.3,1.6,.5,1)}
 @keyframes flashIn{from{transform:translate(-50%,-30px) scale(.7)}to{transform:translate(-50%,0) scale(1)}}
 .tvp{transition:box-shadow .3s,border-color .3s}
 #gTop .mcn .crn{color:var(--gold2)}
 .tvp .nm .crn{width:1em;height:.8em}
+.lotbox{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:2/3;cursor:pointer}
+.lotbox .lc{grid-area:1/1;width:80%;transform:translate(calc((var(--i) - 1)*9%),calc((var(--i) - 1)*-3%)) rotate(var(--r))}
+.lotbox .lc .card{width:100%!important;max-width:none}
+.lotbox .qm{position:absolute;z-index:2;display:grid;place-items:center;width:42%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d93a2a,#7e1408);color:#ffe9b0;font:800 clamp(30px,5vw,90px)/1 var(--serif);box-shadow:0 0 0 4px #e8c477,0 10px 30px rgba(0,0,0,.5);animation:qmPulse 1.6s ease-in-out infinite}
+@keyframes qmPulse{50%{transform:scale(1.08)}}
+.lotbox.shk{animation:boxShake calc(var(--k)*.34s) linear}
+@keyframes boxShake{0%,100%{transform:none}10%{transform:rotate(-7deg) translateX(-4%)}20%{transform:rotate(6deg) translateX(4%)}30%{transform:rotate(-6deg)}40%{transform:rotate(7deg)}50%{transform:rotate(-5deg)}60%{transform:rotate(6deg)}70%{transform:rotate(-6deg)}80%{transform:rotate(5deg)}90%{transform:rotate(-3deg)}}
+.ph .au .lotbox{width:84px}.ph .au .lotbox .qm{font-size:26px}
 .lot{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:2/3}
 .lot .lc{grid-area:1/1;width:60%;transform:translateX(calc((var(--i) - (var(--n) - 1)/2)*30%)) rotate(var(--r));animation:lotIn .55s cubic-bezier(.2,.8,.2,1) calc(var(--i)*.12s) both}
 .lot .lc .card{width:100%!important;max-width:none}
@@ -675,6 +683,7 @@ function noise(d,v=.15,when=0,f=1200,q=.8,sweep=0){try{AC=AC||new (window.AudioC
   const src=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain();src.buffer=b;fl.type='bandpass';fl.frequency.setValueAtTime(f,t);if(sweep)fl.frequency.exponentialRampToValueAtTime(sweep,t+d);fl.Q.value=q;
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+Math.min(.04,d/3));g.gain.exponentialRampToValueAtTime(.0001,t+d);src.connect(fl).connect(g).connect(AC.destination);src.start(t);src.stop(t+d)}catch(e){}}
 const SFX={
+  box(n){for(let i=0;i<n;i++){const t=i*.34;noise(.16,.22,t,2600,.9,900);noise(.1,.12,t+.07,1400,.8);tone(140,.08,'triangle',.12,t+.12,90)}noise(.25,.16,n*.34+.05,300,.8)},
   whoosh(w=0){noise(.35,.22,w,500,.7,3200)},
   coin(w=0){tone(2093,.12,'square',.035,w);tone(2637,.18,'sine',.06,w+.03)},
   thud(w=0){tone(110,.25,'sine',.35,w,55);noise(.12,.12,w,300)},
@@ -758,7 +767,7 @@ const GROUPS=[['Le fiches',[['start','Fiches iniziali','uguali per tutti'],['pri
   ['Le carte',[['per','Carte iniziali','a testa, a prezzo fisso'],['extra',"Carte all'incanto",'al miglior offerente']]],
   ['Premi e tempo',[['prizes','Carte premio','si dividono il piatto'],['secs',"Secondi d'asta",'ripartono a ogni rilancio']]]];
 const SPECIAL=[
-  ['lots','forziere','Lotti a sorpresa',"Ogni tanto all'incanto esce una carta coperta o un lotto di 2–5 carte, anche coperto."],
+  ['lots','forziere','Lotti a sorpresa',"Ogni tanto all'incanto esce una carta coperta o una scatola a sorpresa: quante carte ci sono? Si capisce solo dal suono."],
   ['blind','volpe',"Asta al buio","All'incanto le carte restano coperte: si compra a scatola chiusa."],
   ['secret','civetta','Saldi segreti',"Nelle ultime 5 estrazioni le fiches degli altri spariscono."],
   ['tax','botte','Tassa del mercato',"Il 10% di ogni vendita tra giocatori va al premio principale."],
@@ -817,16 +826,20 @@ function startGame(){
 }
 function openAuc(card,seller,min,o={}){S.auc={card,seller,min:Math.max(1,min|0),best:null,ends:Date.now()+S.cfg.secs*1000,tot:S.cfg.secs,vals:{},blind:!seller&&(S.cfg.blind||!!o.cov),lot:o.lot||null};
   const L=S.auc.lot;
-  log(seller?`${nm(seller)} mette all'asta una carta (base ${min})`:L?`All'incanto un lotto di ${L.length} carte${S.auc.blind?' coperte':''}`:S.auc.blind?`All'incanto una carta coperta`:`All'incanto: ${cname(card)}`);
-  if(L)flash(`Lotto da ${L.length} carte!`,S.auc.blind?'a scatola chiusa':'si compra tutto insieme');else if(o.cov&&!S.cfg.blind)flash('Carta coperta!','si compra a scatola chiusa');
+  log(seller?`${nm(seller)} mette all'asta una carta (base ${min})`:L?`All'incanto un lotto a sorpresa: quante carte ci sono dentro?`:S.auc.blind?`All'incanto una carta coperta`:`All'incanto: ${cname(card)}`);
+  if(L){flash('Lotto a sorpresa!','ascoltate la scatola: quante carte ci sono?');setTimeout(()=>shakeLot(),900)}else if(o.cov&&!S.cfg.blind)flash('Carta coperta!','si compra a scatola chiusa');
   SFX.flip()}
 // prossima carta dell'incanto: a volte coperta, a volte un lotto di 2-5 carte
 function nextIncanto(){const pr=S.cfg.price,card=S.queue.shift();let o={};
   if(S.cfg.lots&&S.auctionN>0){const r=Math.random();
-    if(r<.18&&S.queue.length>=1){const k=2+Math.floor(Math.random()*Math.min(4,S.queue.length));o.lot=[card,...S.queue.splice(0,k-1)];o.cov=Math.random()<.5}
+    if(r<.18&&S.queue.length>=1){const k=2+Math.floor(Math.random()*Math.min(4,S.queue.length));o.lot=[card,...S.queue.splice(0,k-1)];o.cov=true}
     else if(r<.36)o.cov=true}
   S.auctionN=(S.auctionN||0)+1;
-  openAuc(card,null,o.lot?Math.round(pr*o.lot.length*.7):pr,o)}
+  openAuc(card,null,o.lot?Math.round(pr*1.5):pr,o)}
+// scuote la scatola del lotto: un fruscio di carte per ogni carta dentro
+let shakeAt=0;
+function shakeLot(){const a=S&&S.auc;if(!a||!a.lot||Date.now()-shakeAt<1500)return;shakeAt=Date.now();const n=a.lot.length;
+  SFX.box(n);S.shake=Date.now();sync()}
 function addTax(t){if(!t)return;S.pot+=t;S.taxTot+=t;const m=S.prizes[S.prizes.length-1];if(m&&!m.open)m.amt+=t}
 function payout(seller,amt){const t=S.cfg.tax?Math.ceil(amt*TAXP/100):0;seller.money+=amt-t;addTax(t);return t}
 function closeAuc(){
@@ -835,8 +848,8 @@ function closeAuc(){
     let t=0;if(s){s.cards=s.cards.filter(c=>c!==a.card);t=payout(s,a.best.amt)}else S.pot+=a.best.amt;
     b.cards.push(...(a.lot||[a.card]));
     FX.after(()=>FX.coins(tvp(b.id),s?tvp(s.id):$('pot'),8));if(!s)potBump=true;
-    if(a.blind&&!a.seller)log(`Era ${(a.lot||[a.card]).map(cname).join(', ')}`);
-    log(`${b.name} si aggiudica ${a.lot?`il lotto di ${a.lot.length} carte`:a.blind?'la carta coperta':cname(a.card)} per ${fiches(a.best.amt)}${t?` (tassa ${t} al premio principale)`:''}`);flash('Aggiudicata!',`a ${b.name} per ${fiches(a.best.amt)}`);SFX.gavel();
+    if(a.blind&&!a.seller)log(a.lot?`Nella scatola c'erano ${a.lot.length} carte: ${a.lot.map(cname).join(', ')}`:`Era ${cname(a.card)}`);
+    log(`${b.name} si aggiudica ${a.lot?`il lotto a sorpresa (${a.lot.length} carte)`:a.blind?'la carta coperta':cname(a.card)} per ${fiches(a.best.amt)}${t?` (tassa ${t} al premio principale)`:''}`);flash('Aggiudicata!',`a ${b.name} per ${fiches(a.best.amt)}`);SFX.gavel();
   }else{log(a.seller?`Nessuna offerta: la carta resta a ${nm(a.seller)}`:a.lot?'Nessuna offerta: il lotto esce dal gioco':'Nessuna offerta: la carta esce dal gioco');flash('Nessuna offerta',a.seller?`la carta resta a ${nm(a.seller)}`:a.lot?'il lotto esce dal gioco':'la carta esce dal gioco');SFX.dead()}
   if(S.ph==='incanto'&&!S.queue.length)log('Incanto finito: il mercante mette sul banco i premi');
 }
@@ -916,7 +929,7 @@ function onHostMsg(from,m){
   if(m.t==='hello'){conn[pid]=from;const p=addPlayer(pid,m.name,m.av);if(!p){BUS&&BUS.send(from,{t:'full',ph:S.ph});return}p.on=true;sync();return}
   const p=P(pid);if(!p)return;conn[pid]=from;p.on=true;
   switch(m.t){
-    case 'act':if(pid===S.merc)act(m.a);break;
+    case 'act':if(pid===S.merc){if(m.a==='shake')shakeLot();else act(m.a)}break;
     case 'bid':bid(pid,m.amt);break;
     case 'sell':sell(p,m);break;
     case 'reply':reply(p,m);break;
@@ -949,7 +962,7 @@ function viewFor(p){
     cards:p.cards.map(c=>({c,dead:p.dead.includes(c),lock:!!(a&&a.card===c)||S.offers.some(o=>o.card===c)})),
     others:others.map(q=>({id:q.id,name:q.name,av:q.av})),
     pot:S.pot,prizes:S.prizes.map(x=>({amt:x.amt,open:x.open,win:x.win?nm(x.win):null,card:x.open?x.card:null,mine:x.open&&x.win===p.id})),
-    auc:a?{card:a.blind?null:a.card,lot:a.lot?a.lot.length:0,lotCards:a.lot&&!a.blind?a.lot:null,seller:a.seller?nm(a.seller):null,mineSell:a.seller===p.id,best:a.best?{name:nm(a.best.id),amt:a.best.amt,me:a.best.id===p.id}:null,min:a.min,left:Math.max(0,Math.ceil((a.ends-Date.now())/1000))}:null,
+    auc:a?{card:a.blind?null:a.card,lot:!!a.lot,shake:a.lot?S.shake||0:0,vib:a.lot&&S.shake&&Date.now()-S.shake<3000?[].concat(...a.lot.map(()=>[120,220])):null,seller:a.seller?nm(a.seller):null,mineSell:a.seller===p.id,best:a.best?{name:nm(a.best.id),amt:a.best.amt,me:a.best.id===p.id}:null,min:a.min,left:Math.max(0,Math.ceil((a.ends-Date.now())/1000))}:null,
     inOffer:S.offers.filter(o=>o.to===p.id).map(o=>({id:o.id,from:nm(o.from),card:o.card,price:o.price})),
     outOffer:S.offers.filter(o=>o.from===p.id).map(o=>({id:o.id,to:nm(o.to),card:o.card,price:o.price})),
     fv:fv(S.cfg),start:S.cfg.start,act:p.id===S.merc?actLabel():null,market:marketOpen(),drum:!!S.drum,
@@ -1013,7 +1026,7 @@ const GS=[
   {k:'Lo scopo',t:'Vince chi ha più fiches',p:"Compra carte, vendile al momento giusto, tienile fino alla fine. <b class='r'>Chi chiude con più fiches vince.</b>",a:'scopo'},
   {k:'I ruoli',t:'Tre schermi, un banco',p:"La TV è il banco della fiera. <b class='r'>Le tue carte le vedi solo tu</b>, sul telefono.",a:'ruoli'},
   {k:'Distribuzione',t:'Si comprano le carte',p:"Due carte a testa, a prezzo fisso. <b class='r'>Le fiches spese vanno nel piatto.</b>",a:'deal'},
-  {k:'Incanto',t:"Si va all'asta",p:"Tante carte all'asta: si rilancia dal telefono. Ogni tanto esce una carta coperta o un lotto a sorpresa. <b class='r'>Il mercante batte Aggiudica quando vuole.</b>",a:'asta'},
+  {k:'Incanto',t:"Si va all'asta",p:"Tante carte all'asta: si rilancia dal telefono. Ogni tanto esce una carta coperta o una scatola a sorpresa: le carte si contano a orecchio. <b class='r'>Il mercante batte Aggiudica quando vuole.</b>",a:'asta'},
   {k:'Premi',t:'I premi coperti',p:"Cinque carte coperte si dividono il piatto, dal premio più piccolo al più grande. <b class='r'>Il più ricco si scopre per ultimo.</b>",a:'premi'},
   {k:'Estrazioni',t:'Chi la trova, la perde',p:"Il mercante gira le carte: <b class='r'>se esce la tua, la perdi.</b> Prima puoi venderla a chi vuoi.",a:'estr'},
   {k:'Finale',t:'Il gran finale',p:"Si scoprono i premi, l'ultimo con il rullo di tamburi. <b class='r'>Chi ha la carta uguale incassa.</b>",a:'fine'}];
@@ -1235,15 +1248,16 @@ function renderTV(){
   const nw=S.last?S.last.n:0;if(nw!==shownN){shownN=nw;g.classList.remove('still');const el=$('gStage').querySelector('.anim');if(el)el.classList.add(S.ph==='finale'||S.ph==='spareggio'?'pop':'flip')}
   $('lg').innerHTML=S.log.slice(0,3).map(t=>`<span>${esc(t)}</span>`).join('');
   const lab=actLabel();
-  $('gCtl').innerHTML=(a?`<button class="btn redb" id="tHam">Aggiudica</button>`:'')+(lab?`<button class="btn gold" id="tNext">${esc(lab)}</button>`:'');
-  if($('tHam'))$('tHam').onclick=hammer;if($('tNext'))$('tNext').onclick=next;
+  $('gCtl').innerHTML=(a&&a.lot?`<button class="btn ghost" id="tShake">Scuoti la scatola · S</button>`:'')+(a?`<button class="btn redb" id="tHam">Aggiudica</button>`:'')+(lab?`<button class="btn gold" id="tNext">${esc(lab)}</button>`:'');
+  if($('tHam'))$('tHam').onclick=hammer;if($('tShake'))$('tShake').onclick=shakeLot;if($('tNext'))$('tNext').onclick=next;
   if(S.flash&&S.flash.n!==flashN){flashN=S.flash.n;const f=$('flash');f.querySelector('b').textContent=S.flash.t;f.querySelector('span').textContent=S.flash.s;f.classList.add('show');clearTimeout(flashT);flashT=setTimeout(()=>f.classList.remove('show'),2600)}
 }
 // lotto: le carte a ventaglio, coperte o scoperte
+function lotBox(deck,sh,n){const el=sh?Date.now()-sh:1e9,on=n&&el<n*340;return`<div class="lotbox${on?' shk':''}" style="--k:${n||1};animation-delay:-${on?el:0}ms" title="Scuoti la scatola">${[0,1,2].map(i=>`<div class="lc" style="--i:${i};--r:${(i-1)*8}deg">${back(deck)}</div>`).join('')}<b class="qm">?</b></div>`}
 function lotFan(L,bl,deck){return`<div class="lot" style="--n:${L.length}">${L.map((c,i)=>`<div class="lc" style="--i:${i};--r:${(i-(L.length-1)/2)*9}deg">${bl?back(deck,'glow'):face(c,deck,'glow')}</div>`).join('')}</div>`}
 function stage(d,a){
   if(a){const left=Math.max(0,Math.ceil((a.ends-Date.now())/1000)),p=Math.max(0,Math.min(1,(a.ends-Date.now())/(a.tot*1000)));
-    return`<div class="auc"><div class="big anim${a.lot?' lotw':''}">${a.lot?lotFan(a.lot,a.blind,S.deck):a.blind?back(S.deck,'glow'):face(a.card,S.deck,'glow')}</div><div class="bid"><div class="st-k">${a.seller?esc(nm(a.seller))+' mette all\'asta':a.lot?'Lotto a sorpresa':a.blind?"All'incanto, al buio":"All'incanto"}</div><div class="st-t" style="margin:.2em 0 .5em">${a.lot?`${a.lot.length} carte${a.blind?' coperte':''}`:a.blind?'Carta coperta':esc(d[a.card].n)}</div>${a.best?`<b class="${a.best.amt!==lastBid?'bump':''}">${a.best.amt}</b><span>offerta di ${esc(nm(a.best.id))}</span>`:`<b>${a.min}</b><span>base d'asta</span>`}${(lastBid=a.best?a.best.amt:0,'')}<small>Rilanciate dal telefono. Il tempo riparte a ogni offerta.</small><div class="ring${left<=5?' hot':''}" style="--p:${p.toFixed(3)}"><i>${left}</i></div></div></div>`}
+    return`<div class="auc"><div class="big anim${a.lot?' lotw':''}">${a.lot?lotBox(S.deck,S.shake,a.lot.length):a.blind?back(S.deck,'glow'):face(a.card,S.deck,'glow')}</div><div class="bid"><div class="st-k">${a.seller?esc(nm(a.seller))+' mette all\'asta':a.lot?'Lotto a sorpresa':a.blind?"All'incanto, al buio":"All'incanto"}</div><div class="st-t" style="margin:.2em 0 .5em">${a.lot?'Quante carte? Ascoltate!':a.blind?'Carta coperta':esc(d[a.card].n)}</div>${a.best?`<b class="${a.best.amt!==lastBid?'bump':''}">${a.best.amt}</b><span>offerta di ${esc(nm(a.best.id))}</span>`:`<b>${a.min}</b><span>base d'asta</span>`}${(lastBid=a.best?a.best.amt:0,'')}<small>Rilanciate dal telefono. Il tempo riparte a ogni offerta.</small><div class="ring${left<=5?' hot':''}" style="--p:${p.toFixed(3)}"><i>${left}</i></div></div></div>`}
   switch(S.ph){
     case 'deal':return`<div class="row dealrow">${[0,1,2,3,4].map(i=>`<div class="card" style="width:min(9vw,20vh,16cqw);--r:${(i-2)*7}deg;--y:${Math.abs(i-2)*1.2}vh;--i:${i}">${CARTE.back(S.deck)}</div>`).join('')}</div><div class="st-t">Carte distribuite</div><div class="st-s">${S.per} carte a testa a ${fiches(S.cfg.price)} l'una. Guardate il telefono: le vostre carte le vedete solo voi.${S.queue.length?` Poi ${S.queue.length} carte andranno all'incanto${S.cfg.blind?', coperte':''}.`:''}</div>`;
     case 'incanto':return`<div class="big">${back(S.deck)}</div><div class="st-t">${S.queue.length?`Prossima carta all'incanto`:'Incanto chiuso'}</div><div class="st-s">${S.queue.length?`Ne restano ${S.queue.length} di ${S.qTot}.`:'Il mercante mette i premi sul banco.'}</div>`;
@@ -1262,7 +1276,7 @@ function stage(d,a){
 }
 addEventListener('keydown',e=>{
   if(PH||!S||!$('game').classList.contains('on')||!$('guideOv').hidden||e.target.closest('input,select'))return;const k=e.key.toLowerCase();
-  if(k==='enter'){e.preventDefault();next()}else if(k==='a')hammer();else if(k==='f'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(x){}}
+  if(k==='enter'){e.preventDefault();next()}else if(k==='a')hammer();else if(k==='s')shakeLot();else if(k==='f'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(x){}}
 });
 
 // ====================================================================
@@ -1275,7 +1289,8 @@ function Phone(root,send){
   // riscrive un riquadro solo se cambia: niente sfarfallii, le animazioni non ripartono
   const W=k=>({set html(h){const e=r(k);if(e._h!==h){e._h=h;e.innerHTML=h}}});
   const cardName=c=>CARTE.deck(V.deck)[c].n;
-  function view(v){V=v;draw()}
+  let lastShake=0;
+  function view(v){if(v.auc&&v.auc.shake&&v.auc.shake!==lastShake){lastShake=v.auc.shake;if(v.auc.vib)try{navigator.vibrate&&navigator.vibrate(v.auc.vib)}catch(e){}}V=v;draw()}
   function draw(){
     const v=V;if(!v)return;
     {const e=r('av');if(v.me.av){e.className='av pic';e.textContent='';e.style.backgroundImage=`url(img/av/${v.me.av}.webp)`}else e.textContent=(v.me.name||'?').charAt(0).toUpperCase()}
@@ -1288,7 +1303,7 @@ function Phone(root,send){
     W('st').html=`${esc(st)}${sub?`<small>${esc(sub)}</small>`:''}`;
     // comandi del mercante
     W('mc').html=v.me.merc&&v.ph==='lobby'?`<div class="box mrc"><h3>Sei il mercante</h3><p class="small" style="margin:0;color:#ffe3a6">Quando sulla TV si apre la fiera, porti avanti la partita da qui: incanto, aste, estrazioni e premi.</p></div>`:
-      v.me.merc&&(v.act||v.auc)?`<div class="box mrc"><h3>Comandi del mercante</h3>${v.auc?`<button class="btn redb" data-a="hammer">Aggiudica</button>`:''}${v.act?`<button class="btn gold" data-a="next">${esc(v.act)}</button>`:''}</div>`:'';
+      v.me.merc&&(v.act||v.auc)?`<div class="box mrc"><h3>Comandi del mercante</h3>${v.auc&&v.auc.lot?`<button class="btn ghost" data-a="shake">Scuoti la scatola</button>`:''}${v.auc?`<button class="btn redb" data-a="hammer">Aggiudica</button>`:''}${v.act?`<button class="btn gold" data-a="next">${esc(v.act)}</button>`:''}</div>`:'';
     // carta d'oro
     const g=v.gold;
     W('gd').html=g&&v.ph==='spareggio'?(g.card!=null?`<div class="box mrc"><h3>Carta d'oro: numero ${g.card+1}</h3><p class="small" style="margin:0;color:#ffe3a6">${g.winMe?'Hai vinto lo spareggio!':'Vince '+esc(g.win)}</p></div>`:
@@ -1299,7 +1314,7 @@ function Phone(root,send){
     const a=v.auc;
     if(a){const need=a.best?a.best.amt+1:a.min,steps=[need,need+4,need+9];
       const can=!a.mineSell&&!(a.best&&a.best.me)&&!v.capped;
-      W('au').html=`<div class="box"><h3>${a.seller?(a.mineSell?'La tua carta è all\'asta':esc(a.seller)+' vende all\'asta'):a.lot?'Lotto a sorpresa':a.card==null?"All'incanto, al buio":"All'incanto"}</h3><div class="au">${a.lot?lotFan(a.lotCards||Array(a.lot).fill(0),!a.lotCards,v.deck):a.card==null?back(v.deck):face(a.card,v.deck)}<div><div class="w">${a.lot?`${a.lot} carte${a.lotCards?': '+a.lotCards.map(c=>esc(cardName(c))).join(', '):' coperte'}`:a.card==null?'Carta coperta':esc(cardName(a.card))}</div><div class="t">${a.best?a.best.amt:a.min}</div><div class="w">${a.best?(a.best.me?'<b>La tua offerta è la più alta</b>':'offerta di <b>'+esc(a.best.name)+'</b>'):'base d\'asta'}</div><div class="tm">${a.left} secondi</div></div></div>${can?`<div class="bids">${steps.map((x,i)=>`<button class="btn ${i?'ghost':'gold'}" data-bid="${x}" ${x>v.me.money?'disabled':''}>Offri ${x}</button>`).join('')}</div>`:v.capped&&!a.mineSell?`<p class="warn" style="margin:0">Hai già ${CAP} carte vive: non puoi rilanciare.</p>`:''}</div>`}
+      W('au').html=`<div class="box"><h3>${a.seller?(a.mineSell?'La tua carta è all\'asta':esc(a.seller)+' vende all\'asta'):a.lot?'Lotto a sorpresa':a.card==null?"All'incanto, al buio":"All'incanto"}</h3><div class="au">${a.lot?lotBox(v.deck):a.card==null?back(v.deck):face(a.card,v.deck)}<div><div class="w">${a.lot?'Quante carte? Ascolta la scatola sulla TV':a.card==null?'Carta coperta':esc(cardName(a.card))}</div><div class="t">${a.best?a.best.amt:a.min}</div><div class="w">${a.best?(a.best.me?'<b>La tua offerta è la più alta</b>':'offerta di <b>'+esc(a.best.name)+'</b>'):'base d\'asta'}</div><div class="tm">${a.left} secondi</div></div></div>${can?`<div class="bids">${steps.map((x,i)=>`<button class="btn ${i?'ghost':'gold'}" data-bid="${x}" ${x>v.me.money?'disabled':''}>Offri ${x}</button>`).join('')}</div>`:v.capped&&!a.mineSell?`<p class="warn" style="margin:0">Hai già ${CAP} carte vive: non puoi rilanciare.</p>`:''}</div>`}
     else W('au').html='';
     // offerte
     let of='';
