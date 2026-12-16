@@ -1065,7 +1065,9 @@ addEventListener('keydown',e=>{
   else if(e.key==='Escape'||e.key==='Backspace'){e.preventDefault();goStep(S.step-1)}
 });
 // ----- PREPARAZIONE A PASSI -----
-const FAN={classico:[0,9,25,22,24],natale:[40,20,44,24,49]};
+// carte di Natale in coda al classico: indici calcolati, così restano giuste se il mazzo cresce
+const XS=CARTE.sizeOf('classico');
+const FAN={classico:[0,9,25,22,24],natale:[XS+4,20,XS,24,XS+9]};
 let SPIN=null,spinning=false,lastStep=-1,lastMerc=null,persOpen=false;
 function canReach(i){return i<=2||(S&&S.players.length>=2)}
 const SHORT=location.host==='ilcap5.github.io'&&!/broker=/.test(location.search)?'ilcap5.github.io/m':'';
