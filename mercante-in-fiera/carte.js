@@ -140,7 +140,10 @@ const XMAS={1:['babbo','Babbo Natale'],2:['befana','La Befana'],3:['pupazzo','Il
   18:['albero',"L'Albero"],21:['ghirlanda','La Ghirlanda'],26:['calza','La Calza'],29:['regalo','Il Regalo'],30:['ceppo','Il Ceppo di Natale'],31:['tavola','Il Panettone']};
 // varianti natalizie di alcune illustrazioni
 const ALT={orso:'orso2',civetta:'civetta2',volpe:'volpe2'};
-function deck(type){return CLASSIC.map((c,i)=>type==='natale'&&XMAS[i]?{k:XMAS[i][0],n:XMAS[i][1],x:1}:{k:c[0],n:c[1],x:0,f:type==='natale'&&ALT[c[0]]||c[0]})}
+// mazzo di Natale: tutte le carte classiche (con le varianti natalizie) più le 12 delle feste
+const XL=Object.values(XMAS);
+function deck(type){const d=CLASSIC.map(c=>({k:c[0],n:c[1],x:0,f:type==='natale'&&ALT[c[0]]||c[0]}));return type==='natale'?d.concat(XL.map(x=>({k:x[0],n:x[1],x:1}))):d}
+const sizeOf=t=>deck(t).length;
 const cache={};
 const IMG=['saltimbanco','arrotino','mangiafuoco','indovina','banditore','spazzacamino','mercante','tv','telefono','sarta','pagliaccio','cacciatore','cappellaio','gatto','gallina','nave','botte','lanterna','babbo','befana','pupazzo','schiaccianoci','presepe','stella','albero','ghirlanda','calza','regalo','ceppo','tavola','suonatore','pavone','orso','civetta','dirigibile','fontana','oca','lattante','asino','gallo','scimmia','cervo','volpe','elefante','riccio','leone','lepre','forziere','grammofono','ventaglio','castello','campana','violino','cesto'];
 const holly=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})">${P('M0 0 Q3 -3 7 -2 Q6 0 8 2 Q5 2 4 5 Q2 2 0 0Z','#3d6b2c',`stroke="#22401a" stroke-width=".3"`)}${P('M0 0 Q-1 4 1 8 Q-1 7 -3 9 Q-3 6 -6 5 Q-2 3 0 0Z','#4a7a34',`stroke="#22401a" stroke-width=".3"`)}${O(1.2,1.4,1.5,'#b3261e')}${O(3,.2,1.4,'#c8302a')}${O(.2,3,1.3,'#a01f18')}</g>`;
@@ -162,5 +165,5 @@ function face(id,type){
   return cache[key]=s;
 }
 function back(){return '<img src="img/retro.webp" alt="" draggable="false">'}
-window.CARTE={deck,face,back,holly,size:40,img:IMG};
+window.CARTE={deck,face,back,holly,sizeOf,get size(){return sizeOf('classico')},img:IMG};
 })();
