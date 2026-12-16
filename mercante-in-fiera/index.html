@@ -139,8 +139,6 @@ section{display:none}section.on{display:block}
 .sprules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,26px)}
 .sr{display:grid;grid-template-columns:clamp(46px,3.4vw,64px) minmax(0,1fr) auto;gap:16px;align-items:center;text-align:left;padding:clamp(12px,1.3vw,22px);border-radius:16px;border:2px solid #d8b878;background:rgba(255,250,235,.5);color:var(--ink)}
 .sr.on{border-color:var(--red);background:#fffaf0;box-shadow:0 0 0 3px rgba(142,28,18,.15)}
-.sr .ico{display:grid;place-items:center;width:100%;aspect-ratio:1;border-radius:50%;background:#efd9a6;color:var(--red);font-size:clamp(22px,1.6vw,30px)}
-.sr.on .ico{background:var(--red);color:#ffe3a6}
 .sr b{display:block;font:400 clamp(20px,1.5vw,30px)/1.1 var(--deco);color:var(--red)}
 .sr span{display:block;font:clamp(15px,1vw,19px)/1.4 var(--fell);color:#4a321c;margin-top:4px}
 .sw{width:58px;height:32px;border-radius:999px;background:#c9b48a;position:relative;flex:none;transition:.2s}
@@ -165,54 +163,163 @@ section{display:none}section.on{display:block}
 .rlist span{display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border-radius:999px;background:rgba(255,250,235,.7);border:1px solid #d8b878;font:700 clamp(14px,1vw,19px) var(--serif)}
 .rlist .av{width:30px;height:30px;font-size:14px}
 
-/* ===== come si gioca ===== */
-.guide{display:grid;grid-template-columns:clamp(190px,15vw,290px) minmax(0,1fr);gap:clamp(18px,2.6vw,48px);min-height:100%}
-.gnav{display:flex;flex-direction:column;gap:6px;border-right:1.5px solid #d8b878;padding-right:clamp(12px,1.4vw,26px)}
-.gnav h2{font-size:clamp(26px,2vw,40px);margin-bottom:10px}
-.gnav button{display:flex;align-items:center;gap:10px;text-align:left;padding:8px 12px;border-radius:12px;font:clamp(16px,1.1vw,21px) var(--fell);color:var(--ink2)}
-.gnav button em{font-style:normal;font:700 clamp(13px,.85vw,16px) var(--serif);color:#a07a40;width:1.8em}
-.gnav button:hover{background:rgba(196,143,46,.12)}
-.gnav button.on{background:var(--red);color:#fff3dc}
-.gnav button.on em{color:#ffd58a}
-.gbody{display:flex;flex-direction:column;gap:clamp(12px,2vh,24px)}
-.gbody>h2{font-size:clamp(32px,3vw,58px)}
-.gnext{align-self:flex-end;margin-top:auto;font:italic clamp(16px,1.1vw,20px) var(--fell);color:var(--red);padding:6px 4px}
-.pil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,36px)}
-.pil>div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
-.pil .card{width:clamp(80px,7.4vw,150px)}
-.pil h3{font:400 clamp(26px,2vw,40px) var(--deco)}
-.banner{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 18px;border-radius:12px;background:var(--red);color:#fff3dc;font:italic clamp(17px,1.25vw,24px) var(--fell);text-align:center}
-.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,36px)}
-.who>div{padding:clamp(14px,1.4vw,26px);border-radius:18px;background:rgba(255,250,235,.5);border:1.5px solid #d8b878;display:flex;flex-direction:column;gap:8px}
-.who svg{width:clamp(44px,3.6vw,70px);height:auto}
-.who small{font:700 clamp(12px,.8vw,15px) var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#a07a40}
-.who ul{margin:0;padding-left:1.1em}
-.tl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:relative}
-.tl::before{content:'';position:absolute;left:10%;right:10%;top:clamp(22px,1.7vw,32px);height:3px;background:#d8b878}
-.tl button{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 6px 10px;color:var(--ink2);border-radius:14px}
-.tl i{display:grid;place-items:center;width:clamp(44px,3.4vw,64px);aspect-ratio:1;border-radius:50%;background:#f3dfb3;border:3px solid var(--brz);font:800 clamp(18px,1.4vw,28px) var(--serif);font-style:normal;color:var(--red)}
-.tl b{font:400 clamp(17px,1.25vw,25px)/1.1 var(--deco);color:var(--red)}
-.tl span{font:italic clamp(13px,.9vw,17px)/1.3 var(--fell);color:#6a4a28}
-.tl button.on i{background:var(--red);color:#ffe3a6;border-color:#f0c070;box-shadow:0 0 0 5px rgba(142,28,18,.15)}
-.tld{display:grid;grid-template-columns:clamp(160px,15vw,300px) minmax(0,1fr);gap:clamp(16px,2.4vw,44px);align-items:center;padding:clamp(14px,1.6vw,28px);border-radius:18px;background:rgba(255,250,235,.55);border:1.5px solid #d8b878}
-.tld .ill{display:flex;justify-content:center}
-.tld .ill .card{width:min(100%,150px)}
-.tld .ill.n3 .card{width:31%;margin:0 -2%}
-.tld ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:8px}
-.tld li::marker{font:700 1em var(--serif);color:var(--red)}
-.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.nums div{text-align:center;padding:12px;border-radius:16px;background:rgba(255,250,235,.55);border:1.5px solid #d8b878}
-.nums b{display:block;font:800 clamp(28px,2.4vw,48px)/1.05 var(--serif);color:var(--red)}
-.nums span{font:clamp(14px,.95vw,18px) var(--fell)}
-.split{display:flex;gap:6px;height:clamp(40px,4vh,56px);border-radius:10px;overflow:hidden}
-.split div{display:grid;place-items:center;color:#fff3dc;font:700 clamp(14px,1vw,19px) var(--sans);background:var(--red)}
-.split div:nth-child(2n){background:#a8752c}
-.tips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,28px)}
-.tips div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;padding:clamp(12px,1.2vw,22px);border-radius:16px;background:rgba(255,250,235,.55);border:1.5px solid #d8b878}
-.tips i{font:400 clamp(30px,2.4vw,48px)/1 var(--deco);color:var(--red);font-style:normal}
-.gdlg{width:min(1500px,100%);height:min(900px,94vh);overflow:auto;padding:clamp(22px,2.6vw,46px)}
+/* ===== come si gioca: schede brevi e animate ===== */
+.guide2{display:flex;flex-direction:column;gap:clamp(14px,2.6vh,30px);height:100%}
+.gdots{display:flex;justify-content:center;gap:0;flex-wrap:wrap}
+.gdots button{display:flex;flex-direction:column;align-items:center;gap:4px;width:clamp(76px,8vw,130px);position:relative;color:#8a6a45}
+.gdots button+button::before{content:'';position:absolute;right:50%;width:100%;top:clamp(15px,1.1vw,20px);height:2px;background:#d8b878;z-index:0}
+.gdots button.done::before,.gdots button.on::before{background:var(--red)}
+.gdots i{position:relative;z-index:1;display:grid;place-items:center;width:clamp(30px,2.2vw,40px);aspect-ratio:1;border-radius:50%;font:800 clamp(13px,.95vw,17px) var(--serif);font-style:normal;background:#f3dfb3;border:2px solid var(--brz);color:var(--red);transition:.25s}
+.gdots span{font:clamp(12px,.85vw,16px) var(--fell)}
+.gdots .done i{background:var(--brz);color:#fff8e6}
+.gdots .on i{background:var(--red);color:#ffe3a6;border-color:#f0c070;transform:scale(1.18);box-shadow:0 0 0 5px rgba(142,28,18,.14)}
+.gdots .on span{color:var(--red);font-weight:700}
+.gs{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,70px);align-items:center;animation:gsIn .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes gsIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.gstage{position:relative;height:clamp(230px,46vh,440px);border-radius:22px;background:radial-gradient(60% 60% at 50% 45%,rgba(255,250,235,.85),rgba(255,250,235,.25) 70%,transparent);display:grid;place-items:center;overflow:hidden}
+.gstage .replay{position:absolute;bottom:8px;right:14px;font:italic clamp(13px,.85vw,16px) var(--fell);color:#a07a40;opacity:.8}
+.gt{display:flex;flex-direction:column;gap:clamp(8px,1.6vh,18px)}
+.gnum{font:400 clamp(54px,5.2vw,104px)/.9 var(--deco);color:rgba(142,28,18,.2)}
+.gnum small{font-size:.35em;color:#b08a55}
+.gt h2{font-size:clamp(34px,3.3vw,66px)}
+.gt p.big{font:clamp(19px,1.55vw,30px)/1.4 var(--fell);max-width:24em}
+.gnavb{display:flex;gap:12px;align-items:center;margin-top:clamp(6px,1.4vh,16px)}
+.gend{font:italic clamp(16px,1.1vw,21px) var(--fell)}
+.ga{position:relative;width:100%;height:100%;display:grid;place-items:center}
+.ga .card{width:clamp(100px,10vw,180px)}
+.pill{position:absolute;bottom:12%;left:50%;transform:translateX(-50%);white-space:nowrap;padding:6px 16px;border-radius:999px;background:var(--red);color:#fff3dc;font:600 clamp(13px,.95vw,18px) var(--sans);box-shadow:0 6px 16px rgba(90,20,8,.3);animation:fadeUp .5s 1.2s both}
+@keyframes fadeUp{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+.stamp{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) rotate(-14deg);padding:.15em .5em;border:4px solid var(--red);border-radius:10px;color:var(--red);background:rgba(255,248,230,.85);font:400 clamp(26px,2.6vw,50px)/1 var(--deco);animation:stamp .45s cubic-bezier(.3,1.6,.5,1) both;animation-delay:2.7s}
+@keyframes stamp{from{opacity:0;transform:translate(-50%,-50%) rotate(-14deg) scale(2.4)}to{opacity:1;transform:translate(-50%,-50%) rotate(-14deg) scale(1)}}
+.ga-scopo .card{animation:pop .6s cubic-bezier(.2,.8,.2,1) both}
+.coin{position:absolute;top:-12%;left:calc(50% + var(--x));width:clamp(22px,1.8vw,34px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff1b8,#e3b562 55%,#9a6a26);box-shadow:inset 0 0 0 3px rgba(154,106,38,.6);animation:coin 1.6s cubic-bezier(.5,0,.8,.6) both;animation-delay:var(--d)}
+@keyframes coin{0%{transform:translateY(0) rotateY(0);opacity:0}15%{opacity:1}80%{transform:translateY(clamp(180px,30vh,300px)) rotateY(720deg);opacity:1}100%{transform:translateY(clamp(200px,32vh,320px)) rotateY(800deg);opacity:0}}
+.ga-ruoli{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,22px);padding:0 4%}
+.ga-ruoli div{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:clamp(12px,1.2vw,22px) 8px;border-radius:16px;background:#fffaf0;border:1.5px solid #d8b878;box-shadow:0 8px 20px rgba(90,50,10,.15);animation:riseIn .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+.ga-ruoli svg{width:clamp(40px,3.4vw,64px);height:auto}
+.ga-ruoli b{font:400 clamp(18px,1.4vw,28px) var(--deco);color:var(--red)}
+.ga-ruoli span{font:italic clamp(13px,.95vw,18px) var(--fell);color:#6a4a28}
+@keyframes riseIn{from{opacity:0;transform:translateY(30px) scale(.94)}to{opacity:1;transform:none}}
+.ga-deal .card{position:absolute;animation:deal .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+@keyframes deal{from{transform:translate(0,40%) rotate(0) scale(.7);opacity:0}to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:1}}
+.ga-asta{grid-template-columns:auto auto;gap:clamp(16px,2vw,36px)}
+.bidbox{text-align:center}
+.bidbox small{display:block;font:italic clamp(14px,1vw,19px) var(--fell);color:#8a5a2b}
+.bidbox b{display:block;font:800 clamp(52px,5vw,96px)/1 var(--serif);color:var(--red)}
+.bidbox span{font:700 clamp(16px,1.2vw,22px) var(--sans);color:var(--ink)}
+.bump{animation:bump .35s cubic-bezier(.3,1.8,.5,1)}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.3)}100%{transform:scale(1)}}
+.ga-premi{grid-template-columns:repeat(3,auto);align-items:end;gap:clamp(12px,1.6vw,30px)}
+.ga-premi>div{display:flex;flex-direction:column;align-items:center;gap:4px;animation:dropIn .6s cubic-bezier(.3,1.4,.5,1) both;animation-delay:var(--d)}
+.ga-premi .card{width:clamp(70px,7vw,124px)}.ga-premi .card.big{width:clamp(96px,9.4vw,168px)}
+.ga-premi b{font:800 clamp(22px,1.8vw,36px) var(--serif);color:var(--red)}
+.ga-premi span{font:italic clamp(12px,.85vw,16px) var(--fell);color:#6a4a28}
+@keyframes dropIn{from{opacity:0;transform:translateY(-80px) rotate(-6deg)}to{opacity:1;transform:none}}
+.flipc{position:relative;width:clamp(110px,10.5vw,190px);aspect-ratio:2/3;perspective:900px}
+.flipc .card{position:absolute;inset:0;width:100%;backface-visibility:hidden}
+.flipc .fb{animation:flipOut .5s .8s ease-in both}
+.flipc .ff{animation:flipIn .5s 1.3s ease-out both}
+@keyframes flipOut{from{transform:rotateY(0)}to{transform:rotateY(90deg)}}
+@keyframes flipIn{from{transform:rotateY(-90deg)}to{transform:rotateY(0)}}
+.ga-estr .stamp{animation-delay:2s}
+.ga-estr .pill{animation-delay:2.4s}
+.ga-fine{grid-template-columns:auto auto;gap:clamp(18px,2.4vw,44px)}
+.ga-fine .drum{animation:shake .16s linear 10,fadeDim .5s 1.7s both}
+@keyframes fadeDim{to{opacity:.55;transform:scale(.9)}}
+.ga-fine .rev{display:flex;flex-direction:column;align-items:center;gap:8px;animation:pop .6s 1.8s cubic-bezier(.3,1.6,.5,1) both}
+.ga-fine .rev b{font:800 clamp(22px,1.8vw,36px) var(--serif);color:var(--red)}
+.card.tiny{width:clamp(44px,3.2vw,64px);flex:none}
+.card.ico{width:clamp(54px,4.2vw,84px);flex:none}
+.gdlg{width:min(1500px,100%);height:min(860px,94vh);overflow:auto;padding:clamp(22px,2.6vw,46px)}
 .gdlg>.x{position:absolute;right:18px;top:18px;z-index:2}
-.modal{position:fixed;inset:0;z-index:50;background:rgba(10,8,4,.78);display:grid;place-items:center;padding:12px}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(10,8,4,.78);display:grid;place-items:center;padding:12px;animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+
+/* giocatori: tre modi per entrare */
+.cnt2{display:flex;align-items:baseline;gap:8px}.cnt2 span:last-child{font:italic 20px var(--fell);color:#8a6a45}
+.pcols{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(18px,2.6vw,48px);align-items:start}
+.joins{display:flex;flex-direction:column;gap:12px}
+.jw{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;padding:clamp(10px,1vw,18px) clamp(12px,1.2vw,22px);border-radius:16px;background:rgba(255,250,235,.55);border:1.5px solid #d8b878}
+.jw.jqr{grid-template-columns:auto minmax(0,1fr) auto;align-items:center}
+.jw.jqr .qr{width:min(15vw,26vh);flex:none}
+.jn{display:grid;place-items:center;width:clamp(30px,2.2vw,40px);aspect-ratio:1;border-radius:50%;background:var(--red);color:#ffe3a6;font:800 clamp(14px,1vw,19px) var(--serif)}
+.jw h3{margin-bottom:2px}
+.addr{font:800 clamp(17px,1.35vw,27px) var(--sans);color:var(--ink);overflow-wrap:anywhere;letter-spacing:.01em}
+.code{display:inline-block;font:800 clamp(18px,1.4vw,28px) var(--sans);letter-spacing:.18em;color:#fff3dc;background:var(--red);padding:2px 10px 2px 14px;border-radius:8px;vertical-align:middle}
+.jbtn{display:flex;gap:10px;align-items:center;margin-top:6px;flex-wrap:wrap}
+.jbtn .btn{min-height:42px}
+.ok{font:700 15px var(--sans);color:#2f6b2a}
+.pside{display:flex;flex-direction:column;gap:14px}
+.pin{animation:riseIn .45s cubic-bezier(.2,.8,.2,1) both}
+.empty{display:flex;align-items:center;gap:14px;text-align:left}
+.demo-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.demo-row .note{flex:1}
+
+/* mercante */
+.merc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(18px,2.6vw,48px);min-height:100%}
+.mhero{position:relative;border-radius:20px;overflow:hidden;min-height:clamp(320px,56vh,600px);box-shadow:inset 0 0 0 2px var(--brz),0 14px 34px rgba(60,30,8,.35)}
+.mimg{position:absolute;inset:0;background:url(img/copertina.webp) 46% 27%/auto 210% no-repeat;transform-origin:50% 35%;animation:kenburns 14s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.08) translateY(-2%)}}
+.mcap{position:absolute;left:0;right:0;bottom:0;padding:clamp(60px,9vh,110px) clamp(16px,1.8vw,30px) clamp(14px,1.8vh,24px);background:linear-gradient(180deg,transparent,rgba(248,235,203,.92) 42%,#f3dfb3)}
+.mcap small{font:italic clamp(14px,1vw,19px) var(--fell);color:#8a5a2b}
+.mcap h2{margin:.05em 0 .2em}
+.mright{display:flex;flex-direction:column;gap:16px}
+.mtop{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.mt{justify-content:flex-start;transition:transform .15s,box-shadow .15s}
+.mt .cr{color:#c9a96a;display:grid}
+.mt.on{border-color:var(--red);background:#fffaf0;box-shadow:0 0 0 3px rgba(142,28,18,.2)}
+.mt.on .cr{color:var(--red);animation:crownDrop .6s cubic-bezier(.3,1.6,.5,1)}
+.mt.spin{border-color:var(--gold);background:#fff1c9;transform:scale(1.05);box-shadow:0 0 0 3px rgba(224,168,74,.5),0 0 30px rgba(255,213,138,.8)}
+@keyframes crownDrop{from{transform:translateY(-30px) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+.crn{width:1.15em;height:.9em;display:inline-block;vertical-align:-.08em}
+.mt .crn{width:28px;height:22px}
+.mban{display:flex;align-items:center;gap:14px;padding:14px 20px;border-radius:16px;background:linear-gradient(180deg,#b8321f,#8e1c12);color:#fff3dc;font:clamp(18px,1.35vw,26px) var(--fell);box-shadow:0 10px 26px rgba(90,20,8,.35)}
+.mban .crn{width:40px;height:32px;color:#ffd58a}
+.mban b{font-family:var(--deco);font-weight:400;font-size:1.25em;color:#ffe3a6}
+.mban.pop{animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+
+/* formato e posta */
+.presets{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt.pre{flex-direction:row;align-items:center;text-align:left;gap:clamp(14px,1.6vw,28px)}
+.opt.pre .card{width:clamp(70px,6vw,118px);flex:none;transition:transform .3s}
+.opt.pre:hover .card,.opt.pre.on .card{transform:rotate(-4deg) scale(1.05)}
+.opt.pre>div{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.opt.pre .keys{justify-content:flex-start}
+.eurbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,.8fr);gap:clamp(14px,2vw,36px);align-items:center;padding:clamp(12px,1.2vw,22px) clamp(14px,1.6vw,28px);border-radius:18px;background:rgba(255,250,235,.6);border:1.5px solid #d8b878;margin-bottom:clamp(12px,2vh,22px)}
+.eh{display:flex;gap:14px;align-items:center}
+.er input{width:100%;-webkit-appearance:none;appearance:none;height:14px;border-radius:999px;background:linear-gradient(90deg,var(--red) 0 var(--v,0%),#e2cfa2 var(--v,0%));outline:none;cursor:pointer}
+.er input::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff1b8,#e3b562 55%,#9a6a26);border:3px solid #fff8e6;box-shadow:0 3px 10px rgba(60,30,8,.45);cursor:grab}
+.er input::-moz-range-thumb{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff1b8,#e3b562 55%,#9a6a26);border:3px solid #fff8e6;box-shadow:0 3px 10px rgba(60,30,8,.45)}
+.ticks{display:flex;justify-content:space-between;margin-top:8px;font:600 clamp(12px,.8vw,15px) var(--sans);color:#8a6a45}
+.eo{text-align:center}
+.eo b{display:block;font:800 clamp(24px,2vw,40px)/1.1 var(--serif);color:var(--red)}
+.eo span{font:italic clamp(14px,.95vw,18px) var(--fell);color:#5a3a1c}
+.pers{border-radius:16px;border:1.5px dashed #c9a96a;padding:0 clamp(12px,1.2vw,22px)}
+.pers summary{cursor:pointer;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;padding:12px 0;list-style:none}
+.pers summary::-webkit-details-marker{display:none}
+.pers summary b{font:600 clamp(15px,1vw,19px) var(--sans);color:var(--red)}
+.pers summary b::before{content:'▸ ';display:inline-block;transition:transform .2s}
+.pers[open] summary b::before{transform:rotate(90deg)}
+.pers summary span{font:italic clamp(14px,.95vw,18px) var(--fell);color:#6a4a28}
+.pers .groups{padding-bottom:14px}
+/* regole speciali con le carte */
+.sr{grid-template-columns:auto minmax(0,1fr) auto}
+.sr .card.ico{transition:transform .3s}
+.sr.on .card.ico{transform:rotate(-5deg) scale(1.06)}
+.sr:not(.on) .card.ico img{filter:saturate(.45) brightness(.95)}
+.al{align-items:center}
+.al .card.ico{width:clamp(44px,3.2vw,64px)}
+/* riepilogo */
+.sum div{animation:riseIn .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*.07s)}
+.sdeck{display:flex;gap:18px;align-items:center}
+.fan.mini{height:auto;margin:0;width:clamp(120px,10vw,190px);flex:none}
+.fan.mini .card{width:clamp(56px,4.4vw,84px);margin:0 -16px}
+.btn.go{animation:breathe 2.4s ease-in-out infinite}
+/* mazzo: il ventaglio si apre */
+.opt.deck .fan .card{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.opt.deck:hover .fan .card,.opt.deck.on .fan .card{transform:rotate(calc(var(--r)*1.35)) translateY(calc(var(--y) - 4%))}
+.opt.deck.on .fan .card:nth-child(3){transform:translateY(-8%) scale(1.06)}
+#spanel.sp-in>*{animation:spIn .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes spIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 
 /* ===== partita (TV) ===== */
 #game.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr) minmax(0,1.15fr);grid-template-rows:auto minmax(0,1fr) auto;gap:1.6vh 1.6vw;height:100vh;padding:7vh 6.2vw 7.6vh}
@@ -366,10 +473,44 @@ section{display:none}section.on{display:block}
 #demoBtn{position:fixed;right:14px;top:14px;z-index:29;min-height:40px}
 @media (min-width:901px){body.demo main{margin-right:min(400px,calc(100vw - 28px))}body.demo #demo{top:14px;height:auto}}
 
+
+/* ===== effetti per il pubblico ===== */
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.55}
+body.tv main{position:relative;z-index:2}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+.cf{position:absolute;top:-20px;border-radius:2px;animation:cf linear both}
+@keyframes cf{from{transform:translate(0,0) rotate(0)}to{transform:translate(var(--dx),110vh) rotate(var(--rot))}}
+.coinf{position:fixed;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff1b8,#e3b562 55%,#9a6a26);box-shadow:0 0 12px rgba(255,213,138,.8),inset 0 0 0 3px rgba(154,106,38,.6)}
+#gStage.st-in>*{animation:spIn .5s cubic-bezier(.2,.8,.2,1) both}
+.dealrow .card{transform:rotate(var(--r)) translateY(var(--y));animation:dealIn .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*.14s)}
+@keyframes dealIn{from{transform:translate(0,-60vh) rotate(0);opacity:0}to{transform:rotate(var(--r)) translateY(var(--y));opacity:1}}
+.pc.drop{animation:dropIn .7s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--i)*.3s)}
+.drumbar{display:flex;align-items:center;gap:1.4vw}
+.drummer{width:min(7vw,15vh);animation:shake .16s linear infinite}
+.ring.hot{animation:pulse .5s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scale(1.08);box-shadow:0 0 30px rgba(184,50,31,.7)}}
+.pot.bump{animation:bump .5s cubic-bezier(.3,1.8,.5,1)}
+.pot .eu{display:block;font:italic clamp(12px,.9vw,17px) var(--fell);color:var(--red)}
+.st-t.win{animation:pop .7s cubic-bezier(.3,1.6,.5,1) both;color:#ffe3a6}
+.podium div{animation:dropIn .7s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(.4s + (2 - var(--k))*.35s)}
+.podium em{transform-origin:bottom;animation:grow .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.4s + (2 - var(--k))*.35s)}
+@keyframes grow{from{transform:scaleY(0)}to{transform:none}}
+#gStage.still>*,#gStage.still .dealrow .card,#gStage.still .pc.drop,#gStage.still .podium div,#gStage.still .podium em,#gStage.still .st-t.win{animation:none}
+.podium span small{display:block;font:600 clamp(12px,.9vw,17px) var(--sans);color:var(--iv)}
+.flash.show{animation:flashIn .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes flashIn{from{transform:translate(-50%,-30px) scale(.7)}to{transform:translate(-50%,0) scale(1)}}
+.tvp{transition:box-shadow .3s,border-color .3s}
+#gTop .mcn .crn{color:var(--gold2)}
+.tvp .nm .crn{width:1em;height:.8em}
+.ph .pm b.bump{display:block;animation:bump .45s cubic-bezier(.3,1.8,.5,1)}
+.ph .pn small .crn{width:1.2em;height:.95em}
+.join .jcard{width:110px;margin:0 auto 6px;transform:rotate(-4deg);animation:pop .6s cubic-bezier(.3,1.6,.5,1) both}
+.join .codein{letter-spacing:.3em;text-transform:uppercase;font-weight:800}
+.join .codein.err{border-color:#e0566a;animation:shake .16s linear 3}
 @media (max-width:900px){
   #setup.on{height:auto;min-height:100vh;padding:14px}
   .stepper span{display:none}.stepper button{width:auto}
-  .cols,.presets,.groups,.sprules,.pil,.who,.tips,.guide,.tld,.always,.sum{grid-template-columns:1fr}
+  .cols,.presets,.groups,.sprules,.always,.sum,.gs,.pcols,.merc,.eurbar,.ga-ruoli{grid-template-columns:1fr}.gdots span{display:none}.gdots button{width:44px}
   .nums{grid-template-columns:1fr 1fr}
   .tl{grid-template-columns:repeat(5,minmax(0,1fr))}.tl span{display:none}
   .gnav{border-right:0;border-bottom:1.5px solid #d8b878;padding:0 0 10px;flex-direction:row;flex-wrap:wrap}.gnav h2{width:100%}
@@ -383,6 +524,8 @@ section{display:none}section.on{display:block}
 </style>
 </head>
 <body class="tv">
+<canvas id="snow" aria-hidden="true"></canvas>
+<div id="fx" aria-hidden="true"></div>
 
 <main>
 <section id="cover" class="on">
@@ -476,7 +619,7 @@ async function mqttBus(role,code,bi,onMsg){
     let done=false,c;
     try{c=mqtt.connect(BROKERS[bi],{clientId:'mif_'+id,clean:true,reconnectPeriod:2500,connectTimeout:7000,
       will:role==='phone'?{topic:base+'h',payload:JSON.stringify({from:id,data:{t:'gone',id}}),qos:0,retain:false}:undefined})}catch(e){return res(null)}
-    const bus={id,code,bi,mqtt:true,onopen:null,send:(to,data)=>{try{c.publish(base+(to==='host'?'h':to==='*'?'all':'c/'+to),JSON.stringify({from:id,data}),{qos:0})}catch(e){}}};
+    const bus={id,code,bi,mqtt:true,onopen:null,end:()=>{try{c.end(true)}catch(e){}},send:(to,data)=>{try{c.publish(base+(to==='host'?'h':to==='*'?'all':'c/'+to),JSON.stringify({from:id,data}),{qos:0})}catch(e){}}};
     c.on('connect',()=>{c.subscribe(role==='host'?[base+'h']:[base+'c/'+id,base+'all']);if(!done){done=true;res(bus)}else if(bus.onopen)bus.onopen()});
     c.on('message',(t,m)=>{let x;try{x=JSON.parse(m.toString())}catch(e){return}if(!x||x.from===id)return;onMsg(x.from,x.data||{})});
     setTimeout(()=>{if(!done){done=true;try{c.end(true)}catch(e){}res(null)}},8000);
@@ -489,22 +632,21 @@ SFX.drum=()=>{for(let i=0;i<34;i++)tone(70+Math.random()*40,.09,'triangle',.07+i
 // ====================================================================
 const PH=/^#tel/.test(location.hash);
 const PRESETS={
-  veloce:{t:'Veloce',s:'Una mano rapida, perfetta per rompere il ghiaccio',v:{start:60,price:10,per:2,extra:2,prizes:2,secs:12}},
-  classica:{t:'Classica',s:'Il giusto equilibrio tra aste e trattative',v:{start:100,price:10,per:3,extra:4,prizes:3,secs:15}},
-  lunga:{t:'Lunga',s:'Più carte, più premi, più affari da chiudere',v:{start:150,price:10,per:4,extra:6,prizes:4,secs:18}}};
-const DEF=Object.assign({mode:'classica',blind:false,secret:false,tax:false,cap:false},PRESETS.classica.v);
+  mezza:{t:'Mezza fiera',img:'lepre',s:'Svelta ma completa: perfetta dopo cena',v:{start:80,price:10,per:3,extra:3,prizes:2,secs:13}},
+  gran:{t:'Gran fiera',img:'leone',s:'Più carte, più premi, più affari da chiudere',v:{start:120,price:10,per:4,extra:5,prizes:3,secs:16}}};
+const DEF=Object.assign({mode:'mezza',eur:0,blind:false,secret:false,tax:false,cap:false},PRESETS.mezza.v);
 const SPLIT={1:[100],2:[60,40],3:[50,30,20],4:[40,30,20,10],5:[35,25,20,12,8]};
 const LIM={start:[50,500,10],price:[1,50,1],per:[1,6,1],extra:[0,10,1],prizes:[1,5,1],secs:[8,30,1]};
 const GROUPS=[['Le fiches',[['start','Fiches iniziali','uguali per tutti'],['price','Prezzo di una carta','distribuzione e base d\'asta']]],
   ['Le carte',[['per','Carte a testa','date a prezzo fisso'],['extra',"Carte all'incanto",'al miglior offerente']]],
   ['Premi e tempo',[['prizes','Carte premio','si dividono il piatto'],['secs',"Secondi d'asta",'ripartono a ogni rilancio']]]];
 const SPECIAL=[
-  ['blind','🂠',"Asta al buio","Le carte all'incanto restano coperte: si compra a scatola chiusa e la vede solo chi la vince."],
-  ['secret','?','Saldi segreti',"Nelle ultime 5 estrazioni e nel finale le fiches degli altri spariscono dalla TV. Si gioca a sensazione."],
-  ['tax','%','Tassa del mercato',"Su ogni vendita tra giocatori il 10% va al premio principale. Più affari, finale più ricco."],
-  ['cap','6','Tetto alle carte',"Nessuno può tenere più di 6 carte vive: chi è al limite non può comprare né rilanciare."]];
-const ALWAYS=[['✦',"La carta d'oro","Parità in testa? I pari scelgono sul telefono un numero da 1 a 40, il mercante estrae una carta: vince chi ci va più vicino."],
-  ['♪','Il rullo di tamburi','Prima del premio principale, qualche secondo di suspense sulla TV.']];
+  ['blind','volpe',"Asta al buio","All'incanto le carte restano coperte: si compra a scatola chiusa."],
+  ['secret','civetta','Saldi segreti',"Nelle ultime 5 estrazioni le fiches degli altri spariscono."],
+  ['tax','forziere','Tassa del mercato',"Il 10% di ogni vendita tra giocatori va al premio principale."],
+  ['cap','asino','Tetto alle carte',"Massimo 6 carte vive a testa: chi è al limite non compra."]];
+const ALWAYS=[['campana',"La carta d'oro","Parità in testa? Vince chi sceglie il numero più vicino alla carta estratta."],
+  ['orso2','Il rullo di tamburi','Qualche secondo di suspense prima del premio principale.']];
 const CAP=6,TAXP=10;
 const STEPS=['Come si gioca','Mazzo','Giocatori','Mercante','Formato','Regole speciali','Riepilogo'];
 const PHASE={lobby:'Preparazione',deal:'Distribuzione',incanto:"All'incanto",premi:'I premi',estrazioni:'Estrazioni',finale:'Si scoprono i premi',spareggio:"La carta d'oro",classifica:'Classifica'};
@@ -516,7 +658,7 @@ const CODE=(()=>{let c=ls.get('code',null);if(!c||!/^[a-z0-9]{5}$/.test(c)){c=ri
 const conn={};
 let demoPhone=null;
 
-function fresh(){return{ph:'lobby',step:0,deck:deckType,cfg:Object.assign({},DEF,ls.get('cfg2',{})),players:[],merc:null,pot:0,queue:[],qTot:0,auc:null,prizes:[],pile:[],drawn:[],pileTot:0,last:null,offers:[],log:[],n:0,rev:0,flash:null,drum:null,gold:null,winner:null,taxTot:0}}
+function fresh(){return{ph:'lobby',step:0,deck:deckType,cfg:Object.assign({},DEF,ls.get('cfg3',{})),players:[],merc:null,pot:0,queue:[],qTot:0,auc:null,prizes:[],pile:[],drawn:[],pileTot:0,last:null,offers:[],log:[],n:0,rev:0,flash:null,drum:null,gold:null,winner:null,taxTot:0}}
 const P=id=>S.players.find(p=>p.id===id);
 const nm=id=>{const p=P(id);return p?p.name:'?'};
 const ownerOf=c=>S.players.find(p=>p.cards.includes(c));
@@ -551,7 +693,7 @@ function startGame(){
   S.queue=ids.splice(0,e.extra);S.qTot=S.queue.length;S.per=e.per;
   S.ph='deal';log(`Distribuite ${e.per} carte a testa a ${fiches(c.price)} l'una`);
   flash('Si apre la fiera!',`${e.per} carte a testa, piatto di ${fiches(S.pot)}`);SFX.chime();
-  show('game');sync();
+  show('game');sync();FX.after(()=>{for(const p of S.players)FX.coins(tvp(p.id),$('pot'),2)});
 }
 function openAuc(card,seller,min){S.auc={card,seller,min:Math.max(1,min|0),best:null,ends:Date.now()+S.cfg.secs*1000,tot:S.cfg.secs,vals:{},blind:!seller&&S.cfg.blind};
   log(seller?`${nm(seller)} mette all'asta una carta (base ${min})`:S.auc.blind?`All'incanto una carta coperta`:`All'incanto: ${cname(card)}`);SFX.flip()}
@@ -562,6 +704,7 @@ function closeAuc(){
   if(a.best){const b=P(a.best.id),s=a.seller&&P(a.seller);b.money-=a.best.amt;
     let t=0;if(s){s.cards=s.cards.filter(c=>c!==a.card);t=payout(s,a.best.amt)}else S.pot+=a.best.amt;
     b.cards.push(a.card);
+    FX.after(()=>FX.coins(tvp(b.id),s?tvp(s.id):$('pot'),8));if(!s)potBump=true;
     log(`${b.name} si aggiudica ${a.blind?'la carta coperta':cname(a.card)} per ${fiches(a.best.amt)}${t?` (tassa ${t} al premio principale)`:''}`);flash('Aggiudicata!',`a ${b.name} per ${fiches(a.best.amt)}`);SFX.gavel();
   }else{log(a.seller?`Nessuna offerta: la carta resta a ${nm(a.seller)}`:'Nessuna offerta: la carta esce dal gioco');flash('Nessuna offerta',a.seller?`la carta resta a ${nm(a.seller)}`:'la carta esce dal gioco');SFX.dead()}
   if(S.ph==='incanto'&&!S.queue.length)log('Incanto finito: il mercante mette sul banco i premi');
@@ -593,11 +736,12 @@ function reveal(){
   const last=S.rev===S.prizes.length;
   log(`${last?'Premio principale':'Premio'} di ${fiches(pr.amt)}: ${cname(pr.card)}, vince ${o?o.name:'nessuno'}`);
   flash(o?o.name:'Nessuno',`${last?'vince il premio principale':'vince'}: ${fiches(pr.amt)}`);last?SFX.fanfare():SFX.chime();
+  FX.after(()=>{if(o)FX.coins($('pot'),tvp(o.id),last?16:8);if(last)FX.confetti(110)});
 }
 function endGame(){
   const r=rank(),top=r[0].money,tied=r.filter(p=>p.money===top);
   if(tied.length>1){S.ph='spareggio';S.gold={ids:tied.map(p=>p.id),picks:{},order:[],card:null,win:null};log(`Parità in testa a ${fiches(top)}: decide la carta d'oro`);flash('Parità in testa!',"decide la carta d'oro");SFX.chime()}
-  else{S.winner=r[0].id;S.ph='classifica';SFX.fanfare()}
+  else{S.winner=r[0].id;S.ph='classifica';SFX.fanfare();FX.after(()=>FX.confetti(160))}
 }
 function goldDraw(){
   const g=S.gold,card=Math.random()*CARTE.size|0,num=card+1;g.card=card;
@@ -624,7 +768,7 @@ function next(){
     case 'premi':S.ph='estrazioni';log('Iniziano le estrazioni. La fiera resta aperta: si vende e si compra');flash('Iniziano le estrazioni','chi trova la sua carta la perde');break;
     case 'estrazioni':if(S.auc)return;if(S.pile.length)draw();else{S.ph='finale';S.offers=[];flash('Si scoprono i premi','dal più piccolo al più grande')}break;
     case 'finale':if(S.drum)return;if(S.rev<S.prizes.length){if(S.rev===S.prizes.length-1){S.drum=Date.now()+4600;SFX.drum();log('Rullo di tamburi per il premio principale')}else reveal()}else endGame();break;
-    case 'spareggio':if(S.gold.card==null)goldDraw();else{S.winner=S.gold.win;S.ph='classifica';SFX.fanfare()}break;
+    case 'spareggio':if(S.gold.card==null)goldDraw();else{S.winner=S.gold.win;S.ph='classifica';SFX.fanfare();FX.after(()=>FX.confetti(160))}break;
     case 'classifica':S.ph='lobby';S.step=6;S.auc=null;S.winner=null;S.gold=null;for(const p of S.players){p.cards=[];p.dead=[];p.money=S.cfg.start}show('setup');break;
   }
   sync();
@@ -661,7 +805,7 @@ function reply(p,m){
   const s=P(o.from);
   if(m.ok&&s&&s.cards.includes(o.card)&&!s.dead.includes(o.card)&&p.money>=o.price&&!capped(p)){
     s.cards=s.cards.filter(c=>c!==o.card);p.cards.push(o.card);p.money-=o.price;const t=payout(s,o.price);
-    log(`${s.name} ha venduto una carta a ${p.name}${t?` (tassa ${t} al premio principale)`:''}`);flash('Affare fatto',`${s.name} vende a ${p.name}`);SFX.gavel();
+    FX.after(()=>FX.coins(tvp(p.id),tvp(s.id),6));log(`${s.name} ha venduto una carta a ${p.name}${t?` (tassa ${t} al premio principale)`:''}`);flash('Affare fatto',`${s.name} vende a ${p.name}`);SFX.gavel();
   }else log(`${p.name} rifiuta l'offerta di ${s?s.name:'?'}`);
   sync();
 }
@@ -677,7 +821,7 @@ function viewFor(p){
     auc:a?{card:a.blind?null:a.card,seller:a.seller?nm(a.seller):null,mineSell:a.seller===p.id,best:a.best?{name:nm(a.best.id),amt:a.best.amt,me:a.best.id===p.id}:null,min:a.min,left:Math.max(0,Math.ceil((a.ends-Date.now())/1000))}:null,
     inOffer:S.offers.filter(o=>o.to===p.id).map(o=>({id:o.id,from:nm(o.from),card:o.card,price:o.price})),
     outOffer:S.offers.filter(o=>o.from===p.id).map(o=>({id:o.id,to:nm(o.to),card:o.card,price:o.price})),
-    act:p.id===S.merc?actLabel():null,market:marketOpen(),drum:!!S.drum,
+    fv:fv(S.cfg),start:S.cfg.start,act:p.id===S.merc?actLabel():null,market:marketOpen(),drum:!!S.drum,
     gold:g?{me:g.ids.includes(p.id),pick:g.picks[p.id]??null,card:g.card,win:g.win?nm(g.win):null,winMe:g.win===p.id,names:g.ids.map(nm)}:null,
     last:S.log[0]||'',left:S.pile.length,tot:S.pileTot,rank:S.ph==='classifica'?rank().findIndex(q=>q.id===p.id)+1:0,
     lastDraw:S.last&&S.last.card!=null?{c:S.last.card,mine:S.last.owner===p.id}:null};
@@ -704,101 +848,151 @@ setInterval(()=>{
 function show(id){document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('on',s.id===id));if(id==='setup')renderSetup();if(id==='cover')renderCover();if(id==='game')renderTV()}
 function renderCover(){const sv=ls.get('state',null);$('bResume').hidden=!(sv&&sv.ph&&!['lobby','classifica'].includes(sv.ph))}
 
-// ----- COME SI GIOCA (pagina a sé, usata nella preparazione e durante la partita) -----
+// ----- elementi grafici comuni -----
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CR='<svg class="crn" viewBox="0 0 24 18" aria-hidden="true"><path d="M2 5l5 4 5-8 5 8 5-4-2 10H4z" fill="currentColor"/><rect x="4" y="15.3" width="16" height="2.4" rx="1" fill="currentColor"/></svg>';
+const pic=(n,cls='')=>`<div class="card ${cls}"><img src="img/${n}.webp" alt="" draggable="false"></div>`;
+const fv=c=>c.eur>0?c.eur/c.start:0;
+const euro=x=>(Math.round(x*100)/100).toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const eurOf=(f,c)=>euro(f*fv(c||S.cfg));
 const ICO={
   tv:'<svg viewBox="0 0 64 52" fill="none" stroke="#8e1c12" stroke-width="3.5" stroke-linejoin="round"><rect x="3" y="3" width="58" height="36" rx="4"/><path d="M22 49h20M32 39v10"/><path d="M14 31l8-10 7 7 6-9 9 12" stroke="#c48f2e"/></svg>',
   phone:'<svg viewBox="0 0 40 64" fill="none" stroke="#8e1c12" stroke-width="3.5"><rect x="3" y="3" width="34" height="58" rx="6"/><rect x="11" y="14" width="18" height="26" rx="2" stroke="#c48f2e"/><path d="M16 53h8"/></svg>',
   crown:'<svg viewBox="0 0 64 52" fill="#8e1c12"><path d="M6 16l14 12 12-22 12 22 14-12-6 28H12z"/><rect x="12" y="45" width="40" height="5" rx="2" fill="#c48f2e"/></svg>'};
-const CH=['Lo scopo','Chi fa cosa','Le fasi','Fiches e premi','Regole speciali','Consigli'];
-const PHS=[
-  {t:'Distribuzione',s:'carte a prezzo fisso',ill:'bbb',p:["Ognuno riceve lo stesso numero di carte e le paga al prezzo stabilito.","<b class='r'>Tutte le fiches spese vanno nel piatto</b>: è il montepremi della partita.","Le carte arrivano sul telefono: gli altri sanno quante ne hai, non quali."]},
-  {t:'Incanto',s:'aste al rialzo',ill:[12],p:["Alcune carte vanno all'asta una alla volta, con base uguale al prezzo di una carta.","Si rilancia dal telefono. <b class='r'>Il tempo riparte a ogni offerta</b>; il mercante può battere l'asta prima.","Le fiches dell'incanto vanno nel piatto. Senza offerte la carta esce dal gioco."]},
-  {t:'Premi',s:'carte coperte',ill:'bbb',p:["Dal secondo mazzo il mercante mette sul banco alcune carte coperte: sono i premi.","Il piatto si divide tra loro. <b class='r'>Il premio più ricco si scopre per ultimo.</b>","Da questo momento la fiera è aperta: si vende e si compra."]},
-  {t:'Estrazioni',s:'chi la trova, la perde',ill:[35],dead:1,p:["Il mercante gira le altre carte una alla volta. <b class='r'>Chi ha la carta uguale la perde.</b>","Tra un'estrazione e l'altra puoi vendere una carta a chi vuoi, al prezzo che decidi, o metterla all'asta.","Sulla TV si vede che c'è stato un affare, mai quale carta è passata di mano."]},
-  {t:'Finale',s:'si scoprono i premi',ill:[24],p:["Finito il mazzo, i premi si scoprono dal più piccolo al più grande, con il rullo di tamburi per l'ultimo.","<b class='r'>Chi ha la carta uguale incassa il premio.</b>","Vince chi ha più fiches. Se in testa c'è parità, decide la carta d'oro."]}];
-const G={c:0,ph:0};
-function guideHTML(d){
-  const cfg=S?S.cfg:DEF,n=S&&S.players.length>=2?S.players.length:8,e=eff(cfg,n);
-  let b='';
-  switch(G.c){
-    case 0:b=`<h2>Lo scopo del gioco</h2><p class="lead">Si comprano carte, si vendono al momento giusto e si spera che non escano. Vince chi chiude la partita con più fiches.</p>
-      <div class="pil">${[[12,'Compra',"All'inizio ricevi qualche carta a prezzo fisso. Altre si conquistano all'incanto, rilanciando dal telefono."],[24,'Vendi',"Durante le estrazioni cedi una carta a chi vuoi, al prezzo che decidi, oppure la metti all'asta."],[27,'Resisti',"Chi tiene fino alla fine una carta uguale a un premio coperto incassa le fiches di quel premio."]].map(([c,t,x])=>`<div>${face(c,d)}<h3>${t}</h3><p>${x}</p></div>`).join('')}</div>
-      <div class="banner">Le fiches sono virtuali: il gioco tiene tutti i conti, nessuno deve contare niente.</div>`;break;
-    case 1:b=`<h2>Chi fa cosa</h2><p class="lead">Tre ruoli, ognuno con il suo schermo. Le carte di ciascuno restano segrete fino alla fine.</p>
-      <div class="who"><div>${ICO.tv}<small>La TV</small><h3>Il banco della fiera</h3><ul><li><p>Mostra aste, estrazioni, piatto e premi.</p></li><li><p>Non mostra mai le carte di nessuno.</p></li></ul></div>
-      <div>${ICO.phone}<small>Il tuo telefono</small><h3>Il tuo mazzo segreto</h3><ul><li><p>Vedi solo le tue carte e le tue fiches.</p></li><li><p>Da qui rilanci, vendi e rispondi alle offerte.</p></li></ul></div>
-      <div>${ICO.crown}<small>Il mercante</small><h3>Conduce e gioca</h3><ul><li><p>Apre l'incanto, batte le aste, gira le carte.</p></li><li><p>Intanto compra e vende come tutti, senza vedere le carte degli altri.</p></li></ul></div></div>`;break;
-    case 2:{const f=PHS[G.ph];const ill=f.ill==='bbb'?`<div class="ill n3">${back(d)+back(d)+back(d)}</div>`:`<div class="ill">${face(f.ill[0],d,f.dead?'dead':'')}</div>`;
-      b=`<h2>Le cinque fasi</h2><p class="lead">Tocca una fase per vederla nel dettaglio.</p>
-      <div class="tl">${PHS.map((x,i)=>`<button data-gp="${i}" class="${i===G.ph?'on':''}"><i>${i+1}</i><b>${x.t}</b><span>${x.s}</span></button>`).join('')}</div>
-      <div class="tld">${ill}<div><h3>${G.ph+1}. ${f.t}</h3><ol>${f.p.map(x=>`<li><p>${x}</p></li>`).join('')}</ol></div></div>`;break}
-    case 3:b=`<h2>Fiches e premi</h2><p class="lead">I numeri della partita${S&&S.players.length>=2?` con ${n} giocatori`:', per esempio con 8 giocatori'}, nel formato scelto.</p>
-      <div class="nums"><div><b>${cfg.start}</b><span>fiches a testa all'inizio</span></div><div><b>${cfg.price}</b><span>prezzo di una carta</span></div><div><b>${e.per}</b><span>carte a testa</span></div><div><b>~${e.pot}</b><span>fiches nel piatto</span></div></div>
-      <h3>Come si divide il piatto tra ${e.prizes} ${e.prizes===1?'premio':'premi'}</h3>
-      <div class="split">${SPLIT[e.prizes].slice().reverse().map((x,i,a)=>`<div style="flex:${x}">${i===a.length-1?'principale ':''}${x}%</div>`).join('')}</div>
-      <p>Le fiches dell'incanto si aggiungono al piatto. Le vendite tra giocatori invece passano da uno all'altro${cfg.tax?`, tranne il ${TAXP}% che va al premio principale`:''}.</p>
-      <p>Chi resta senza carte vive non è fuori: può ancora comprare fino all'ultima estrazione.</p>`;break;
-    case 4:b=`<h2>Regole speciali</h2><p class="lead">Si scelgono prima di iniziare. Quelle attive in questa partita sono segnate in rosso.</p>
-      <div class="sprules">${SPECIAL.map(([k,i,t,x])=>`<div class="sr${cfg[k]?' on':''}" style="cursor:default"><span class="ico">${i}</span><div><b>${t}</b><span>${x}</span></div><span class="mut" style="font:600 14px var(--sans)">${cfg[k]?'attiva':'non attiva'}</span></div>`).join('')}</div>
-      <div class="always"><h3>Sempre attive</h3>${ALWAYS.map(([i,t,x])=>`<div class="al"><i>${i}</i><div><b>${t}</b><span>${x}</span></div></div>`).join('')}</div>`;break;
-    case 5:b=`<h2>Consigli del mercante</h2><p class="lead">Quattro cose da sapere per non farsi spennare.</p>
-      <div class="tips">${[["Più il mazzo si assottiglia, più una carta viva vale: ha sempre più probabilità di essere un premio."],["All'incanto non si compra a qualsiasi prezzo: conta quante carte restano da estrarre prima di rilanciare."],["Vendere a un prezzo onesto è spesso meglio che perdere la carta all'estrazione successiva."],["Il bluff è ammesso: a voce si può dire tutto, sul telefono si vede solo la verità."]].map((x,i)=>`<div><i>${i+1}</i><p>${x[0]}</p></div>`).join('')}</div>`;break;
+
+// effetti per il pubblico: coriandoli, monete che volano, neve
+const FX={
+  confetti(n=90){if(RM)return;const l=$('fx'),C=['#e0a84a','#ffd58a','#b8321f','#8e1c12','#3d6b2c','#f6e7c3'];
+    for(let i=0;i<n;i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${Math.random()*100}vw;background:${C[i%6]};--dx:${((Math.random()-.5)*30).toFixed(1)}vw;--rot:${(Math.random()*900-450)|0}deg;animation-duration:${(2.6+Math.random()*1.8).toFixed(2)}s;animation-delay:${(Math.random()*.6).toFixed(2)}s;width:${6+Math.random()*8|0}px;height:${8+Math.random()*10|0}px`;l.appendChild(e);setTimeout(()=>e.remove(),5600)}},
+  coins(from,to,n=10){if(RM||!from||!to||!from.getBoundingClientRect)return;const a=from.getBoundingClientRect(),b=to.getBoundingClientRect();if(!a.width||!b.width)return;
+    for(let i=0;i<n;i++){const e=document.createElement('i');e.className='coinf';const x0=a.left+a.width/2+(Math.random()-.5)*a.width*.4,y0=a.top+a.height/2+(Math.random()-.5)*a.height*.3;
+      e.style.left=x0+'px';e.style.top=y0+'px';$('fx').appendChild(e);const dx=b.left+b.width/2-x0,dy=b.top+b.height/2-y0;
+      const an=e.animate([{transform:'translate(0,0) scale(.6)',opacity:0},{transform:`translate(${dx*.45}px,${dy*.45-110}px) scale(1.15)`,opacity:1,offset:.45},{transform:`translate(${dx}px,${dy}px) scale(.7)`,opacity:.15}],{duration:950,delay:i*60,easing:'cubic-bezier(.3,.6,.4,1)',fill:'both'});
+      an.onfinish=()=>e.remove();setTimeout(()=>e.remove(),2500)}},
+  after(fn){setTimeout(fn,40)}
+};
+const tvp=id=>document.querySelector(`#gRight [data-p="${id}"]`);
+(function snow(){if(RM||PH)return;const cv=$('snow'),x=cv.getContext('2d');let W,H,F=[];
+  const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};rs();addEventListener('resize',rs);
+  for(let i=0;i<70;i++)F.push({x:Math.random(),y:Math.random(),r:.6+Math.random()*2.2,s:.15+Math.random()*.5,o:Math.random()*6});
+  (function f(t){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,248,230,.75)';for(const p of F){p.y+=p.s/H*1.6;if(p.y>1.02){p.y=-.02;p.x=Math.random()}const px=(p.x+Math.sin(t/2600+p.o)*.012)*W;x.globalAlpha=.25+p.r/5;x.beginPath();x.arc(px,p.y*H,p.r,0,7);x.fill()}requestAnimationFrame(f)})(0);})();
+
+// ----- COME SI GIOCA: sette schede brevi, animate e interattive -----
+const GS=[
+  {k:'Lo scopo',t:'Vince chi ha più fiches',p:"Compra carte, vendile al momento giusto, tienile fino alla fine. <b class='r'>Chi chiude con più fiches vince.</b>",a:'scopo'},
+  {k:'I ruoli',t:'Tre schermi, un banco',p:"La TV è il banco della fiera. <b class='r'>Le tue carte le vedi solo tu</b>, sul telefono.",a:'ruoli'},
+  {k:'Distribuzione',t:'Si comprano le carte',p:"Tutti comprano lo stesso numero di carte a prezzo fisso. <b class='r'>Le fiches spese vanno nel piatto.</b>",a:'deal'},
+  {k:'Incanto',t:"Si va all'asta",p:"Altre carte vanno all'asta: si rilancia dal telefono. <b class='r'>Il tempo riparte a ogni offerta.</b>",a:'asta'},
+  {k:'Premi',t:'I premi coperti',p:"Alcune carte restano coperte e si dividono il piatto. <b class='r'>La più ricca si scopre per ultima.</b>",a:'premi'},
+  {k:'Estrazioni',t:'Chi la trova, la perde',p:"Il mercante gira le carte: <b class='r'>se esce la tua, la perdi.</b> Prima puoi venderla a chi vuoi.",a:'estr'},
+  {k:'Finale',t:'Il gran finale',p:"Si scoprono i premi, l'ultimo con il rullo di tamburi. <b class='r'>Chi ha la carta uguale incassa.</b>",a:'fine'}];
+const G={c:0};
+function gAnim(a){
+  const bk='<img src="img/retro.webp" alt="">';
+  switch(a){
+    case 'scopo':return`<div class="ga ga-scopo">${pic('forziere','glow')}${[...Array(10)].map((_,i)=>`<i class="coin" style="--x:${((i*37)%84)-42}%;--d:${(i*.22).toFixed(2)}s"></i>`).join('')}</div>`;
+    case 'ruoli':return`<div class="ga ga-ruoli">${[[ICO.tv,'La TV','aste, estrazioni, premi'],[ICO.phone,'Il tuo telefono','le tue carte, segrete'],[ICO.crown,'Il mercante','conduce e intanto gioca']].map(([i,t,s],k)=>`<div style="--d:${k*.3}s">${i}<b>${t}</b><span>${s}</span></div>`).join('')}</div>`;
+    case 'deal':return`<div class="ga ga-deal">${[0,1,2,3,4].map(i=>`<div class="card" style="--r:${(i-2)*11}deg;--x:${(i-2)*58}%;--y:${Math.abs(i-2)*6}%;--d:${(i*.16).toFixed(2)}s">${bk}</div>`).join('')}<span class="pill">10 fiches l'una → nel piatto</span></div>`;
+    case 'asta':return`<div class="ga ga-asta">${pic('campana')}<div class="bidbox"><small>offerta più alta</small><b data-tick>10</b><span data-who>Anna</span></div><span class="stamp">Aggiudicata!</span></div>`;
+    case 'premi':return`<div class="ga ga-premi">${[20,30,50].map((x,i)=>`<div style="--d:${(i*.3).toFixed(1)}s"><div class="card${i===2?' big':''}">${bk}</div><b>${x}%</b><span>${i===2?'principale':'del piatto'}</span></div>`).join('')}</div>`;
+    case 'estr':return`<div class="ga ga-estr"><div class="flipc"><div class="card fb">${bk}</div><div class="card ff"><img src="img/gallo.webp" alt=""></div></div><span class="stamp">Uscita!</span><span class="pill">chi ha il Gallo lo perde</span></div>`;
+    case 'fine':return`<div class="ga ga-fine">${pic('orso2','drum')}<div class="rev">${pic('forziere','glow')}<b>+ 125 fiches</b></div></div>`;
   }
-  return`<div class="guide"><nav class="gnav"><h2>Come si gioca</h2>${CH.map((x,i)=>`<button data-gc="${i}" class="${i===G.c?'on':''}"><em>${'I II III IV V VI'.split(' ')[i]}</em>${x}</button>`).join('')}</nav><div class="gbody">${b}${G.c<CH.length-1?`<button class="gnext" data-gc="${G.c+1}">Avanti: ${CH[G.c+1]} →</button>`:''}</div></div>`;
 }
-function guideClick(e){const c=e.target.closest('[data-gc]'),p=e.target.closest('[data-gp]');if(c){G.c=+c.dataset.gc;return true}if(p){G.ph=+p.dataset.gp;return true}return false}
-function openGuide(){G.c=0;$('guideIn').innerHTML=guideHTML(S?S.deck:deckType);$('guideOv').hidden=false;$('guideX').focus()}
-$('guideOv').onclick=e=>{if(e.target===$('guideOv')){$('guideOv').hidden=true;return}if(guideClick(e)){$('guideIn').innerHTML=guideHTML(S?S.deck:deckType);$('guideOv').querySelector('.gdlg').scrollTop=0}};
+let tickT=0;
+function gStart(root){
+  clearTimeout(tickT);const b=root.querySelector('[data-tick]');if(!b||RM)return;
+  const seq=[[10,'Anna'],[12,'Marco'],[15,'Giulia'],[20,'Marco']];let i=0;
+  const go=()=>{const [v,w]=seq[i];b.textContent=v;root.querySelector('[data-who]').textContent=w;b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');SFX.bid&&i&&tone(880,.05,'sine',.05);if(++i<seq.length)tickT=setTimeout(go,620)};go();
+}
+function guideHTML(over){
+  const s=GS[G.c],last=G.c===GS.length-1;
+  return`<div class="guide2"><nav class="gdots" aria-label="Regole">${GS.map((x,i)=>`<button data-gc="${i}" class="${i===G.c?'on':i<G.c?'done':''}"><i>${i<G.c?'✓':i+1}</i><span>${x.k}</span></button>`).join('')}</nav>
+  <div class="gs" data-k="${G.c}"><button class="gstage" data-replay="1" aria-label="Rivedi l'animazione">${gAnim(s.a)}<em class="replay">↻ tocca per rivedere</em></button>
+  <div class="gt"><span class="gnum">${G.c+1}<small>/${GS.length}</small></span><h2>${s.t}</h2><p class="big">${s.p}</p>
+  <div class="gnavb"><button class="btn ghost" data-gc="${G.c-1}" ${G.c?'':'disabled'}>‹ Indietro</button>${last?(over?'<button class="btn redb" data-gclose="1">Torna alla partita</button>':'<span class="mut gend">Ora prepariamo la partita ›</span>'):`<button class="btn redb" data-gc="${G.c+1}">Avanti ›</button>`}</div></div></div></div>`;
+}
+function guideClick(e){const c=e.target.closest('[data-gc]'),r=e.target.closest('[data-replay]');if(c&&!c.disabled){G.c=Math.max(0,Math.min(GS.length-1,+c.dataset.gc));return true}if(r)return true;return false}
+function drawGuideOv(){$('guideIn').innerHTML=guideHTML(true);gStart($('guideIn'))}
+function openGuide(){G.c=0;drawGuideOv();$('guideOv').hidden=false;$('guideX').focus()}
+$('guideOv').onclick=e=>{if(e.target===$('guideOv')||e.target.closest('[data-gclose]')){$('guideOv').hidden=true;return}if(guideClick(e))drawGuideOv()};
 $('guideX').onclick=()=>{$('guideOv').hidden=true};
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('guideOv').hidden)$('guideOv').hidden=true});
+addEventListener('keydown',e=>{
+  const ov=!$('guideOv').hidden,st=$('setup').classList.contains('on')&&S&&S.step===0;
+  if(ov&&e.key==='Escape'){$('guideOv').hidden=true;return}
+  if(!(ov||st)||e.target.closest('input,select'))return;
+  const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;
+  const n=G.c+d;if(n<0||n>=GS.length)return;G.c=n;ov?drawGuideOv():renderSetup();
+});
 
 // ----- PREPARAZIONE A PASSI -----
-const FAN={classico:[12,27,35,24,26],natale:[6,15,35,30,14]};
-let SPIN=null,spinning=false;
+const FAN={classico:[12,27,35,24,26],natale:[2,3,4,26,9]};
+let SPIN=null,spinning=false,lastStep=-1,lastMerc=null,persOpen=false;
 function canReach(i){return i<=2||(S&&S.players.length>=2)}
+function joinLink(){return BUS&&BUS.mqtt?BASE+'#tel-'+CODE+'-'+BUS.bi:BASE+'#tel'}
 function renderSetup(){
   if(!S)return;const st=S.step,d=deckType;
   $('stepper').innerHTML=STEPS.map((x,i)=>`<li class="${i<st?'done':''}${i===st?' on':''}"><button data-st="${i}" ${canReach(i)?'':'disabled'}><i>${i<st?'✓':i+1}</i><span>${x}</span></button></li>`).join('');
   const n=S.players.length,c=S.cfg,e=eff(c,n);
   let h='',hint='';
   switch(st){
-    case 0:h=guideHTML(d);hint='Leggete insieme le regole, oppure passate subito alla preparazione';break;
+    case 0:h=guideHTML(false);hint='Frecce ← → per scorrere · oppure passate subito alla preparazione';break;
     case 1:h=`<div class="sh"><div><small>Passo 2 di ${STEPS.length}</small><h2>Scegli il mazzo</h2><p class="lead">Quaranta carte in doppia copia: una serie si compra, l'altra decide chi perde e chi vince.</p></div></div>
-      <div class="cols">${[['classico','Mazzo classico',"I personaggi e gli animali della fiera: il suonatore, la civetta, l'oca, il pavone, l'orso e gli altri."],['natale','Mazzo di Natale',"La stessa fiera con dodici ospiti delle feste: Babbo Natale, la Befana, la renna, lo schiaccianoci, il panettone."]].map(([k,t,x])=>`<button class="opt${d===k?' on':''}" data-deck="${k}"><i class="ck">✓</i><div class="fan">${FAN[k].map((cc,i)=>`<div class="card" style="--r:${(i-2)*9}deg;--y:${Math.abs(i-2)*8}%">${CARTE.face(cc,k)}</div>`).join('')}</div><b>${t}</b><span>${x}</span></button>`).join('')}</div>`;
+      <div class="cols">${[['classico','Mazzo classico',"Gli animali e le figure della fiera: la volpe, il leone, l'elefante, il forziere, il castello."],['natale','Mazzo di Natale',"La stessa fiera con dodici ospiti delle feste: Babbo Natale, la Befana, la renna, lo schiaccianoci."]].map(([k,t,x])=>`<button class="opt deck${d===k?' on':''}" data-deck="${k}"><i class="ck">✓</i><div class="fan">${FAN[k].map((cc,i)=>`<div class="card" style="--r:${(i-2)*9}deg;--y:${Math.abs(i-2)*8}%;--i:${i}">${CARTE.face(cc,k)}</div>`).join('')}</div><b>${t}</b><span>${x}</span></button>`).join('')}</div>`;
       hint='Il mazzo si può cambiare a ogni partita';break;
-    case 2:h=`<div class="sh"><div><small>Passo 3 di ${STEPS.length}</small><h2>Entrate in fiera</h2><p class="lead">Ognuno inquadra il QR con il proprio telefono e scrive il suo nome. Niente app, niente account.</p></div><div style="text-align:right"><span class="count">${n}</span> <span class="mut" style="font:italic 20px var(--fell)">di 12 giocatori</span></div></div>
-      <div class="cols" style="--n:1;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr)"><div class="qrbox"><div id="qr" class="qr"></div><div class="url" id="qrUrl"></div><p class="note" id="qrNote"></p></div>
-      <div style="display:flex;flex-direction:column;gap:14px"><div class="ptiles">${n?S.players.map((p,i)=>`<div class="pt"><i class="dot${p.on||isBot(p.id)?'':' off'}"></i>${av(p,i)}<span class="nm">${esc(p.name)}</span><button class="rm" data-del="${esc(p.id)}" aria-label="Togli ${esc(p.name)}" title="Togli">✕</button></div>`).join(''):`<div class="empty">Ancora nessuno. Appena qualcuno entra, il suo nome compare qui.</div>`}</div>
-      <div style="margin-top:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn ghost" data-demo="1">${DEMO?'Togli i giocatori virtuali':'Prova con giocatori virtuali'}</button><p class="note" style="flex:1">${DEMO?'Tu giochi dal telefono a lato, gli altri sono virtuali.':'Per una prova da soli: tu dal telefono a lato, sei avversari virtuali.'}</p></div></div></div>`;
+    case 2:h=`<div class="sh"><div><small>Passo 3 di ${STEPS.length}</small><h2>Entrate in fiera</h2><p class="lead">Tre modi per entrare: scegliete il più comodo. Niente app, niente account.</p></div><div class="cnt2"><span class="count">${n}</span><span>di 12 giocatori</span></div></div>
+      <div class="pcols"><div class="joins">
+        <div class="jw jqr"><span class="jn">1</span><div><h3>Inquadra il QR</h3><p class="note">Con la fotocamera del telefono.</p></div><div id="qr" class="qr"></div></div>
+        <div class="jw"><span class="jn">2</span><div><h3>Scrivi l'indirizzo</h3><div class="addr" id="jAddr"></div><p class="note" id="jCodeL">poi inserisci il codice <b class="code" id="jCode"></b></p></div></div>
+        <div class="jw"><span class="jn">3</span><div><h3>Manda il link nel gruppo</h3><p class="note">Su WhatsApp: si entra con un tocco.</p><div class="jbtn"><button class="btn ghost" data-copy="1">Copia il link</button>${navigator.share?'<button class="btn ghost" data-share="1">Condividi</button>':''}<span class="ok" id="cpOk"></span></div></div></div>
+        <p class="note" id="qrNote"></p></div>
+      <div class="pside"><div class="ptiles">${n?S.players.map((p,i)=>`<div class="pt pin" style="--i:${i}"><i class="dot${p.on||isBot(p.id)?'':' off'}"></i>${av(p,i)}<span class="nm">${esc(p.name)}</span><button class="rm" data-del="${esc(p.id)}" aria-label="Togli ${esc(p.name)}" title="Togli">✕</button></div>`).join(''):`<div class="empty">${pic('lattante','tiny')}<span>Ancora nessuno. Appena qualcuno entra, il suo nome compare qui.</span></div>`}</div>
+      <div class="demo-row"><button class="btn ghost" data-demo="1">${DEMO?'Togli i giocatori virtuali':'Prova con giocatori virtuali'}</button><p class="note">${DEMO?'Tu giochi dal telefono a lato, gli altri sono virtuali.':'Per una prova da soli, con sei avversari virtuali.'}</p></div></div></div>`;
       hint=n<2?'Servono almeno 2 giocatori per andare avanti':n<5?'Si può giocare, ma da 5 in su è più divertente':'Ottimo numero: si può andare avanti';break;
-    case 3:h=`<div class="sh"><div><small>Passo 4 di ${STEPS.length}</small><h2>Chi fa il mercante?</h2><p class="lead">Il mercante conduce la partita dal suo telefono e intanto gioca come tutti.</p></div><button class="btn redb" data-draw="1" ${spinning?'disabled':''}>Estrai a sorte</button></div>
-      <div class="cols" style="grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)"><ul class="roles"><li><i>♛</i><p>Apre l'incanto, batte le aste e gira le carte: <b class="r">il ritmo lo decide lui</b>.</p></li><li><i>⚖</i><p>Compra, vende e rilancia come gli altri. Non vede le carte di nessuno.</p></li><li><i>☞</i><p>Meglio sceglierne uno a suo agio con il telefono e con la voce da banditore.</p></li></ul>
-      <div class="ptiles">${S.players.map((p,i)=>`<button class="pt mt${(SPIN?SPIN===p.id:S.merc===p.id&&!spinning)?(spinning?' spin':' on'):''}" data-merc="${esc(p.id)}">${av(p,i)}<span class="nm">${esc(p.name)}</span><span class="cr">♛</span></button>`).join('')}</div></div>`;
-      hint=S.merc&&P(S.merc)?`Il mercante è ${P(S.merc).name}`:'Tocca un nome o estrai a sorte';break;
-    case 4:h=`<div class="sh"><div><small>Passo 5 di ${STEPS.length}</small><h2>Il formato della partita</h2><p class="lead">Scegli un formato pronto. Se serve, ritocca i numeri qui sotto.</p></div></div>
-      <div class="presets">${Object.entries(PRESETS).map(([k,p])=>{const x=eff(Object.assign({},c,p.v),n);return`<button class="opt${c.mode===k?' on':''}" data-preset="${k}"><i class="ck">✓</i><b>${p.t}</b><span>${p.s}</span><div class="keys"><span><em>${p.v.start}</em> fiches</span><span><em>${x.per}</em> carte a testa</span><span><em>${p.v.extra}</em> all'incanto</span><span><em>${p.v.prizes}</em> premi</span></div><span class="min">circa ${x.min} minuti</span></button>`}).join('')}</div>
-      <div class="groups">${GROUPS.map(([t,a])=>`<div class="grp"><h3>${t}</h3>${a.map(([k,l,s])=>`<div class="set"><b>${l}</b><div class="step"><button data-k="${k}" data-d="-1" aria-label="Meno">−</button><output>${c[k]}</output><button data-k="${k}" data-d="1" aria-label="Più">+</button></div><small>${k==='per'&&e.per<c.per?`con ${n} giocatori ne bastano ${e.per}`:k==='prizes'?'piatto diviso '+SPLIT[c.prizes].join(' · ')+' %':s}</small></div>`).join('')}</div>`).join('')}</div>`;
-      hint=c.mode==='custom'?`Formato personalizzato · circa ${e.min} minuti`:`Formato ${PRESETS[c.mode].t.toLowerCase()} · circa ${e.min} minuti`;break;
-    case 5:h=`<div class="sh"><div><small>Passo 6 di ${STEPS.length}</small><h2>Regole speciali</h2><p class="lead">Facoltative: rendono la partita più tesa. Si attivano con un tocco.</p></div></div>
-      <div class="sprules">${SPECIAL.map(([k,i,t,x])=>`<button class="sr${c[k]?' on':''}" data-sp="${k}" aria-pressed="${!!c[k]}"><span class="ico">${i}</span><div><b>${t}</b><span>${x}</span></div><i class="sw"></i></button>`).join('')}</div>
-      <div class="always"><h3>Sempre attive</h3>${ALWAYS.map(([i,t,x])=>`<div class="al"><i>${i}</i><div><b>${t}</b><span>${x}</span></div></div>`).join('')}</div>`;
+    case 3:{const m=P(S.merc),fresh=!spinning&&m&&lastMerc!==S.merc;
+      h=`<div class="merc"><div class="mhero"><div class="mimg"></div><div class="mcap"><small>Passo 4 di ${STEPS.length}</small><h2>Chi fa il mercante?</h2><p>Conduce dal telefono: apre le aste, gira le carte, scopre i premi. <b class="r">E intanto gioca come tutti.</b></p></div></div>
+      <div class="mright"><div class="mtop"><p class="lead">Tocca un nome oppure lasciate decidere alla sorte.</p><button class="btn redb" data-draw="1" ${spinning||n<1?'disabled':''}>Estrai a sorte</button></div>
+      <div class="ptiles">${S.players.map((p,i)=>{const on=SPIN?SPIN===p.id:S.merc===p.id&&!spinning;return`<button class="pt mt${on?(spinning?' spin':' on'):''}" data-merc="${esc(p.id)}">${av(p,i)}<span class="nm">${esc(p.name)}</span><span class="cr">${CR}</span></button>`}).join('')}</div>
+      ${m&&!spinning?`<div class="mban${fresh?' pop':''}">${CR}<span><b>${esc(m.name)}</b> è il mercante della serata</span></div>`:''}</div></div>`;
+      if(m&&!spinning)lastMerc=S.merc;
+      hint=m?`Il mercante è ${m.name}`:'Tocca un nome o estrai a sorte';break}
+    case 4:{const sumTxt=`${c.start} fiches · ${e.per} carte a testa · ${c.extra} all'incanto · ${c.prizes} premi · aste da ${c.secs}″`;
+      h=`<div class="sh"><div><small>Passo 5 di ${STEPS.length}</small><h2>Formato e posta</h2><p class="lead">Scegli quanto dura la partita e, se volete, quanto vale in euro.</p></div></div>
+      <div class="presets">${Object.entries(PRESETS).map(([k,p])=>{const x=eff(Object.assign({},c,p.v),n);return`<button class="opt pre${c.mode===k?' on':''}" data-preset="${k}"><i class="ck">✓</i>${pic(p.img)}<div><b>${p.t}</b><span>${p.s}</span><div class="keys"><span><em>${p.v.start}</em> fiches</span><span><em>${x.per}</em> carte a testa</span><span><em>${p.v.extra}</em> all'incanto</span><span><em>${p.v.prizes}</em> premi</span></div><span class="min">circa ${x.min} minuti</span></div></button>`}).join('')}</div>
+      <div class="eurbar"><div class="eh">${pic('forziere','tiny')}<div><h3>Si gioca con soldi veri?</h3><p class="note">Sposta il cursore: è la quota che ognuno versa. Le fiches si convertono da sole.</p></div></div>
+        <div class="er"><input type="range" min="0" max="30" step="1" value="${c.eur||0}" data-eur="1" aria-label="Quota a testa in euro"><div class="ticks">${[0,5,10,15,20,25,30].map(v=>`<span>${v?v+' €':'0'}</span>`).join('')}</div></div>
+        <div class="eo" id="eurOut">${eurOut(c,n)}</div></div>
+      <details class="pers" ${persOpen?'open':''}><summary><b>Personalizza i numeri</b><span>${c.mode==='custom'?'personalizzato: ':''}${sumTxt}</span></summary>
+      <div class="groups">${GROUPS.map(([t,a])=>`<div class="grp"><h3>${t}</h3>${a.map(([k,l,s])=>`<div class="set"><b>${l}</b><div class="step"><button data-k="${k}" data-d="-1" aria-label="Meno">−</button><output>${c[k]}</output><button data-k="${k}" data-d="1" aria-label="Più">+</button></div><small>${k==='per'&&e.per<c.per?`con ${n} giocatori ne bastano ${e.per}`:k==='prizes'?'piatto diviso '+SPLIT[c.prizes].join(' · ')+' %':s}</small></div>`).join('')}</div>`).join('')}</div></details>`;
+      hint=(c.mode==='custom'?'Formato personalizzato':`Formato ${PRESETS[c.mode].t}`)+` · circa ${e.min} minuti`+(c.eur?` · ${c.eur} € a testa`:'');break}
+    case 5:h=`<div class="sh"><div><small>Passo 6 di ${STEPS.length}</small><h2>Regole speciali</h2><p class="lead">Facoltative, rendono la partita più tesa. Si attivano con un tocco.</p></div></div>
+      <div class="sprules">${SPECIAL.map(([k,im,t,x])=>`<button class="sr${c[k]?' on':''}" data-sp="${k}" aria-pressed="${!!c[k]}">${pic(im,'ico')}<div><b>${t}</b><span>${x}</span></div><i class="sw"></i></button>`).join('')}</div>
+      <div class="always"><h3>Sempre attive</h3>${ALWAYS.map(([im,t,x])=>`<div class="al">${pic(im,'ico')}<div><b>${t}</b><span>${x}</span></div></div>`).join('')}</div>`;
       {const k=SPECIAL.filter(s=>c[s[0]]).length;hint=k?`${k} ${k===1?'regola speciale attiva':'regole speciali attive'}`:'Nessuna regola speciale: si gioca alla classica'}break;
-    case 6:{const m=P(S.merc);h=`<div class="sh"><div><small>Passo 7 di ${STEPS.length}</small><h2>Tutto pronto</h2><p class="lead">Controllate il riepilogo. Se va bene, il mercante può aprire la fiera.</p></div></div>
-      <div class="cols" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)"><div style="display:flex;flex-direction:column;gap:14px"><div class="sum"><div><b>${n}</b><span>giocatori</span></div><div><b>${e.per}</b><span>carte a testa a ${c.price} fiches</span></div><div><b>${e.extra}</b><span>carte all'incanto</span></div><div><b>${c.start}</b><span>fiches iniziali</span></div><div><b>${e.prizes}</b><span>premi: ${SPLIT[e.prizes].join(' · ')} %</span></div><div><b>~${e.min}′</b><span>durata stimata</span></div></div>
+    case 6:{const m=P(S.merc);h=`<div class="sh"><div><small>Passo 7 di ${STEPS.length}</small><h2>Tutto pronto</h2><p class="lead">Un ultimo sguardo. Se va bene, si apre la fiera.</p></div></div>
+      <div class="cols" style="grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)"><div style="display:flex;flex-direction:column;gap:14px"><div class="sum">${[[n,'giocatori'],[e.per,`carte a testa a ${c.price} fiches`],[e.extra,"carte all'incanto"],[c.start,'fiches iniziali'+(c.eur?` = ${c.eur} €`:'')],[e.prizes,`premi: ${SPLIT[e.prizes].join(' · ')} %`],['~'+e.min+'′','durata stimata']].map(([b,s],i)=>`<div style="--i:${i}"><b>${b}</b><span>${s}</span></div>`).join('')}</div>
         <div><h3 style="margin-bottom:6px">Regole speciali</h3><div class="tags">${SPECIAL.map(s=>`<span class="${c[s[0]]?'':'off'}">${s[2]}</span>`).join('')}<span>Carta d'oro</span><span>Rullo di tamburi</span></div></div></div>
-        <div style="display:flex;flex-direction:column;gap:14px"><div style="display:flex;gap:14px;align-items:center"><div class="card" style="width:clamp(60px,5vw,100px)">${CARTE.face(FAN[d][0],d)}</div><div><h3>${d==='natale'?'Mazzo di Natale':'Mazzo classico'}</h3><p>Mercante: <b class="r">♛ ${esc(m?m.name:'da scegliere')}</b></p></div></div>
+        <div style="display:flex;flex-direction:column;gap:14px"><div class="sdeck"><div class="fan mini">${FAN[d].slice(0,3).map((cc,i)=>`<div class="card" style="--r:${(i-1)*10}deg;--y:${Math.abs(i-1)*6}%">${CARTE.face(cc,d)}</div>`).join('')}</div><div><h3>${d==='natale'?'Mazzo di Natale':'Mazzo classico'}</h3><p>Mercante: <b class="r">${CR} ${esc(m?m.name:'da scegliere')}</b></p>${c.eur?`<p class="mut">1 fiche = ${euro(fv(c))}</p>`:''}</div></div>
         <div class="rlist">${S.players.map((p,i)=>`<span>${av(p,i)}${esc(p.name)}</span>`).join('')}</div></div></div>`;
       hint='Durante la partita la guida resta a portata di mano';break}
   }
-  $('spanel').innerHTML=h;$('sHint').textContent=hint;
+  const sp=$('spanel');sp.innerHTML=h;$('sHint').textContent=hint;
+  if(st!==lastStep){lastStep=st;sp.classList.remove('sp-in');void sp.offsetWidth;sp.classList.add('sp-in')}
   $('sBack').textContent=st===0?'Copertina':'Indietro';
   const last=st===STEPS.length-1,nb=$('sNext');
   nb.textContent=last?'Si apre la fiera':st===0?'Prepariamo la partita':`Avanti: ${STEPS[st+1]}`;
-  nb.className='btn '+(last?'redb':'gold');
-  nb.disabled=!canReach(st+1)&&!last||(st===3&&spinning)||(last&&n<2);
+  nb.className='btn '+(last?'redb go':'gold');
+  nb.disabled=!canReach(st+1)&&!last||(st===3&&(spinning||!P(S.merc)))||(last&&n<2);
+  if(st===0)gStart(sp);
   if(st===2)drawQR();
+  if(st===3&&lastMerc===S.merc&&sp.querySelector('.mban.pop'))FX.confetti(50);
+  const pd=sp.querySelector('details.pers');if(pd)pd.addEventListener('toggle',()=>{persOpen=pd.open});
+  const r=sp.querySelector('[data-eur]');if(r){const paint=()=>r.style.setProperty('--v',(r.value/30*100)+'%');paint();
+    r.addEventListener('input',()=>{S.cfg.eur=+r.value;paint();$('eurOut').innerHTML=eurOut(S.cfg,S.players.length);$('sHint').textContent=(S.cfg.mode==='custom'?'Formato personalizzato':`Formato ${PRESETS[S.cfg.mode].t}`)+(S.cfg.eur?` · ${S.cfg.eur} € a testa`:'')});
+    r.addEventListener('change',()=>{ls.set('cfg3',S.cfg);sync()})}
 }
-function goStep(i){if(i<0){if(DEMO)toggleDemo();show('cover');return}if(i>=STEPS.length){startGame();return}if(!canReach(i))return;S.step=i;if(i===3&&!P(S.merc)&&S.players.length)S.merc=S.players[0].id;renderSetup();$('spanel').scrollTop=0;sync()}
+function eurOut(c,n){const e=eff(c,Math.max(n,2));return c.eur?`<b>${c.eur} € a testa</b><span>1 fiche = ${euro(fv(c))} · piatto ≈ ${eurOf(e.pot,c)}</span>`:`<b>Solo per gioco</b><span>nessun euro in palio</span>`}
+function goStep(i){if(i<0){if(DEMO)toggleDemo();show('cover');return}if(i>=STEPS.length){startGame();return}if(!canReach(i))return;S.step=i;if(i===3&&!P(S.merc)&&S.players.length)S.merc=null;renderSetup();$('spanel').scrollTop=0;sync()}
 $('sBack').onclick=()=>goStep(S.step-1);
 $('sNext').onclick=()=>goStep(S.step+1);
 $('setup').addEventListener('click',e=>{
@@ -808,45 +1002,47 @@ $('setup').addEventListener('click',e=>{
   if(ds.deck){deckType=ds.deck;ls.set('deck',deckType);S.deck=deckType;renderSetup();sync();return}
   if(ds.del){S.players=S.players.filter(p=>p.id!==ds.del);if(S.merc===ds.del)S.merc=null;renderSetup();sync();return}
   if(ds.demo){toggleDemo();return}
+  if(ds.copy){const l=joinLink(),ok=()=>{$('cpOk').textContent='Copiato!'};try{navigator.clipboard.writeText(l).then(ok,()=>prompt('Copia il link',l))}catch(x){prompt('Copia il link',l)}return}
+  if(ds.share){navigator.share({title:'Mercante in Fiera',text:'Entra nella partita del Mercante in Fiera:',url:joinLink()}).catch(()=>{});return}
   if(ds.merc&&!spinning){S.merc=ds.merc;renderSetup();sync();return}
   if(ds.draw){drawMerc();return}
   if(ds.preset){Object.assign(S.cfg,PRESETS[ds.preset].v,{mode:ds.preset});saveCfg();return}
   if(ds.k){const [lo,hi,stp]=LIM[ds.k];S.cfg[ds.k]=Math.max(lo,Math.min(hi,S.cfg[ds.k]+stp*+ds.d));const m=Object.entries(PRESETS).find(([,p])=>Object.keys(p.v).every(k=>p.v[k]===S.cfg[k]));S.cfg.mode=m?m[0]:'custom';saveCfg();return}
   if(ds.sp){S.cfg[ds.sp]=!S.cfg[ds.sp];saveCfg();return}
 });
-function saveCfg(){ls.set('cfg2',S.cfg);renderSetup();sync()}
+function saveCfg(){ls.set('cfg3',S.cfg);renderSetup();sync()}
 function drawMerc(){
   const ids=S.players.map(p=>p.id);if(ids.length<1||spinning)return;spinning=true;
   const win=ids[Math.random()*ids.length|0],steps=ids.length*3+ids.indexOf(win)+1;let k=0;
   const tick=()=>{SPIN=ids[k%ids.length];tone(600+(k%ids.length)*40,.05,'triangle',.08);renderSetup();k++;
-    if(k<steps)setTimeout(tick,60+Math.pow(k/steps,3)*380);else{spinning=false;SPIN=null;S.merc=win;SFX.chime();renderSetup();sync()}};
+    if(k<steps)setTimeout(tick,60+Math.pow(k/steps,3)*380);else{spinning=false;SPIN=null;S.merc=win;lastMerc=null;SFX.fanfare();renderSetup();sync()}};
   tick();
 }
 
 function drawQR(){
   if(!$('qr'))return;
-  if(LINKING){$('qr').className='qr none';$('qr').innerHTML='<div>Collegamento in corso…</div>';$('qrUrl').textContent='';$('qrNote').textContent='';return}
-  if(!BUS){$('qr').className='qr none';$('qr').innerHTML='<div>Da questa pagina i telefoni non si possono collegare. Apri il gioco dal suo link.</div>';$('qrUrl').textContent='';$('qrNote').innerHTML='Si può comunque provare con i giocatori virtuali. <button class="btn ghost" id="reLink" style="min-height:40px;margin-top:8px">Riprova il collegamento</button>';const rl=$('reLink');if(rl)rl.onclick=hostConnect;return}
-  if(BUS.mqtt){const url=BASE+'#tel-'+CODE+'-'+BUS.bi;$('qr').className='qr';try{const q=qrcode(0,'M');q.addData(url);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){$('qr').textContent=url}
-    $('qrUrl').textContent='Partita '+CODE.toUpperCase();$('qrNote').textContent='Funziona con il Wi‑Fi di casa o con la rete del telefono.';return}
-  const url=BASE+'#tel';$('qr').className='qr';
+  const showAddr=(a,code)=>{$('jAddr').textContent=a;$('jCode').textContent=code||'';$('jCodeL').hidden=!code};
+  if(LINKING){$('qr').className='qr none';$('qr').innerHTML='<div>Collegamento in corso…</div>';showAddr('…','');$('qrNote').textContent='';return}
+  if(!BUS){$('qr').className='qr none';$('qr').innerHTML='<div>Da questa pagina i telefoni non si possono collegare. Apri il gioco dal suo link.</div>';showAddr('—','');$('qrNote').innerHTML='Si può comunque provare con i giocatori virtuali. <button class="btn ghost" id="reLink" style="min-height:40px;margin-top:8px">Riprova il collegamento</button>';const rl=$('reLink');if(rl)rl.onclick=hostConnect;return}
+  const url=joinLink();$('qr').className='qr';
   try{const q=qrcode(0,'M');q.addData(url);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){$('qr').textContent=url}
-  $('qrUrl').textContent=url;
+  if(BUS.mqtt){showAddr((location.host+location.pathname).replace(/\/$/,''),CODE.toUpperCase());$('qrNote').textContent='Funziona con il Wi‑Fi di casa o con la rete del telefono.';return}
+  showAddr(BASE.replace(/^https?:\/\//,'').replace(/\/$/,''),'');
   $('qrNote').innerHTML='Telefoni sullo stesso Wi‑Fi di questo computer.'+(BUS.urls.length>1?` Se un telefono non si collega prova un altro indirizzo: <select id="ipSel">${BUS.urls.map(u=>`<option value="${esc(u.url)}"${u.url===BASE?' selected':''}>${esc(u.url)}</option>`).join('')}</select>`:'');
   const sel=$('ipSel');if(sel)sel.onchange=()=>{BASE=sel.value;ls.set('base',BASE);drawQR()};
 }
 
 // ----- PARTITA -----
-let shownN=0,flashN=0,flashT=null;
+let shownN=0,flashN=0,flashT=null,stageKey='',lastBid=0,potBump=false;
 function renderTV(){
   if(!S)return;
   if($('setup').classList.contains('on')){if([2,3,6].includes(S.step)&&!spinning)renderSetup();return}
   if(!$('game').classList.contains('on'))return;
   const d=CARTE.deck(S.deck),a=S.auc,merc=P(S.merc),sec=secretNow(),ti=TRI[S.ph]??0;
   $('gTop').innerHTML=`<h1>Mercante in Fiera</h1><ol class="track">${TRACK.map(([k,l],i)=>`<li class="${i<ti?'done':''}${i===ti?' on':''}">${l}</li>`).join('')}</ol>`+
-    `<span class="cnt">♛ <b>${esc(merc?merc.name:'')}</b></span><button class="btn ghost" id="tGuide">Come si gioca</button>`;
+    `<span class="cnt mcn">${CR} <b>${esc(merc?merc.name:'')}</b></span><button class="btn ghost" id="tGuide">Come si gioca</button>`;
   $('tGuide').onclick=openGuide;
-  let L=`<div class="pot"><small>il piatto</small><b>${S.pot}</b><em>${S.ph==='classifica'?'fiches distribuite':'fiches in palio'}</em></div>`;
+  let L=`<div class="pot${potBump?' bump':''}" id="pot"><small>il piatto</small><b>${S.pot}</b><em>${S.ph==='classifica'?'fiches distribuite':'fiches in palio'}</em>${S.cfg.eur?`<em class="eu">≈ ${eurOf(S.pot)}</em>`:''}</div>`;potBump=false;
   if(S.prizes.length){L+=S.prizes.map((x,i)=>`<div class="prz${x.open?' won':''}${i===S.prizes.length-1?' main':''}">${x.open?face(x.card,S.deck):back(S.deck)}<div><b>${x.amt}</b><span>${x.open?(x.win?'vince '+esc(nm(x.win)):'nessun vincitore'):i===S.prizes.length-1?'premio principale':'premio '+(i+1)}</span></div></div>`).reverse().join('')}
   else L+=`<p class="note2">Dopo l'incanto ${S.cfg.prizes} carte coperte si divideranno il piatto.</p>`;
   const act=SPECIAL.filter(s=>S.cfg[s[0]]).map(s=>`<span>${s[2]}</span>`).join('');
@@ -854,9 +1050,11 @@ function renderTV(){
   $('gLeft').innerHTML=L;
   const order=S.ph==='classifica'?rank():S.players;
   $('gRight').innerHTML=order.map(p=>{const i=S.players.indexOf(p),lv=live(p).length;
-    return`<div class="tvp${a&&a.best&&a.best.id===p.id?' best':''}${p.on||DEMO||isBot(p.id)?'':' off'}">${av(p,i)}<div><div class="nm">${p.id===S.merc?'<span class="cr">♛</span> ':''}${esc(p.name)}</div><div class="sub"><span class="pips">${p.cards.map(c=>`<i class="${p.dead.includes(c)?'x':''}"></i>`).join('')}</span>${lv} ${lv===1?'viva':'vive'}${capped(p)?' · al limite':''}</div></div><div class="mo">${sec?'?':p.money}<small>fiches</small></div></div>`}).join('');
-  $('gStage').innerHTML=stage(d,a);
-  const nw=S.last?S.last.n:0;if(nw!==shownN){shownN=nw;const el=$('gStage').querySelector('.anim');if(el)el.classList.add(S.ph==='finale'||S.ph==='spareggio'?'pop':'flip')}
+    return`<div class="tvp${a&&a.best&&a.best.id===p.id?' best':''}${p.on||DEMO||isBot(p.id)?'':' off'}" data-p="${esc(p.id)}" style="--i:${i}">${av(p,i)}<div><div class="nm">${p.id===S.merc?`<span class="cr">${CR}</span> `:''}${esc(p.name)}</div><div class="sub"><span class="pips">${p.cards.map(c=>`<i class="${p.dead.includes(c)?'x':''}"></i>`).join('')}</span>${lv} ${lv===1?'viva':'vive'}${capped(p)?' · al limite':''}</div></div><div class="mo">${sec?'?':p.money}<small>fiches</small></div></div>`}).join('');
+  const g=$('gStage'),sh=stage(d,a),sk=S.ph+(a?'a'+a.card:'');
+  if(sh!==g._h){g._h=sh;g.innerHTML=sh;g.classList.toggle('still',sk===stageKey)}
+  if(sk!==stageKey){stageKey=sk;g.classList.remove('st-in','still');void g.offsetWidth;g.classList.add('st-in')}
+  const nw=S.last?S.last.n:0;if(nw!==shownN){shownN=nw;g.classList.remove('still');const el=$('gStage').querySelector('.anim');if(el)el.classList.add(S.ph==='finale'||S.ph==='spareggio'?'pop':'flip')}
   $('lg').innerHTML=S.log.slice(0,3).map(t=>`<span>${esc(t)}</span>`).join('');
   const lab=actLabel();
   $('gCtl').innerHTML=(a?`<button class="btn redb" id="tHam">Aggiudica</button>`:'')+(lab?`<button class="btn gold" id="tNext">${esc(lab)}</button>`:'');
@@ -865,19 +1063,20 @@ function renderTV(){
 }
 function stage(d,a){
   if(a){const left=Math.max(0,Math.ceil((a.ends-Date.now())/1000)),p=Math.max(0,Math.min(1,(a.ends-Date.now())/(a.tot*1000)));
-    return`<div class="auc"><div class="big anim">${a.blind?back(S.deck,'glow'):face(a.card,S.deck,'glow')}</div><div class="bid"><div class="st-k">${a.seller?esc(nm(a.seller))+' mette all\'asta':a.blind?"All'incanto, al buio":"All'incanto"}</div><div class="st-t" style="margin:.2em 0 .5em">${a.blind?'Carta coperta':esc(d[a.card].n)}</div>${a.best?`<b>${a.best.amt}</b><span>offerta di ${esc(nm(a.best.id))}</span>`:`<b>${a.min}</b><span>base d'asta</span>`}<small>Rilanciate dal telefono. Il tempo riparte a ogni offerta.</small><div class="ring${left<=5?' hot':''}" style="--p:${p.toFixed(3)}"><i>${left}</i></div></div></div>`}
+    return`<div class="auc"><div class="big anim">${a.blind?back(S.deck,'glow'):face(a.card,S.deck,'glow')}</div><div class="bid"><div class="st-k">${a.seller?esc(nm(a.seller))+' mette all\'asta':a.blind?"All'incanto, al buio":"All'incanto"}</div><div class="st-t" style="margin:.2em 0 .5em">${a.blind?'Carta coperta':esc(d[a.card].n)}</div>${a.best?`<b class="${a.best.amt!==lastBid?'bump':''}">${a.best.amt}</b><span>offerta di ${esc(nm(a.best.id))}</span>`:`<b>${a.min}</b><span>base d'asta</span>`}${(lastBid=a.best?a.best.amt:0,'')}<small>Rilanciate dal telefono. Il tempo riparte a ogni offerta.</small><div class="ring${left<=5?' hot':''}" style="--p:${p.toFixed(3)}"><i>${left}</i></div></div></div>`}
   switch(S.ph){
-    case 'deal':return`<div class="row">${[0,1,2,3,4].map(i=>`<div class="card" style="width:min(9vw,20vh,16cqw);transform:rotate(${(i-2)*7}deg) translateY(${Math.abs(i-2)*1.2}vh)">${CARTE.back(S.deck)}</div>`).join('')}</div><div class="st-t">Carte distribuite</div><div class="st-s">${S.per} carte a testa a ${fiches(S.cfg.price)} l'una. Guardate il telefono: le vostre carte le vedete solo voi.${S.queue.length?` Poi ${S.queue.length} carte andranno all'incanto${S.cfg.blind?', coperte':''}.`:''}</div>`;
+    case 'deal':return`<div class="row dealrow">${[0,1,2,3,4].map(i=>`<div class="card" style="width:min(9vw,20vh,16cqw);--r:${(i-2)*7}deg;--y:${Math.abs(i-2)*1.2}vh;--i:${i}">${CARTE.back(S.deck)}</div>`).join('')}</div><div class="st-t">Carte distribuite</div><div class="st-s">${S.per} carte a testa a ${fiches(S.cfg.price)} l'una. Guardate il telefono: le vostre carte le vedete solo voi.${S.queue.length?` Poi ${S.queue.length} carte andranno all'incanto${S.cfg.blind?', coperte':''}.`:''}</div>`;
     case 'incanto':return`<div class="big">${back(S.deck)}</div><div class="st-t">${S.queue.length?`Prossima carta all'incanto`:'Incanto chiuso'}</div><div class="st-s">${S.queue.length?`Ne restano ${S.queue.length} di ${S.qTot}.`:'Il mercante mette i premi sul banco.'}</div>`;
-    case 'premi':return`<div class="st-k">Il montepremi</div><div class="row">${S.prizes.map((x,i)=>`<div class="pc"><div class="card anim" style="width:min(${i===S.prizes.length-1?12:9}vw,${i===S.prizes.length-1?28:22}vh,${i===S.prizes.length-1?24:18}cqw)">${CARTE.back(S.deck)}</div><b>${x.amt}</b></div>`).join('')}</div><div class="st-s">Queste carte restano coperte fino alla fine: chi tiene la carta uguale incassa il premio. Da adesso si vende e si compra.</div>`;
+    case 'premi':return`<div class="st-k">Il montepremi</div><div class="row">${S.prizes.map((x,i)=>`<div class="pc drop" style="--i:${i}"><div class="card anim" style="width:min(${i===S.prizes.length-1?12:9}vw,${i===S.prizes.length-1?28:22}vh,${i===S.prizes.length-1?24:18}cqw)">${CARTE.back(S.deck)}</div><b>${x.amt}</b></div>`).join('')}</div><div class="st-s">Queste carte restano coperte fino alla fine: chi tiene la carta uguale incassa il premio. Da adesso si vende e si compra.</div>`;
     case 'estrazioni':{if(!S.last||S.last.card==null)return`<div class="big">${back(S.deck)}</div><div class="st-t">Pronti alla prima estrazione</div><div class="st-s">Chi ha la carta uguale a quella estratta la perde.</div>`;
       const o=S.last.owner?P(S.last.owner):null;return`<div class="st-k">Estratta</div><div class="big anim">${face(S.last.card,S.deck,'glow')}</div><div class="st-t">${esc(d[S.last.card].n)}</div><div class="st-s">${o?`La perde <b style="color:var(--iv)">${esc(o.name)}</b>`:'Nessuno la aveva'}${S.pile.length?` · restano ${S.pile.length} carte`:' · mazzo finito'}${secretNow()?' · saldi segreti':''}</div>`}
-    case 'finale':{const dr=S.drum;return`<div class="st-k">${dr?'Rullo di tamburi…':S.rev<S.prizes.length?'Si scoprono i premi':'Tutti i premi assegnati'}</div><div class="row">${S.prizes.map((x,i)=>{const mainI=i===S.prizes.length-1;return`<div class="pc"><div class="card${x.open&&i===S.rev-1?' anim glow':''}${dr&&mainI?' shake glow':''}" style="width:min(${mainI?13:10}vw,${mainI?30:24}vh,${mainI?24:18}cqw)">${x.open?CARTE.face(x.card,S.deck):CARTE.back(S.deck)}</div><b>${x.amt}</b><span>${x.open?(x.win?esc(nm(x.win)):'nessuno'):'&nbsp;'}</span></div>`}).join('')}</div>${dr?'<div class="st-t">Il premio principale…</div>':''}`}
+    case 'finale':{const dr=S.drum;return`<div class="st-k">${dr?'Rullo di tamburi…':S.rev<S.prizes.length?'Si scoprono i premi':'Tutti i premi assegnati'}</div><div class="row">${S.prizes.map((x,i)=>{const mainI=i===S.prizes.length-1;return`<div class="pc"><div class="card${x.open&&i===S.rev-1?' anim glow':''}${dr&&mainI?' shake glow':''}" style="width:min(${mainI?13:10}vw,${mainI?30:24}vh,${mainI?24:18}cqw)">${x.open?CARTE.face(x.card,S.deck):CARTE.back(S.deck)}</div><b>${x.amt}</b><span>${x.open?(x.win?esc(nm(x.win)):'nessuno'):'&nbsp;'}</span></div>`}).join('')}</div>${dr?`<div class="drumbar">${pic('orso2','drummer')}<div class="st-t">Il premio principale…</div></div>`:''}`}
     case 'spareggio':{const g=S.gold,num=g.card!=null?g.card+1:null;
       return`<div class="st-k">Parità in testa: la carta d'oro</div>${g.card!=null?`<div class="big anim">${face(g.card,S.deck,'glow')}</div><div class="st-t">Esce il numero ${num}</div>`:`<div class="st-t">Scegliete un numero da 1 a ${CARTE.size}</div><div class="st-s">Ognuno dei pari lo sceglie sul telefono. Poi il mercante estrae una carta: vince chi ci va più vicino.</div>`}
       <div class="gold-p">${g.ids.map(id=>{const pk=g.picks[id];return`<div class="${g.win===id?'w':''}"><b>${esc(nm(id))}</b><span>${g.card!=null?(pk??'–'):pk!=null?'✓':'…'}</span><small>${g.card!=null?(pk!=null?`distanza ${Math.abs(pk-num)}`:'nessun numero'):pk!=null?'ha scelto':'sta scegliendo'}</small></div>`}).join('')}</div>`}
     case 'classifica':{const r=rank(),top=[r[1],r[0],r[2]].filter(Boolean),h={0:'22vh',1:'15vh',2:'10vh'};
-      return`<div class="st-k">Classifica finale</div><div class="st-t">Vince ${esc(r[0].name)}</div><div class="podium">${top.map(p=>{const k=r.indexOf(p);return`<div>${av(p,S.players.indexOf(p))}<b>${esc(p.name)}</b><span>${p.money}</span><em style="height:${h[k]}">${k+1}</em></div>`}).join('')}</div>${r.length>3?`<div class="rest">${r.slice(3).map((p,i)=>`<span>${i+4}. <b>${esc(p.name)}</b> ${p.money}</span>`).join('')}</div>`:''}`}
+      const eu=S.cfg.eur>0,net=p=>{const v=(p.money-S.cfg.start)*fv(S.cfg);return(v>0?'+':v<0?'−':'')+euro(Math.abs(v))};
+      return`<div class="st-k">Classifica finale</div><div class="st-t win">Vince ${esc(r[0].name)}</div><div class="podium">${top.map(p=>{const k=r.indexOf(p);return`<div style="--k:${k}">${av(p,S.players.indexOf(p))}<b>${esc(p.name)}</b><span>${p.money}${eu?`<small>${net(p)}</small>`:''}</span><em style="height:${h[k]}">${k+1}</em></div>`}).join('')}</div>${r.length>3?`<div class="rest">${r.slice(3).map((p,i)=>`<span>${i+4}. <b>${esc(p.name)}</b> ${p.money}${eu?` (${net(p)})`:''}</span>`).join('')}</div>`:''}${eu?`<div class="note2">Conti della serata: chi ha il segno + riceve, chi ha il − versa. 1 fiche = ${euro(fv(S.cfg))}</div>`:''}`}
   }
   return'';
 }
@@ -891,19 +1090,19 @@ addEventListener('keydown',e=>{
 // ====================================================================
 function Phone(root,send){
   let V=null,sheet=null,sel={to:null,price:10},gn=20;
-  root.innerHTML=`<div class="ph"><header><span class="av" data-r="av"></span><div class="pn" data-r="pn"></div><div class="pm"><b data-r="pm">–</b><small>fiches</small></div></header><div class="pst" data-r="st">In attesa della TV…</div><div data-r="mc"></div><div data-r="gd"></div><div data-r="au"></div><div data-r="of"></div><div class="box"><h3>Le tue carte</h3><div class="hand" data-r="hd"></div><p class="hint" data-r="hn"></p></div><div class="box" data-r="pz"></div></div>`;
+  root.innerHTML=`<div class="ph"><header><span class="av" data-r="av"></span><div class="pn" data-r="pn"></div><div class="pm"><b data-r="pm">–</b><small data-r="pe">fiches</small></div></header><div class="pst" data-r="st">In attesa della TV…</div><div data-r="mc"></div><div data-r="gd"></div><div data-r="au"></div><div data-r="of"></div><div class="box"><h3>Le tue carte</h3><div class="hand" data-r="hd"></div><p class="hint" data-r="hn"></p></div><div class="box" data-r="pz"></div></div>`;
   const r=k=>root.querySelector(`[data-r="${k}"]`);
   const cardName=c=>CARTE.deck(V.deck)[c].n;
   function view(v){V=v;draw()}
   function draw(){
     const v=V;if(!v)return;
     r('av').textContent=(v.me.name||'?').charAt(0).toUpperCase();
-    r('pn').innerHTML=`${esc(v.me.name)}${v.me.merc?'<small>♛ Sei il mercante</small>':''}`;r('pm').textContent=v.me.money;
+    r('pn').innerHTML=`${esc(v.me.name)}${v.me.merc?`<small>${CR} Sei il mercante</small>`:''}`;if(r('pm').textContent!==String(v.me.money)&&r('pm').textContent!=='–'){r('pm').classList.remove('bump');void r('pm').offsetWidth;r('pm').classList.add('bump')}r('pm').textContent=v.me.money;r('pe').textContent=v.fv?'≈ '+euro(v.me.money*v.fv):'fiches';
     let st=v.phase,sub=v.last;
     if(v.ph==='lobby'){st='Sei dentro! La fiera sta per aprire';sub='Sulla TV: '+v.step}
     if(v.ph==='estrazioni'&&v.lastDraw)st=v.lastDraw.mine?'Hai perso '+cardName(v.lastDraw.c):'Estrazioni · restano '+v.left+' carte';
     if(v.drum)st='Rullo di tamburi… guarda la TV';
-    if(v.ph==='classifica')st=`Partita finita: sei ${v.rank}° con ${fiches(v.me.money)}`;
+    if(v.ph==='classifica'){st=`Partita finita: sei ${v.rank}° con ${fiches(v.me.money)}`;if(v.fv){const d=(v.me.money-v.start)*v.fv;sub=d>0?`Ricevi ${euro(d)}`:d<0?`Versi ${euro(-d)}`:'Pari: nessun euro da versare'}}
     r('st').innerHTML=`${esc(st)}${sub?`<small>${esc(sub)}</small>`:''}`;
     // comandi del mercante
     r('mc').innerHTML=v.me.merc&&v.ph==='lobby'?`<div class="box mrc"><h3>Sei il mercante</h3><p class="small" style="margin:0;color:#ffe3a6">Quando sulla TV si apre la fiera, porti avanti la partita da qui: incanto, aste, estrazioni e premi.</p></div>`:
@@ -967,24 +1166,43 @@ async function phoneMain(){
   document.body.classList.remove('tv');show('phone');
   const root=$('phone');let pid=ls.get('pid',null);if(!pid||!/^[a-z0-9]{8}$/.test(pid)){pid=rid(8);ls.set('pid',pid)}
   let name=ls.get('name','');
-  const ask=()=>{root.innerHTML=`<form class="join" id="jf"><h1>Mercante in Fiera</h1><p class="note">Scrivi il nome che vedranno gli altri sulla TV.</p><input id="jn" maxlength="18" autocomplete="nickname" placeholder="Il tuo nome" value="${esc(name)}" required><button class="btn gold">Entra in fiera</button></form>`;
+  const ask=()=>{root.innerHTML=`<form class="join" id="jf">${pic('suonatore','jcard')}<h1>Mercante in Fiera</h1><p class="note">Scrivi il nome che vedranno gli altri sulla TV.</p><input id="jn" maxlength="18" autocomplete="nickname" placeholder="Il tuo nome" value="${esc(name)}" required><button class="btn gold">Entra in fiera</button></form>`;
     $('jf').onsubmit=e=>{e.preventDefault();const v=$('jn').value.trim();if(!v)return;name=v;ls.set('name',v);go()};$('jn').focus()};
-  let ui=null,bus=null;
+  let ui=null,bus=null,seen=false;
   const hello=()=>bus&&bus.send('host',{t:'hello',pid,name});
+  const fail=(t,x)=>{root.innerHTML=`<div class="join"><h1>${t}</h1><p class="note">${x}</p><button class="btn gold" onclick="location.reload()">Riprova</button><button class="btn ghost" onclick="location.hash='';location.reload()">Inserisci un altro codice</button></div>`};
   async function go(){
     const box=document.createElement('div');root.innerHTML='';root.appendChild(box);
     ui=Phone(box,m=>bus&&bus.send('host',Object.assign({pid},m)));
-    const hm=location.hash.match(/^#tel-([a-z0-9]{5})-(\d)$/);
+    const hm=location.hash.match(/^#tel-([a-z0-9]{5})(?:-(\d))?$/);
     const onm=(from,m)=>{
       if(m.t==='host')hello();
-      else if(m.t==='view')ui.view(m.v);
-      else if(m.t==='full'){root.innerHTML=`<div class="join"><h1>Partita in corso</h1><p class="note">La fiera è già aperta. Aspetta la prossima partita e inquadra di nuovo il QR.</p><button class="btn ghost" onclick="location.reload()">Riprova</button></div>`}
+      else if(m.t==='view'){seen=true;ui.view(m.v)}
+      else if(m.t==='full'){seen=true;root.innerHTML=`<div class="join"><h1>Partita in corso</h1><p class="note">La fiera è già aperta. Aspetta la prossima partita e inquadra di nuovo il QR.</p><button class="btn ghost" onclick="location.reload()">Riprova</button></div>`}
     };
-    if(hm){for(let k=0;k<3&&!bus;k++)bus=await mqttBus('phone',hm[1],+hm[2],onm)}else bus=await localBus('phone',onm);
-    if(!bus){root.innerHTML=`<div class="join"><h1>Niente collegamento</h1><p class="note">Controlla la connessione del telefono e inquadra di nuovo il QR sulla TV.</p><button class="btn gold" onclick="location.reload()">Riprova</button></div>`;return}
+    if(hm&&hm[2]!=null){for(let k=0;k<3&&!bus;k++)bus=await mqttBus('phone',hm[1],+hm[2],onm)}
+    else if(hm){ // solo il codice: si cerca la TV su ogni collegamento
+      for(let i=0;i<BROKERS.length&&!seen;i++){bus=await mqttBus('phone',hm[1],i,onm);if(!bus)continue;hello();for(let t=0;t<16&&!seen;t++)await new Promise(r=>setTimeout(r,250));if(!seen){bus.end();bus=null}}
+      if(!bus){fail('Partita non trovata','Controlla il codice scritto sulla TV, al passo "Giocatori", e riprova.');return}
+    }
+    else bus=await localBus('phone',onm);
+    if(!bus){fail('Niente collegamento','Controlla la connessione del telefono e inquadra di nuovo il QR sulla TV.');return}
     bus.onopen=hello;hello();
   }
   name?go():ask();
+}
+// pagina aperta dal telefono senza QR: si entra con il codice della partita
+function phoneEntry(){
+  document.body.classList.remove('tv');show('phone');
+  $('phone').innerHTML=`<form class="join" id="jc">${pic('suonatore','jcard')}<h1>Mercante in Fiera</h1><p class="note">Scrivi il tuo nome e il codice che vedi sulla TV.</p>
+    <input id="jn" maxlength="18" autocomplete="nickname" placeholder="Il tuo nome" value="${esc(ls.get('name',''))}" required>
+    <input id="jk" maxlength="5" autocapitalize="characters" autocomplete="off" placeholder="Codice (es. K7M2Q)" class="codein">
+    <button class="btn gold">Entra in fiera</button><button type="button" class="btn ghost" id="jtv">Questo schermo è la TV</button></form>`;
+  $('jtv').onclick=()=>{document.body.classList.add('tv');S=fresh();show('cover');hostConnect()};
+  $('jc').onsubmit=async e=>{e.preventDefault();const n=$('jn').value.trim(),k=$('jk').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');if(!n)return;ls.set('name',n);
+    let local=false;try{const r=await fetch('/info',{cache:'no-store'});local=r.ok&&!!(await r.json()).mercante}catch(x){}
+    if(!local&&k.length!==5){$('jk').focus();$('jk').classList.add('err');return}
+    location.hash=local&&!k?'#tel':'#tel-'+k;phoneMain()};
 }
 
 // ====================================================================
@@ -1034,7 +1252,9 @@ $('bGo').onclick=()=>{awake();if(!S||S.ph!=='lobby')S=fresh();ls.del('state');S.
 $('bResume').onclick=()=>{const sv=ls.get('state',null);if(!sv)return;S=Object.assign(fresh(),sv);deckType=S.deck;S.players.forEach(p=>p.on=false);if(S.auc)S.auc.ends=Date.now()+S.auc.tot*1000;if(S.drum)S.drum=Date.now()+1500;show('game');sync()};
 
 if(/[?&]test\b/.test(location.search))window.__mif={get S(){return S},sync:()=>sync(),next:()=>next()};
+const MOB=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<700;
 if(PH)phoneMain();
+else if(MOB){S=null;phoneEntry()}
 else{
   S=fresh();renderCover();
   hostConnect();

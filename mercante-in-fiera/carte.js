@@ -129,20 +129,23 @@ const ART={
   zenzero:()=>{const f='#b9763e';return P('M50 10 A14 14 0 1 1 49.9 10Z',f)+P('M38 38 Q50 34 62 38 L84 46 Q90 52 84 58 L64 54 L66 70 L80 90 Q78 98 70 96 L50 76 L30 96 Q22 98 20 90 L34 70 L36 54 L16 58 Q10 52 16 46Z',f)+L('M78 50 Q80 52 78 54 M22 50 Q20 52 22 54 M26 90 Q28 92 30 90 M70 90 Q72 92 74 90',C.white,1.8)+O(45,22,1.8,C.ink)+O(55,22,1.8,C.ink)+L('M44 29 Q50 33 56 29',C.white,1.8)+O(50,48,2.5,C.red)+O(50,58,2.5,C.green)+O(50,68,2.5,C.red)},
 };
 const CLASSIC=[['mercante','Il Mercante'],['banditore','Il Banditore'],['indovina',"L'Indovina"],['saltimbanco','Il Saltimbanco'],['mangiafuoco','Il Mangiafuoco'],['palloncinaio','Il Palloncinaio'],['arrotino',"L'Arrotino"],['spazzacamino','Lo Spazzacamino'],['lavandaia','La Lavandaia'],['fornaio','Il Fornaio'],
-  ['pescatore','Il Pescatore'],['pastore','Il Pastore'],['suonatore','Il Suonatore'],['fioraia','La Fioraia'],['calzolaio','Il Calzolaio'],['postino','Il Postino'],['gatto','Il Gatto'],['cane','Il Cane'],['asino',"L'Asino"],['gallo','Il Gallo'],
-  ['gallina','La Gallina'],['maiale','Il Maiale'],['mucca','La Mucca'],['pecora','La Pecora'],['pavone','Il Pavone'],['pappagallo','Il Pappagallo'],['orso',"L'Orso"],['civetta','La Civetta'],['lumaca','La Lumaca'],['pescerosso','Il Pesce rosso'],
-  ['bilancia','La Bilancia'],['lanterna','La Lanterna'],['ombrello',"L'Ombrello"],['dirigibile','Il Dirigibile'],['fontana','La Fontana'],['oca',"L'Oca"],['botte','La Botte'],['campana','La Campana'],['luna','La Luna'],['sole','Il Sole']];
-const XMAS={6:['babbo','Babbo Natale'],14:['befana','La Befana'],15:['renna','La Renna'],21:['elfo',"L'Elfo"],25:['pupazzo','Il Pupazzo di neve'],28:['zampognaro','Lo Zampognaro'],29:['angelo',"L'Angelo"],30:['schiaccianoci','Lo Schiaccianoci'],32:['panettone','Il Panettone'],36:['stella','La Stella cometa'],38:['albero',"L'Albero"],39:['zenzero','Il Pan di zenzero']};
-function deck(type){return CLASSIC.map((c,i)=>type==='natale'&&XMAS[i]?{k:XMAS[i][0],n:XMAS[i][1],x:1}:{k:c[0],n:c[1],x:0})}
+  ['pescatore','Il Pescatore'],['pastore','Il Pastore'],['suonatore','Il Suonatore'],['fioraia','La Fioraia'],['calzolaio','Il Calzolaio'],['postino','Il Postino'],['gatto','Il Gatto'],['lattante','Il Lattante'],['asino',"L'Asino"],['gallo','Il Gallo'],
+  ['scimmia','La Scimmia'],['cervo','Il Cervo'],['volpe','La Volpe'],['elefante',"L'Elefante"],['pavone','Il Pavone'],['riccio','Il Riccio'],['orso',"L'Orso"],['civetta','La Civetta'],['leone','Il Leone'],['lepre','La Lepre'],
+  ['forziere','Il Forziere'],['grammofono','Il Grammofono'],['ventaglio','Il Ventaglio'],['dirigibile','Il Dirigibile'],['fontana','La Fontana'],['oca',"L'Oca"],['castello','Il Castello'],['campana','La Campana'],['violino','Il Violino'],['cesto','Il Cesto di frutta']];
+// nel mazzo di Natale dodici personaggi delle feste prendono il posto delle figure disegnate, le carte illustrate restano tutte
+const XMAS={2:['babbo','Babbo Natale'],3:['befana','La Befana'],4:['renna','La Renna'],5:['elfo',"L'Elfo"],6:['pupazzo','Il Pupazzo di neve'],7:['zampognaro','Lo Zampognaro'],8:['angelo',"L'Angelo"],9:['schiaccianoci','Lo Schiaccianoci'],10:['panettone','Il Panettone'],11:['stella','La Stella cometa'],13:['albero',"L'Albero"],14:['zenzero','Il Pan di zenzero']};
+// varianti natalizie di alcune illustrazioni
+const ALT={orso:'orso2',civetta:'civetta2',volpe:'volpe2'};
+function deck(type){return CLASSIC.map((c,i)=>type==='natale'&&XMAS[i]?{k:XMAS[i][0],n:XMAS[i][1],x:1}:{k:c[0],n:c[1],x:0,f:type==='natale'&&ALT[c[0]]||c[0]})}
 const cache={};
-const IMG=['suonatore','pavone','orso','civetta','dirigibile','fontana','oca'];
+const IMG=['suonatore','pavone','orso','civetta','dirigibile','fontana','oca','lattante','asino','gallo','scimmia','cervo','volpe','elefante','riccio','leone','lepre','forziere','grammofono','ventaglio','castello','campana','violino','cesto'];
 const holly=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})">${P('M0 0 Q3 -3 7 -2 Q6 0 8 2 Q5 2 4 5 Q2 2 0 0Z','#3d6b2c',`stroke="#22401a" stroke-width=".3"`)}${P('M0 0 Q-1 4 1 8 Q-1 7 -3 9 Q-3 6 -6 5 Q-2 3 0 0Z','#4a7a34',`stroke="#22401a" stroke-width=".3"`)}${O(1.2,1.4,1.5,'#b3261e')}${O(3,.2,1.4,'#c8302a')}${O(.2,3,1.3,'#a01f18')}</g>`;
 const curl=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})">${L('M0 9 Q0 0 9 0 M2 9 Q2 2 9 2',C.dgold,.6)}${L('M9 0 Q13 0 13 3 Q13 5 11 5',C.dgold,.6)}${L('M0 9 Q0 13 3 13 Q5 13 5 11',C.dgold,.6)}</g>`;
 // faccia della carta: pergamena, cornice dorata, numero, illustrazione, cartiglio col nome in corsivo
 function face(id,type){
   const key=type+id;if(cache[key])return cache[key];
   const c=deck(type)[id],nat=type==='natale';
-  if(IMG.includes(c.k))return cache[key]=`<img src="img/${c.k}.webp" alt="${c.n}" draggable="false">`;
+  if(IMG.includes(c.k))return cache[key]=`<img src="img/${c.f||c.k}.webp" alt="${c.n}" draggable="false">`;
   const name=c.n,long=name.length>13;
   let s=`<svg viewBox="0 0 100 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${name}">`;
   s+=R(0,0,100,150,'#f3e1b6','rx="6"')+R(3,3,94,144,'none','rx="5" stroke="#c99a55" stroke-opacity=".28" stroke-width="8"')+R(1,1,98,148,'none','rx="6" stroke="#b5823e" stroke-opacity=".35" stroke-width="2"')+R(3.5,3.5,93,143,'none','rx="3" stroke="#c48f2e" stroke-width="1.1"')+R(5.6,5.6,88.8,138.8,'none','rx="2" stroke="#c48f2e" stroke-width=".4"');
