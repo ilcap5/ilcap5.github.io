@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mercante in Fiera</title>
+<script>
+// indirizzo corto per i telefoni: /m#CODICE porta dritto alla partita
+var h=location.hash.replace(/^#/,'').toLowerCase().replace(/[^a-z0-9-]/g,'');
+location.replace('/mercante-in-fiera/'+(/^[a-z0-9]{5}(-\d)?$/.test(h)?'#tel-'+h:''));
+</script></head><body style="background:#123d22"></body></html>
