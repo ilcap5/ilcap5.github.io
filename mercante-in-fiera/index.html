@@ -230,7 +230,16 @@ section{display:none}section.on{display:block}
 .ga-fine .rev b{font:800 clamp(22px,1.8vw,36px) var(--serif);color:var(--red)}
 .card.tiny{width:clamp(44px,3.2vw,64px);flex:none}
 .card.ico{width:clamp(54px,4.2vw,84px);flex:none}
-.gdlg{width:min(1500px,100%);height:min(860px,94vh);overflow:auto;padding:clamp(22px,2.6vw,46px)}
+.gdlg{width:100vw;height:100vh;max-width:none;border-radius:0;overflow:auto;padding:clamp(22px,3vw,60px);display:flex;flex-direction:column}
+#guideOv{padding:0}
+.gdlg .guide2{flex:1;display:flex;flex-direction:column}
+.gdlg .gstage{height:clamp(300px,64vh,760px)}
+.gdlg .gt h2{font-size:clamp(34px,3.6vw,72px)}
+.gdlg .gt p.big{font-size:clamp(20px,1.8vw,34px)}
+.gdlg .gs{gap:clamp(24px,5vw,110px)}
+.gdlg .gstage>.ga{transform:scale(1.5)}
+.sexit{position:absolute;top:clamp(10px,1.6vh,22px);right:clamp(14px,2vw,40px);z-index:5;min-height:38px!important;padding:6px 16px!important}
+#setup{position:relative}
 .gdlg>.x{position:absolute;right:18px;top:18px;z-index:2}
 .modal{position:fixed;inset:0;z-index:50;background:rgba(10,8,4,.78);display:grid;place-items:center;padding:12px;animation:fade .25s}
 @keyframes fade{from{opacity:0}}
@@ -557,6 +566,7 @@ body.tv main{position:relative;z-index:2}
 </section>
 
 <section id="setup">
+  <button class="btn ghost sexit" id="sExit">Esci</button>
   <ol class="stepper" id="stepper"></ol>
   <div class="pp" id="spanel"></div>
   <div class="snav"><button class="btn ghost" id="sBack">Indietro</button><span id="sHint"></span><button class="btn gold" id="sNext">Avanti</button></div>
@@ -591,7 +601,7 @@ const ls={get(k,d){try{const v=localStorage.getItem('mif-'+k);return v===null?d:
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const rid=(n=8)=>Math.random().toString(36).slice(2,2+n).padEnd(n,'x');
 const AVC=['#d6aa4c','#e7a0a0','#a9cbe3','#bcd27a','#f2c94c','#e0a46a','#c9b3e6','#9fd8c4','#f3a6c4','#d3d5d0','#f0d38a','#b9895d'];
-const AVS=['suonatore','sarta','pagliaccio','cacciatore','cappellaio','lattante','babbo','befana','pupazzo','schiaccianoci','gatto','gallina','gallo','asino','oca','scimmia','cervo','volpe','elefante','pavone','riccio','orso','civetta','leone','lepre'];
+const AVS=['mercante','suonatore','sarta','pagliaccio','cacciatore','cappellaio','lattante','babbo','befana','pupazzo','schiaccianoci','gatto','volpe','orso','civetta','leone','lepre','scimmia','cervo','gallo','riccio','elefante','oca','asino'];
 const av=(p,i)=>p.av?`<span class="av pic" style="background-image:url(img/av/${p.av}.webp)"></span>`:`<span class="av" style="background:${AVC[i%AVC.length]}">${esc((p.name||'?').trim().charAt(0).toUpperCase())}</span>`;
 // scelta dell'avatar sul telefono: una fila di ritratti presi dalle carte
 const avPick=cur=>`<div class="avp"><small>Scegli il tuo personaggio</small><div class="avs">${AVS.map(k=>`<button type="button" class="avb${k===cur?' on':''}" data-av="${k}" style="background-image:url(img/av/${k}.webp)" aria-label="${k}"></button>`).join('')}</div></div>`;
@@ -654,11 +664,11 @@ SFX.drum=()=>{for(let i=0;i<34;i++)tone(70+Math.random()*40,.09,'triangle',.07+i
 // ====================================================================
 const PH=/^#tel/.test(location.hash);
 const PRESETS={
-  mezza:{t:'Mezza fiera',img:'lepre',s:'Svelta: perfetta dopo cena',v:{start:80,price:10,per:2,extra:12,prizes:3,secs:12}},
-  gran:{t:'Gran fiera',img:'leone',s:'Più aste, più premi, più affari',v:{start:120,price:10,per:2,extra:20,prizes:4,secs:14}}};
+  mezza:{t:'Mezza fiera',img:'lepre',s:'Svelta: perfetta dopo cena',v:{start:100,price:10,per:2,extra:16,prizes:3,secs:10}},
+  gran:{t:'Gran fiera',img:'leone',s:'Più aste, più premi, più affari',v:{start:150,price:10,per:2,extra:26,prizes:4,secs:12}}};
 const DEF=Object.assign({mode:'mezza',eur:0,blind:false,secret:false,tax:false,cap:false},PRESETS.mezza.v);
 const SPLIT={1:[100],2:[60,40],3:[50,30,20],4:[40,30,20,10],5:[35,25,20,12,8]};
-const LIM={start:[50,500,10],price:[1,50,1],per:[1,6,1],extra:[0,30,1],prizes:[1,5,1],secs:[8,30,1]};
+const LIM={start:[50,500,10],price:[1,50,1],per:[1,6,1],extra:[4,36,1],prizes:[1,5,1],secs:[8,30,1]};
 const GROUPS=[['Le fiches',[['start','Fiches iniziali','uguali per tutti'],['price','Prezzo di una carta','distribuzione e base d\'asta']]],
   ['Le carte',[['per','Carte iniziali','a testa, a prezzo fisso'],['extra',"Carte all'incanto",'al miglior offerente']]],
   ['Premi e tempo',[['prizes','Carte premio','si dividono il piatto'],['secs',"Secondi d'asta",'ripartono a ogni rilancio']]]];
@@ -680,7 +690,8 @@ const CODE=(()=>{let c=ls.get('code',null);if(!c||!/^[a-z0-9]{5}$/.test(c)){c=ri
 const conn={};
 let demoPhone=null;
 
-function fresh(){return{ph:'lobby',step:0,deck:deckType,cfg:Object.assign({},DEF,ls.get('cfg3',{})),players:[],merc:null,pot:0,queue:[],qTot:0,auc:null,prizes:[],pile:[],drawn:[],pileTot:0,last:null,offers:[],log:[],n:0,rev:0,flash:null,drum:null,gold:null,winner:null,taxTot:0}}
+function loadCfg(){const c=Object.assign({},DEF,ls.get('cfg4',{}));if(PRESETS[c.mode])Object.assign(c,PRESETS[c.mode].v);return c}
+function fresh(){return{ph:'lobby',step:0,deck:deckType,cfg:loadCfg(),players:[],merc:null,pot:0,queue:[],qTot:0,auc:null,prizes:[],pile:[],drawn:[],pileTot:0,last:null,offers:[],log:[],n:0,rev:0,flash:null,drum:null,gold:null,winner:null,taxTot:0}}
 const P=id=>S.players.find(p=>p.id===id);
 const nm=id=>{const p=P(id);return p?p.name:'?'};
 const ownerOf=c=>S.players.find(p=>p.cards.includes(c));
@@ -905,7 +916,7 @@ const GS=[
   {k:'Lo scopo',t:'Vince chi ha più fiches',p:"Compra carte, vendile al momento giusto, tienile fino alla fine. <b class='r'>Chi chiude con più fiches vince.</b>",a:'scopo'},
   {k:'I ruoli',t:'Tre schermi, un banco',p:"La TV è il banco della fiera. <b class='r'>Le tue carte le vedi solo tu</b>, sul telefono.",a:'ruoli'},
   {k:'Distribuzione',t:'Si comprano le carte',p:"Due carte a testa, a prezzo fisso. <b class='r'>Le fiches spese vanno nel piatto.</b>",a:'deal'},
-  {k:'Incanto',t:"Si va all'asta",p:"Altre carte vanno all'asta: si rilancia dal telefono. <b class='r'>Il tempo riparte a ogni offerta.</b>",a:'asta'},
+  {k:'Incanto',t:"Si va all'asta",p:"Tante carte all'asta, una alla volta: si rilancia dal telefono. <b class='r'>Il mercante batte Aggiudica quando vuole.</b>",a:'asta'},
   {k:'Premi',t:'I premi coperti',p:"Alcune carte restano coperte e si dividono il piatto. <b class='r'>La più ricca si scopre per ultima.</b>",a:'premi'},
   {k:'Estrazioni',t:'Chi la trova, la perde',p:"Il mercante gira le carte: <b class='r'>se esce la tua, la perdi.</b> Prima puoi venderla a chi vuoi.",a:'estr'},
   {k:'Finale',t:'Il gran finale',p:"Si scoprono i premi, l'ultimo con il rullo di tamburi. <b class='r'>Chi ha la carta uguale incassa.</b>",a:'fine'}];
@@ -914,7 +925,7 @@ function gAnim(a){
   const bk='<img src="img/retro.webp" alt="">';
   switch(a){
     case 'scopo':return`<div class="ga ga-scopo">${pic('forziere','glow')}${[...Array(10)].map((_,i)=>`<i class="coin" style="--x:${((i*37)%84)-42}%;--d:${(i*.22).toFixed(2)}s"></i>`).join('')}</div>`;
-    case 'ruoli':return`<div class="ga ga-ruoli">${[['lanterna','La TV','illumina la fiera: aste, estrazioni, premi'],['regalo','Il tuo telefono','le tue carte, incartate e segrete'],['cappellaio','Il mercante','conduce e intanto gioca']].map(([i,t,s],k)=>`<div style="--d:${k*.3}s;--r:${(k-1)*6}deg">${pic(i)}<b>${t}</b><span>${s}</span></div>`).join('')}</div>`;
+    case 'ruoli':return`<div class="ga ga-ruoli">${[['tv','La TV','aste, estrazioni, premi'],['telefono','Il tuo telefono','le tue carte, segrete'],['mercante','Il mercante','conduce e intanto gioca']].map(([i,t,s],k)=>`<div style="--d:${k*.3}s;--r:${(k-1)*6}deg">${pic(i)}<b>${t}</b><span>${s}</span></div>`).join('')}</div>`;
     case 'deal':return`<div class="ga ga-deal">${[0,1,2,3,4].map(i=>`<div class="card" style="--r:${(i-2)*11}deg;--x:${(i-2)*58}%;--y:${Math.abs(i-2)*6}%;--d:${(i*.16).toFixed(2)}s">${bk}</div>`).join('')}<span class="pill">10 fiches l'una → nel piatto</span></div>`;
     case 'asta':return`<div class="ga ga-asta">${pic('campana')}<div class="bidbox"><small>offerta più alta</small><b data-tick>10</b><span data-who>Anna</span></div><span class="stamp">Aggiudicata!</span></div>`;
     case 'premi':return`<div class="ga ga-premi">${[20,30,50].map((x,i)=>`<div style="--d:${(i*.3).toFixed(1)}s"><div class="card${i===2?' big':''}">${bk}</div><b>${x}%</b><span>${i===2?'principale':'del piatto'}</span></div>`).join('')}</div>`;
@@ -931,9 +942,9 @@ function gStart(root){
 function guideHTML(over){
   const s=GS[G.c],last=G.c===GS.length-1;
   return`<div class="guide2"><nav class="gdots" aria-label="Regole">${GS.map((x,i)=>`<button data-gc="${i}" class="${i===G.c?'on':i<G.c?'done':''}"><i>${i<G.c?'✓':i+1}</i><span>${x.k}</span></button>`).join('')}</nav>
-  <div class="gs" data-k="${G.c}"><button class="gstage" data-replay="1" aria-label="Rivedi l'animazione">${gAnim(s.a)}<em class="replay">↻ tocca per rivedere</em></button>
+  <div class="gs" data-k="${G.c}"><button class="gstage" data-replay="1" aria-label="Rivedi l'animazione">${gAnim(s.a)}<em class="replay">${over?'↻ tocca per rivedere':'⤢ tocca per lo schermo intero'}</em></button>
   <div class="gt"><span class="gnum">${G.c+1}<small>/${GS.length}</small></span><h2>${s.t}</h2><p class="big">${s.p}</p>
-  <div class="gnavb"><button class="btn ghost" data-gc="${G.c-1}" ${G.c?'':'disabled'}>‹ Indietro</button>${last?(over?'<button class="btn redb" data-gclose="1">Torna alla partita</button>':'<span class="mut gend">Ora prepariamo la partita ›</span>'):`<button class="btn redb" data-gc="${G.c+1}">Avanti ›</button>`}</div></div></div></div>`;
+  <div class="gnavb"><button class="btn ghost" data-gc="${G.c-1}" ${G.c?'':'disabled'}>‹ Indietro</button>${last?(over?`<button class="btn redb" data-gclose="1">${S&&S.ph!=='lobby'?'Torna alla partita':'Chiudi'}</button>`:'<span class="mut gend">Invio per andare avanti ›</span>'):`<button class="btn redb" data-gc="${G.c+1}">Avanti ›</button>`}</div></div></div></div>`;
 }
 function guideClick(e){const c=e.target.closest('[data-gc]'),r=e.target.closest('[data-replay]');if(c&&!c.disabled){G.c=Math.max(0,Math.min(GS.length-1,+c.dataset.gc));return true}if(r)return true;return false}
 function drawGuideOv(){$('guideIn').innerHTML=guideHTML(true);gStart($('guideIn'))}
@@ -955,7 +966,7 @@ addEventListener('keydown',e=>{
   else if(e.key==='Escape'||e.key==='Backspace'){e.preventDefault();goStep(S.step-1)}
 });
 // ----- PREPARAZIONE A PASSI -----
-const FAN={classico:[9,25,17,22,24],natale:[0,1,2,3,6]};
+const FAN={classico:[0,9,25,22,24],natale:[1,20,5,24,29]};
 let SPIN=null,spinning=false,lastStep=-1,lastMerc=null,persOpen=false;
 function canReach(i){return i<=2||(S&&S.players.length>=2)}
 const SHORT=location.host==='ilcap5.github.io'&&!/broker=/.test(location.search)?'ilcap5.github.io/m':'';
@@ -971,7 +982,7 @@ function renderSetup(){
   switch(st){
     case 1:h=guideHTML(false);hint='Frecce ← → per scorrere · Invio per andare avanti';break;
     case 2:h=`<div class="sh"><div><small>Passo 3 di ${STEPS.length}</small><h2>Scegli il mazzo</h2><p class="lead">Quaranta carte in doppia copia: una serie si compra, l'altra decide chi perde e chi vince.</p></div></div>
-      <div class="cols">${[['classico','Mazzo classico',"Gli animali e le figure della fiera: la volpe, il leone, l'elefante, il forziere, il castello."],['natale','Mazzo di Natale',"La stessa fiera con dodici ospiti delle feste: Babbo Natale, la Befana, la renna, lo schiaccianoci."]].map(([k,t,x])=>`<button class="opt deck${d===k?' on':''}" data-deck="${k}"><i class="ck">✓</i><div class="fan">${FAN[k].map((cc,i)=>`<div class="card" style="--r:${(i-2)*9}deg;--y:${Math.abs(i-2)*8}%;--i:${i}">${CARTE.face(cc,k)}</div>`).join('')}</div><b>${t}</b><span>${x}</span></button>`).join('')}</div>`;
+      <div class="cols">${[['classico','Mazzo classico',"Gli animali e le figure della fiera: la volpe, il leone, l'elefante, il forziere, il castello."],['natale','Mazzo di Natale',"Le carte classiche della fiera mescolate a dodici carte delle feste: Babbo Natale, la Befana, il presepe, il regalo."]].map(([k,t,x])=>`<button class="opt deck${d===k?' on':''}" data-deck="${k}"><i class="ck">✓</i><div class="fan">${FAN[k].map((cc,i)=>`<div class="card" style="--r:${(i-2)*9}deg;--y:${Math.abs(i-2)*8}%;--i:${i}">${CARTE.face(cc,k)}</div>`).join('')}</div><b>${t}</b><span>${x}</span></button>`).join('')}</div>`;
       hint='Il mazzo si può cambiare a ogni partita';break;
     case 0:h=`<div class="sh"><div><small>Passo 1 di ${STEPS.length}</small><h2>Entrate in fiera</h2><p class="lead">Inquadrate il QR, oppure aprite l'indirizzo e scrivete il codice. Niente app, niente account.</p></div><div class="cnt2"><span class="count">${n}</span><span>di 12 giocatori</span></div></div>
       <div class="pcols"><div class="joins2">
@@ -1022,14 +1033,15 @@ function renderSetup(){
   const pd=sp.querySelector('details.pers');if(pd)pd.addEventListener('toggle',()=>{persOpen=pd.open});
   const r=sp.querySelector('[data-eur]');if(r){const paint=()=>r.style.setProperty('--v',(r.value/150*100)+'%');paint();
     r.addEventListener('input',()=>{S.cfg.eur=+r.value;paint();$('eurOut').innerHTML=eurOut(S.cfg,S.players.length);$('sHint').textContent=(S.cfg.mode==='custom'?'Formato personalizzato':`Formato ${PRESETS[S.cfg.mode].t}`)+(S.cfg.eur?` · ${S.cfg.eur} € a testa`:'')});
-    r.addEventListener('change',()=>{ls.set('cfg3',S.cfg);sync()})}
+    r.addEventListener('change',()=>{ls.set('cfg4',S.cfg);sync()})}
 }
 function eurOut(c,n){const e=eff(c,Math.max(n,2));return c.eur?`<b>${c.eur} € a testa</b><span>1 carta = ${euro(c.price*fv(c))} · piatto ≈ ${eurOf(e.pot,c)}</span>`:`<b>Solo per gioco</b><span>nessun euro in palio</span>`}
 function goStep(i){if(i<0){if(DEMO)toggleDemo();show('cover');return}if(i>=STEPS.length){startGame();return}if(!canReach(i))return;S.step=i;if(i===3&&!P(S.merc)&&S.players.length)S.merc=null;renderSetup();$('spanel').scrollTop=0;sync()}
 $('sBack').onclick=()=>goStep(S.step-1);
+$('sExit').onclick=()=>{if(DEMO)toggleDemo();show('cover')};
 $('sNext').onclick=()=>goStep(S.step+1);
 $('setup').addEventListener('click',e=>{
-  if(S.step===1&&guideClick(e)){renderSetup();return}
+  if(S.step===1&&(guideClick(e)||e.target.closest('[data-gfull]'))){drawGuideOv();$('guideOv').hidden=false;return}
   const b=e.target.closest('button');if(!b)return;const ds=b.dataset;
   if(ds.st!=null){goStep(+ds.st);return}
   if(ds.deck){deckType=ds.deck;ls.set('deck',deckType);S.deck=deckType;renderSetup();sync();return}
@@ -1043,7 +1055,7 @@ $('setup').addEventListener('click',e=>{
   if(ds.k){const [lo,hi,stp]=LIM[ds.k];S.cfg[ds.k]=Math.max(lo,Math.min(hi,S.cfg[ds.k]+stp*+ds.d));const m=Object.entries(PRESETS).find(([,p])=>Object.keys(p.v).every(k=>p.v[k]===S.cfg[k]));S.cfg.mode=m?m[0]:'custom';saveCfg();return}
   if(ds.sp){S.cfg[ds.sp]=!S.cfg[ds.sp];saveCfg();return}
 });
-function saveCfg(){ls.set('cfg3',S.cfg);renderSetup();sync()}
+function saveCfg(){ls.set('cfg4',S.cfg);renderSetup();sync()}
 function drawMerc(){
   const ids=S.players.map(p=>p.id);if(ids.length<1||spinning)return;spinning=true;
   const win=ids[Math.random()*ids.length|0],steps=ids.length*3+ids.indexOf(win)+1;let k=0;
@@ -1065,6 +1077,12 @@ function drawQR(){
   const sel=$('ipSel');if(sel)sel.onchange=()=>{BASE=sel.value;ls.set('base',BASE);drawQR()};
 }
 
+// uscita in qualsiasi momento: si torna alla copertina, i giocatori restano collegati
+function exitGame(){
+  if(S&&S.ph!=='lobby'&&!confirm('Uscire dalla partita? La partita in corso si chiude, i giocatori restano collegati.'))return;
+  if(S){Object.assign(S,{ph:'lobby',step:0,auc:null,winner:null,gold:null,drum:null,offers:[],prizes:[],queue:[],pile:[],drawn:[],last:null,pot:0});for(const p of S.players){p.cards=[];p.dead=[];p.money=S.cfg.start}}
+  ls.del('state');$('guideOv').hidden=true;show('cover');sync();
+}
 // ----- PARTITA -----
 let shownN=0,flashN=0,flashT=null,stageKey='',lastBid=0,potBump=false;
 function renderTV(){
@@ -1073,8 +1091,8 @@ function renderTV(){
   if(!$('game').classList.contains('on'))return;
   const d=CARTE.deck(S.deck),a=S.auc,merc=P(S.merc),sec=secretNow(),ti=TRI[S.ph]??0;
   $('gTop').innerHTML=`<h1>Mercante in Fiera</h1><ol class="track">${TRACK.map(([k,l],i)=>`<li class="${i<ti?'done':''}${i===ti?' on':''}">${l}</li>`).join('')}</ol>`+
-    `<span class="cnt mcn">${CR} <b>${esc(merc?merc.name:'')}</b></span><button class="btn ghost" id="tGuide">Come si gioca</button>`;
-  $('tGuide').onclick=openGuide;
+    `<span class="cnt mcn">${CR} <b>${esc(merc?merc.name:'')}</b></span><button class="btn ghost" id="tGuide">Come si gioca</button><button class="btn ghost" id="tExit">Esci</button>`;
+  $('tGuide').onclick=openGuide;$('tExit').onclick=exitGame;
   let L=`<div class="pot${potBump?' bump':''}" id="pot"><small>il piatto</small><b>${S.pot}</b><em>${S.ph==='classifica'?'fiches distribuite':'fiches in palio'}</em>${S.cfg.eur?`<em class="eu">≈ ${eurOf(S.pot)}</em>`:''}</div>`;potBump=false;
   if(S.prizes.length){L+=S.prizes.map((x,i)=>`<div class="prz${x.open?' won':''}${i===S.prizes.length-1?' main':''}">${x.open?face(x.card,S.deck):back(S.deck)}<div><b>${x.amt}</b><span>${x.open?(x.win?'vince '+esc(nm(x.win)):'nessun vincitore'):i===S.prizes.length-1?'premio principale':'premio '+(i+1)}</span></div></div>`).reverse().join('')}
   else L+=`<p class="note2">Dopo l'incanto ${S.cfg.prizes} carte coperte si divideranno il piatto.</p>`;
@@ -1090,7 +1108,7 @@ function renderTV(){
   const nw=S.last?S.last.n:0;if(nw!==shownN){shownN=nw;g.classList.remove('still');const el=$('gStage').querySelector('.anim');if(el)el.classList.add(S.ph==='finale'||S.ph==='spareggio'?'pop':'flip')}
   $('lg').innerHTML=S.log.slice(0,3).map(t=>`<span>${esc(t)}</span>`).join('');
   const lab=actLabel();
-  $('gCtl').innerHTML=(a?`<button class="btn redb" id="tHam">Chiudi l'asta ora</button>`:'')+(lab?`<button class="btn gold" id="tNext">${esc(lab)}</button>`:'');
+  $('gCtl').innerHTML=(a?`<button class="btn redb" id="tHam">Aggiudica</button>`:'')+(lab?`<button class="btn gold" id="tNext">${esc(lab)}</button>`:'');
   if($('tHam'))$('tHam').onclick=hammer;if($('tNext'))$('tNext').onclick=next;
   if(S.flash&&S.flash.n!==flashN){flashN=S.flash.n;const f=$('flash');f.querySelector('b').textContent=S.flash.t;f.querySelector('span').textContent=S.flash.s;f.classList.add('show');clearTimeout(flashT);flashT=setTimeout(()=>f.classList.remove('show'),2600)}
 }
@@ -1139,7 +1157,7 @@ function Phone(root,send){
     r('st').innerHTML=`${esc(st)}${sub?`<small>${esc(sub)}</small>`:''}`;
     // comandi del mercante
     r('mc').innerHTML=v.me.merc&&v.ph==='lobby'?`<div class="box mrc"><h3>Sei il mercante</h3><p class="small" style="margin:0;color:#ffe3a6">Quando sulla TV si apre la fiera, porti avanti la partita da qui: incanto, aste, estrazioni e premi.</p></div>`:
-      v.me.merc&&(v.act||v.auc)?`<div class="box mrc"><h3>Comandi del mercante</h3>${v.auc?`<button class="btn redb" data-a="hammer">Chiudi l'asta ora</button>`:''}${v.act?`<button class="btn gold" data-a="next">${esc(v.act)}</button>`:''}</div>`:'';
+      v.me.merc&&(v.act||v.auc)?`<div class="box mrc"><h3>Comandi del mercante</h3>${v.auc?`<button class="btn redb" data-a="hammer">Aggiudica</button>`:''}${v.act?`<button class="btn gold" data-a="next">${esc(v.act)}</button>`:''}</div>`:'';
     // carta d'oro
     const g=v.gold;
     r('gd').innerHTML=g&&v.ph==='spareggio'?(g.card!=null?`<div class="box mrc"><h3>Carta d'oro: numero ${g.card+1}</h3><p class="small" style="margin:0;color:#ffe3a6">${g.winMe?'Hai vinto lo spareggio!':'Vince '+esc(g.win)}</p></div>`:
@@ -1283,7 +1301,7 @@ async function hostConnect(){
   if(b){BASE=location.origin+location.pathname+location.search;b.onopen=()=>b.send('*',{t:'host'});b.send('*',{t:'host'})}
   drawQR();
 }
-$('bGo').onclick=()=>{awake();if(!S||S.ph!=='lobby')S=fresh();ls.del('state');S.step=0;G.c=0;show('setup');sync()};
+$('bGo').onclick=()=>{awake();if(!S||S.ph!=='lobby')S=fresh();S.cfg=loadCfg();ls.del('state');S.step=0;G.c=0;show('setup');sync()};
 addEventListener('keydown',e=>{if(e.key==='Enter'&&$('cover').classList.contains('on')&&!PH){e.preventDefault();$('bGo').click()}});
 $('bResume').onclick=()=>{const sv=ls.get('state',null);if(!sv)return;S=Object.assign(fresh(),sv);deckType=S.deck;S.players.forEach(p=>p.on=false);if(S.auc)S.auc.ends=Date.now()+S.auc.tot*1000;if(S.drum)S.drum=Date.now()+1500;show('game');sync()};
 
