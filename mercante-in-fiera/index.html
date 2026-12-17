@@ -550,6 +550,8 @@ body.tv main{position:relative;z-index:2}
 .drummer{width:min(7vw,15vh);animation:shake .16s linear infinite}
 .ring.hot{animation:pulse .5s ease-in-out infinite alternate}
 @keyframes pulse{to{transform:scale(1.08);box-shadow:0 0 30px rgba(184,50,31,.7)}}
+.vs{align-self:center;font:italic 700 clamp(28px,3vw,60px) var(--fell);color:var(--gold);padding:0 1vw}
+.pc.duel b{color:var(--gold)}
 .pot.bump{animation:bump .5s cubic-bezier(.3,1.8,.5,1)}
 .pot .eu{display:block;font:italic clamp(12px,.9vw,17px) var(--fell);color:var(--red)}
 .st-t.win{animation:pop .7s cubic-bezier(.3,1.6,.5,1) both;color:#ffe3a6}
@@ -790,10 +792,12 @@ SFX.drum=()=>{for(let i=0;i<34;i++)tone(70+Math.random()*40,.09,'triangle',.07+i
 const PH=/^#tel/.test(location.hash);
 const PRESETS={
   mezza:{t:'Mezza fiera',img:'lepre',s:'Svelta: perfetta dopo cena',v:{start:100,price:10,per:2,extra:22,prizes:5,secs:10}},
-  gran:{t:'Gran fiera',img:'leone',s:'Più aste, più premi, più affari',v:{start:150,price:10,per:2,extra:34,prizes:6,secs:12}}};
+  gran:{t:'Gran fiera',img:'leone',s:'Più aste, più premi, più affari',v:{start:150,price:10,per:2,extra:34,prizes:5,secs:12}}};
 const DEF=Object.assign({mode:'mezza',eur:0,eurMax:0,lots:true,pauses:true,blind:false,secret:false,tax:false,cap:false},PRESETS.mezza.v);
+function randSplit(k){if(k<2)return[100];let w=[...Array(k)].map((_,i)=>(1+i*0.55)*(0.88+Math.random()*0.24)).sort((a,b)=>a-b);
+  for(let i=1;i<k;i++)if(w[i]<w[i-1]*1.12)w[i]=w[i-1]*1.12;const t=w.reduce((a,b)=>a+b,0);return w.map(x=>x*100/t)}
 const SPLIT={1:[100],2:[60,40],3:[50,30,20],4:[40,30,20,10],5:[34,24,18,14,10],6:[30,22,16,13,11,8],7:[28,20,15,12,10,8,7]};
-const LIM={start:[50,500,10],price:[1,50,1],per:[1,6,1],extra:[4,60,1],prizes:[1,7,1],secs:[8,30,1]};
+const LIM={start:[50,500,10],price:[1,50,1],per:[1,6,1],extra:[4,60,1],prizes:[3,7,1],secs:[8,30,1]};
 const GROUPS=[['Le fiches',[['start','Fiches iniziali','uguali per tutti'],['price','Prezzo di una carta','distribuzione e base d\'asta']]],
   ['Le carte',[['per','Carte iniziali','a testa, a prezzo fisso'],['extra',"Carte all'incanto",'al miglior offerente']]],
   ['Premi e tempo',[['prizes','Carte premio','si dividono il piatto'],['secs',"Secondi d'asta",'ripartono a ogni rilancio']]]];
@@ -805,7 +809,7 @@ const SPECIAL=[
   ['tax','botte','Tassa del mercato',"Il 10% di ogni vendita tra giocatori va al premio principale."],
   ['cap','asino','Tetto alle carte',"Massimo 6 carte vive a testa: chi è al limite non compra."]];
 const ALWAYS=[['campana',"La carta d'oro","Parità in testa? Vince chi sceglie il numero più vicino alla carta estratta."],
-  ['orso2','Il rullo di tamburi','Qualche secondo di suspense prima del premio principale.']];
+  ['orso2','Il rullo di tamburi','Qualche secondo di suspense prima del duello tra il premio più piccolo e il più grande.']];
 const CAP=6,TAXP=10,PAUSE=40;
 const STEPS=['Giocatori','Come si gioca','Mazzo','Mercante','Formato','Regole speciali','Riepilogo'];
 const PHASE={lobby:'Preparazione',deal:'Distribuzione',incanto:"All'incanto",premi:'I premi',estrazioni:'Estrazioni',finale:'Si scoprono i premi',spareggio:"La carta d'oro",classifica:'Classifica'};
@@ -907,11 +911,17 @@ function bid(id,amt){
   a.best={id,amt};a.ends=Math.max(a.ends,Date.now()+8000);SFX.bid();sync();
 }
 function toPremi(){
-  const inPlay=shuffle(S.players.flatMap(p=>p.cards));
-  const k=Math.max(1,Math.min(S.cfg.prizes,inPlay.length-1));
-  const sp=SPLIT[k]||SPLIT[3];let am=sp.map(x=>Math.floor(S.pot*x/100));am[0]+=S.pot-am.reduce((a,b)=>a+b,0);
-  S.prizes=am.slice().sort((a,b)=>a-b).map((amt,i)=>({card:inPlay[i],amt,win:null,open:false}));
-  S.pile=inPlay.slice(k);S.pileTot=S.pile.length;S.ph='premi';
+  const all=shuffle(S.players.flatMap(p=>p.cards));
+  const k=Math.max(1,Math.min(S.cfg.prizes,all.length-1));
+  // carte premio da giocatori diversi finché possibile: più vincitori, ma chi ha più carte ha più probabilità
+  const pick=[],used=new Set();let rest=all.slice();
+  while(pick.length<k){const i=rest.findIndex(c=>{const o=ownerOf(c);return!o||!used.has(o.id)});
+    if(i<0){used.clear();continue}const c=rest.splice(i,1)[0],o=ownerOf(c);if(o)used.add(o.id);pick.push(c)}
+  const sp=randSplit(k);let am=sp.map(x=>Math.floor(S.pot*x/100));am[k-1]+=S.pot-am.reduce((a,b)=>a+b,0);
+  S.prizes=am.slice().sort((a,b)=>a-b).map((amt,i)=>({card:pick[i],amt,win:null,open:false}));
+  const ends=k>2?shuffle([0,k-1]):shuffle([...Array(k).keys()]);
+  S.order=(k>2?shuffle([...Array(k).keys()].slice(1,k-1)):[]).concat(ends);
+  S.pile=rest;S.pileTot=S.pile.length;S.ph='premi';
   log(`Sul banco ${k} carte premio coperte: si dividono ${fiches(S.pot)}`);flash('I premi sono sul banco',`${k} carte coperte per ${fiches(S.pot)}`);SFX.chime();
 }
 function draw(){
@@ -924,12 +934,14 @@ function draw(){
   else if(S.cfg.pauses){const rem=S.pile.length,gap=rem>20?13:rem>10?9:6;S.sincePause=(S.sincePause||0)+1;
     if(S.sincePause>=gap){S.sincePause=0;S.pause={ends:Date.now()+PAUSE*1000};log(`Fiera aperta: ${PAUSE} secondi per scambi e aste`);setTimeout(()=>{if(S.pause){flash('Fiera aperta!',`${PAUSE} secondi per scambi e aste`);SFX.chime();sync()}},1600)}}
 }
+const prOrder=()=>S.order&&S.order.length===S.prizes.length?S.order:S.prizes.map((_,i)=>i);
+const duel=()=>S.prizes.length>2&&S.rev>=S.prizes.length-2;
 function reveal(){
-  const pr=S.prizes[S.rev];if(!pr)return;const o=ownerOf(pr.card);pr.open=true;pr.win=o?o.id:null;if(o)o.money+=pr.amt;S.rev++;
-  S.last={prize:S.rev-1,n:++S.n};
-  const last=S.rev===S.prizes.length;
-  log(`${last?'Premio principale':'Premio'} di ${fiches(pr.amt)}: ${cname(pr.card)}, vince ${o?o.name:'nessuno'}`);
-  flash(o?o.name:'Nessuno',`${last?'vince il premio principale':'vince'}: ${fiches(pr.amt)}`);last?SFX.fanfare():SFX.chime();
+  const ord=prOrder(),idx=ord[S.rev],pr=S.prizes[idx];if(!pr)return;const o=ownerOf(pr.card);pr.open=true;pr.win=o?o.id:null;if(o)o.money+=pr.amt;S.rev++;
+  S.last={prize:idx,n:++S.n};
+  const k=S.prizes.length,last=idx===k-1,low=idx===0&&k>2;
+  log(`${last?'Premio principale':low?'Premio più piccolo':'Premio'} di ${fiches(pr.amt)}: ${cname(pr.card)}, vince ${o?o.name:'nessuno'}`);
+  flash(o?o.name:'Nessuno',`${last?'vince il premio principale':low?'vince il premio più piccolo':'vince'}: ${fiches(pr.amt)}`);last?SFX.fanfare():SFX.chime();
   FX.after(()=>{if(o)FX.coins($('pot'),tvp(o.id),last?16:8);if(last)FX.confetti(110)});
 }
 function endGame(){
@@ -951,7 +963,7 @@ function actLabel(){
     case 'incanto':return S.auc?null:S.queue.length?`Prossima all'incanto (restano ${S.queue.length} carte)`:'Metti i premi sul banco';
     case 'premi':return 'Inizia le estrazioni';
     case 'estrazioni':return S.auc?null:S.pause?'Riprendi le estrazioni':S.pile.length?'Estrai una carta':'Scopri i premi';
-    case 'finale':return S.drum?null:S.rev<S.prizes.length?(S.rev===S.prizes.length-1?'Scopri il premio principale':'Scopri il prossimo premio'):'Classifica finale';
+    case 'finale':return S.drum?null:S.rev<S.prizes.length?(S.prizes.length>2&&S.rev===S.prizes.length-2?'Il più piccolo o il più grande?':S.rev===S.prizes.length-1?'Scopri l\'ultimo premio':'Scopri il prossimo premio'):'Classifica finale';
     case 'spareggio':{const g=S.gold,k=g.ids.filter(id=>g.picks[id]!=null).length;return g.card==null?`Estrai la carta d'oro (${k} di ${g.ids.length} pronti)`:'Classifica finale'}
     case 'classifica':return 'Rivincita';
   }return null;
@@ -960,8 +972,8 @@ function next(){
   switch(S.ph){
     case 'deal':case 'incanto':if(S.auc)return;if(S.queue.length){S.ph='incanto';nextIncanto()}else toPremi();break;
     case 'premi':S.ph='estrazioni';log('Iniziano le estrazioni. La fiera resta aperta: si vende e si compra');flash('Iniziano le estrazioni','chi trova la sua carta la perde');break;
-    case 'estrazioni':if(S.auc)return;if(S.pause){S.pause=null;log('Riprendono le estrazioni');break}if(S.pile.length)draw();else{S.ph='finale';S.offers=[];flash('Si scoprono i premi','dal più piccolo al più grande')}break;
-    case 'finale':if(S.drum)return;if(S.rev<S.prizes.length){if(S.rev===S.prizes.length-1){S.drum=Date.now()+4600;MUSIC.duck(1);setTimeout(()=>MUSIC.duck(0),6500);SFX.drum();log('Rullo di tamburi per il premio principale')}else reveal()}else endGame();break;
+    case 'estrazioni':if(S.auc)return;if(S.pause){S.pause=null;log('Riprendono le estrazioni');break}if(S.pile.length)draw();else{S.ph='finale';S.offers=[];flash('Si scoprono i premi','prima quelli di mezzo, poi il più piccolo e il più grande')}break;
+    case 'finale':if(S.drum)return;if(S.rev<S.prizes.length){if(S.rev===Math.max(0,S.prizes.length-2)&&S.prizes.length>1){S.drum=Date.now()+4600;MUSIC.duck(1);setTimeout(()=>MUSIC.duck(0),6500);SFX.drum();log('Rullo di tamburi: il più piccolo o il più grande?')}else reveal()}else endGame();break;
     case 'spareggio':if(S.gold.card==null)goldDraw();else{S.winner=S.gold.win;S.ph='classifica';SFX.fanfare();FX.after(()=>FX.confetti(160))}break;
     case 'classifica':S.ph='lobby';S.step=6;S.auc=null;S.winner=null;S.gold=null;for(const p of S.players){p.cards=[];p.dead=[];p.buy=0;p.money=S.cfg.start}show('setup');break;
   }
@@ -1097,9 +1109,9 @@ const GS=[
   {k:'I ruoli',t:'Tre schermi, un banco',p:"La TV è il banco della fiera. <b class='r'>Le tue carte le vedi solo tu</b>, sul telefono.",a:'ruoli'},
   {k:'Distribuzione',t:'Si comprano le carte',p:"Due carte a testa, a prezzo fisso. <b class='r'>Le fiches spese vanno nel piatto.</b>",a:'deal'},
   {k:'Incanto',t:"Si va all'asta",p:"Tante carte all'asta: si rilancia dal telefono. Ogni tanto esce una carta coperta o una scatola a sorpresa: le carte si contano a orecchio. <b class='r'>Il mercante batte Aggiudica quando vuole.</b>",a:'asta'},
-  {k:'Premi',t:'I premi coperti',p:"Cinque carte coperte si dividono il piatto, dal premio più piccolo al più grande. <b class='r'>Il più ricco si scopre per ultimo.</b>",a:'premi'},
+  {k:'Premi',t:'I premi coperti',p:"Cinque carte coperte si dividono il piatto: premi crescenti, divisi in modo diverso a ogni partita. <b class='r'>Chi tiene la carta uguale incassa.</b>",a:'premi'},
   {k:'Estrazioni',t:'Chi la trova, la perde',p:"Il mercante gira le carte: <b class='r'>se esce la tua, la perdi.</b> Prima puoi venderla a chi vuoi.",a:'estr'},
-  {k:'Finale',t:'Il gran finale',p:"Si scoprono i premi, l'ultimo con il rullo di tamburi. <b class='r'>Chi ha la carta uguale incassa.</b>",a:'fine'}];
+  {k:'Finale',t:'Il gran finale',p:"Prima i premi di mezzo, in ordine sparso. Poi il duello: <b class='r'>il più piccolo o il più grande?</b> Lo decide il rullo di tamburi.",a:'fine'}];
 const G={c:0};
 function gAnim(a){
   const bk='<img src="img/retro.webp" alt="">';
@@ -1314,7 +1326,7 @@ function renderTV(){
     `<span class="cnt mcn">${CR} <b>${esc(merc?merc.name:'')}</b></span><button class="btn ghost" id="tHist">Storico · H</button><button class="btn ghost" id="tGuide">Come si gioca</button><button class="btn ghost" id="tExit">Esci</button>`);
   $('tGuide').onclick=openGuide;$('tHist').onclick=openHist;$('tExit').onclick=exitGame;
   let L=`<div class="pot${potBump?' bump':''}" id="pot"><small>il piatto</small><b>${S.pot}</b><em>${S.ph==='classifica'?'fiches distribuite':'fiches in palio'}</em>${S.cfg.eur?`<em class="eu">≈ ${eurOf(S.pot)}</em>`:''}</div>`;potBump=false;
-  if(S.prizes.length){L+=S.prizes.map((x,i)=>`<div class="prz${x.open?' won':''}${i===S.prizes.length-1?' main':''}">${x.open?face(x.card,S.deck):back(S.deck)}<div><b>${x.amt}</b><span>${x.open?(x.win?'vince '+esc(nm(x.win)):'nessun vincitore'):i===S.prizes.length-1?'premio principale':'premio '+(i+1)}</span></div></div>`).reverse().join('')}
+  if(S.prizes.length){L+=S.prizes.map((x,i)=>`<div class="prz${x.open?' won':''}${i===S.prizes.length-1?' main':''}">${x.open?face(x.card,S.deck):back(S.deck)}<div><b>${x.amt}</b><span>${x.open?(x.win?'vince '+esc(nm(x.win)):'nessun vincitore'):i===S.prizes.length-1?'premio principale':i===0&&S.prizes.length>2?'premio più piccolo':'premio '+(i+1)}</span></div></div>`).reverse().join('')}
   else L+=`<p class="note2">Dopo l'incanto ${S.cfg.prizes} carte coperte si divideranno il piatto.</p>`;
   if(!S.prizes.length&&S.hist&&S.hist.length)L+=`<div class="hst"><h4>Ultimi affari</h4>${S.hist.slice(0,5).map(e=>`<p class="${e.n===S.hist[0].n?'nw':''}">${esc(histTxt(e))}</p>`).join('')}</div>`;
   const act=SPECIAL.filter(s=>S.cfg[s[0]]).map(s=>`<span>${s[2]}</span>`).join('');
@@ -1359,7 +1371,11 @@ function stage(d,a){
     case 'estrazioni':{if(S.pause){return`<div class="pausa"><div class="st-k">Pausa mercato</div><div class="st-t">La fiera è aperta!</div><div class="ring big2" data-ring="pause"><i></i></div><div class="st-s">Proponete scambi, vendite e aste dal telefono. Restano ${S.pile.length} carte da estrarre.</div></div>`}
       if(!S.last||S.last.card==null)return`<div class="big">${back(S.deck)}</div><div class="st-t">Pronti alla prima estrazione</div><div class="st-s">Chi ha la carta uguale a quella estratta la perde.</div>`;
       const o=S.last.owner?P(S.last.owner):null;return`<div class="st-k">Estratta</div><div class="big anim">${face(S.last.card,S.deck,'glow')}</div><div class="st-t">${esc(d[S.last.card].n)}</div><div class="st-s">${o?`La perde <b style="color:var(--iv)">${esc(o.name)}</b>`:'Nessuno la aveva'}${S.pile.length?` · restano ${S.pile.length} carte`:' · mazzo finito'}${secretNow()?' · saldi segreti':''}</div>`}
-    case 'finale':{const dr=S.drum;return`<div class="st-k">${dr?'Rullo di tamburi…':S.rev<S.prizes.length?'Si scoprono i premi':'Tutti i premi assegnati'}</div><div class="row">${S.prizes.map((x,i)=>{const mainI=i===S.prizes.length-1;return`<div class="pc"><div class="card${x.open&&i===S.rev-1?' anim glow':''}${dr&&mainI?' shake glow':''}" style="width:min(${mainI?12:Math.round(44/S.prizes.length)}vw,${mainI?30:22}vh,${mainI?20:Math.round(72/S.prizes.length)}cqw)">${x.open?CARTE.face(x.card,S.deck):CARTE.back(S.deck)}</div><b>${x.amt}</b><span>${x.open?(x.win?esc(nm(x.win)):'nessuno'):'&nbsp;'}</span></div>`}).join('')}</div>${dr?`<div class="drumbar">${pic('orso2','drummer')}<div class="st-t">Il premio principale…</div></div>`:''}`}
+    case 'finale':{const dr=S.drum,k=S.prizes.length,ord=prOrder(),ends=k>2?ord.slice(k-2):[],du=duel();
+      const show=k>2?[...Array(k).keys()].filter(i=>!ends.includes(i)).concat(ends):ord;
+      const cardW=big=>`width:min(${big?12:Math.round(44/k)}vw,${big?30:22}vh,${big?20:Math.round(72/k)}cqw)`;
+      return`<div class="st-k">${dr?'Rullo di tamburi…':S.rev>=k?'Tutti i premi assegnati':du?'Il più piccolo o il più grande?':'Si scoprono i premi'}</div><div class="row">${show.map(i=>{const x=S.prizes[i],isE=ends.includes(i),big=isE&&du&&!x.open,hid=isE&&!x.open;
+        return`${isE&&i===ends[1]&&du?'<div class="vs">o</div>':''}<div class="pc${isE&&du?' duel':''}"><div class="card${x.open&&S.last&&S.last.prize===i?' anim glow':''}${dr&&hid?' shake glow':''}" style="${cardW(big)}">${x.open?CARTE.face(x.card,S.deck):CARTE.back(S.deck)}</div><b>${hid?'?':x.amt}</b><span>${x.open?(x.win?esc(nm(x.win)):'nessuno'):hid?(du?'piccolo o grande?':'&nbsp;'):'&nbsp;'}</span></div>`}).join('')}</div>${dr?`<div class="drumbar">${pic('orso2','drummer')}<div class="st-t">Il più piccolo… o il più grande?</div></div>`:du&&S.rev<k?`<div class="st-s">${ends.filter(i=>!S.prizes[i].open).length===2?`Restano due carte: una vale <b style="color:var(--iv)">${S.prizes[ends[0]].amt>S.prizes[ends[1]].amt?S.prizes[ends[1]].amt:S.prizes[ends[0]].amt}</b>, l'altra <b style="color:var(--iv)">${Math.max(S.prizes[ends[0]].amt,S.prizes[ends[1]].amt)}</b>`:'Resta l\'ultima carta'}</div>`:''}`}
     case 'spareggio':{const g=S.gold,num=g.card!=null?g.card+1:null;
       return`<div class="st-k">Parità in testa: la carta d'oro</div>${g.card!=null?`<div class="big anim">${face(g.card,S.deck,'glow')}</div><div class="st-t">Esce il numero ${num}</div>`:`<div class="st-t">Scegliete un numero da 1 a ${CARTE.sizeOf(S.deck)}</div><div class="st-s">Ognuno dei pari lo sceglie sul telefono. Poi il mercante estrae una carta: vince chi ci va più vicino.</div>`}
       <div class="gold-p">${g.ids.map(id=>{const pk=g.picks[id];return`<div class="${g.win===id?'w':''}"><b>${esc(nm(id))}</b><span>${g.card!=null?(pk??'–'):pk!=null?'✓':'…'}</span><small>${g.card!=null?(pk!=null?`distanza ${Math.abs(pk-num)}`:'nessun numero'):pk!=null?'ha scelto':'sta scegliendo'}</small></div>`}).join('')}</div>`}
