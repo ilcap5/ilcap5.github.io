@@ -6,7 +6,7 @@
 <title>Tre Note · Gioca</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=21">
+<link rel="stylesheet" href="style.css?v=22">
 <style>
 body{display:flex;flex-direction:column;min-height:100dvh}
 .bar{height:6px;background:var(--rainbow)}
@@ -127,9 +127,9 @@ label{font-weight:800;display:block;margin-bottom:6px}
   <p class="net" id="net">Connessione…</p>
 </div>
 
-<script src="cover.js?v=21"></script>
-<script src="fx.js?v=21"></script>
-<script src="net.js?v=21"></script>
+<script src="cover.js?v=22"></script>
+<script src="fx.js?v=22"></script>
+<script src="net.js?v=22"></script>
 <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script>
 {
@@ -229,7 +229,7 @@ function tray(t){
   if(S.phase!=="game"||!S.jolly||tbm||["verse","year"].includes(st)||(S.ans&&S.ans.team===t.id)){el.classList.add("hidden");return}
   el.classList.remove("hidden");
   const v=S.jolly[t.id]||0,live=(S.jollyOn||[]).includes(t.id);
-  const jb=live?`<button class="live" disabled><i>🃏</i>Jolly in gioco<small>questa canzone vale doppio</small></button>`
+  const jb=live?`<button class="live" disabled><i>🃏</i>Jolly in gioco<small>vale doppio · se non rispondete torna in mano</small></button>`
     :v===2?`<button disabled><i>🃏</i>Jolly usato<small>uno a partita</small></button>`
     :S.jw?`<button class="${v?"on":""}" id="bJolly"><i>🃏</i>${v?"Jolly pronto":"Gioca il jolly"}<small>${v?"tocca per annullare":"la prossima vale doppio"}</small></button>`
     :`<button disabled><i>🃏</i>${v?"Jolly pronto":"Jolly"}<small>${v?"per la prossima canzone":"tra una canzone e l'altra"}</small></button>`;

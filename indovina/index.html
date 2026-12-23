@@ -7,7 +7,7 @@
 <meta name="description" content="Gioco a squadre per serate tra amici: si ascoltano pochi secondi di una canzone e ci si prenota dal telefono per indovinare titolo e cantante.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=21">
+<link rel="stylesheet" href="style.css?v=22">
 <style>
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px max(4vw,16px);background:var(--violet);color:#fff;position:relative}
 .top::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:var(--rainbow)}
@@ -535,7 +535,7 @@ body.game .stage .eq{height:64px;max-width:760px;width:90%;gap:4px}
     </div>
   </div>
   <div class="twgrid">
-    <button class="tw jok" type="button"><i class="tag">Lo giocate voi</i><div class="twa" id="artJk"></div><div><strong>Jolly</strong><span>Uno a partita, dal telefono. La canzone dopo vale doppio, errori compresi.</span></div></button>
+    <button class="tw jok" type="button"><i class="tag">Lo giocate voi</i><div class="twa" id="artJk"></div><div><strong>Jolly</strong><span>Uno a partita, dal telefono. La canzone dopo vale doppio, errori compresi. Se non rispondete, torna in mano.</span></div></button>
     <button class="tw sur" type="button"><i class="tag">A sorpresa</i><div class="twa" id="artSur"></div><div><strong>Colpi di scena</strong><span>Durante la partita arrivano sorprese che cambiano i punti, chi risponde o regalano un bonus. Quali e quando? Lo scoprite giocando.</span></div></button>
     <button class="tw" type="button"><i class="tag">Solo in parità</i><div class="twa" id="artTb"></div><div><strong>Spareggio</strong><span>Un secondo di musica: vince il primo titolo giusto.</span></div></button>
   </div>
@@ -770,17 +770,17 @@ body.game .stage .eq{height:64px;max-width:760px;width:90%;gap:4px}
 </div>
 <audio id="player" preload="auto"></audio>
 
-<script src="songs.js?v=21"></script>
-<script src="songs2.js?v=21"></script>
-<script src="songs3.js?v=21"></script>
-<script src="songs4.js?v=21"></script>
-<script src="songs5.js?v=21"></script>
-<script src="livelli.js?v=21"></script>
-<script src="cover.js?v=21"></script>
-<script src="match.js?v=21"></script>
-<script src="fx.js?v=21"></script>
-<script src="art.js?v=21"></script>
-<script src="net.js?v=21"></script>
+<script src="songs.js?v=22"></script>
+<script src="songs2.js?v=22"></script>
+<script src="songs3.js?v=22"></script>
+<script src="songs4.js?v=22"></script>
+<script src="songs5.js?v=22"></script>
+<script src="livelli.js?v=22"></script>
+<script src="cover.js?v=22"></script>
+<script src="match.js?v=22"></script>
+<script src="fx.js?v=22"></script>
+<script src="art.js?v=22"></script>
+<script src="net.js?v=22"></script>
 <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
@@ -821,7 +821,7 @@ let teams=loadTeams();
 let players={};
 let step=0,room=store.get("room",null),broker=0,net=null;
 let pool=[],cur=null,nextUp=null,round=0,phase="idle",queue=[],answering=null,deadline=0,out=new Set(),hist=[],last=null;
-let jolly={},jollyOn=new Set();
+let jolly={},jollyOn=new Set(),jAns=new Set(); // jAns: squadre col jolly in gioco che hanno risposto
 let found=null,special=null,tb=null,lastSpecial=-9,fin=null,plan=null,rtab=0,verse=null,vres=null,lastVerse=-9,tVerse=null,forceVerse=false,halfDone=false,yq=null,yres=null,forceYear=false,man=null,taken=new Set();
 let tPlay=null,tTick=null,tAns=null,curUrl=null,startAt=0;
 
@@ -1222,20 +1222,19 @@ const manLbl=r=>`Manche ${manIdx(r)+1}${man.n?" di "+man.k:""} · ${man.labels[m
 const poolFor=r=>man?man.pools[manSlot(r)]:null;
 const prefetch=()=>{nextUp=fetchNext(poolFor(round+1)).catch(()=>null)};
 function songsOf(gs){return gs.flatMap(g=>(SONGS[g]||[]).map(s=>{const[a,t]=s.split("|");return{a,t,g,l:lvOf(a,t)}}))}
-// mescola: ordine casuale, ma mai due canzoni di fila dallo stesso genere se si può evitare
-// e lo stesso cantante non torna prima di una decina di canzoni. I generi pesano per quante canzoni hanno,
-// così l'ordine resta davvero casuale fino all'ultima canzone.
+// mescola: i generi scelti escono a giro, in ordine casuale. Prima di ripetere un genere
+// passano tutti gli altri, così anche con molti generi ognuno trova presto la sua canzone.
+// Lo stesso cantante non torna prima di una decina di canzoni.
 const artOf=x=>(x.a||"").toLowerCase().split(/\s*(?:,|&|\bfeat\.?|\bft\.?|\bx\b|\bcon\b|\bwith\b)\s*/)[0].trim();
 function mix(list){
   const by={};for(const x of shuffle(list.slice()))(by[x.g||"-"]=by[x.g||"-"]||[]).push(x);
   const nA=new Set(list.map(artOf)).size,gapA=Math.max(0,Math.min(10,Math.floor(nA/3)));
-  const out=[],recent=[];let last=null;
+  const out=[],recent=[];let last=null,bag=[];
   while(true){
     const ks=Object.keys(by).filter(k=>by[k].length);if(!ks.length)break;
-    const c=ks.length>1?ks.filter(k=>k!==last):ks;
-    let tot=c.reduce((a,k)=>a+by[k].length,0),r=Math.random()*tot,k=c[c.length-1];
-    for(const q of c){r-=by[q].length;if(r<=0){k=q;break}}
-    const arr=by[k];let i=arr.length-1;
+    bag=bag.filter(k=>by[k].length);
+    if(!bag.length){bag=shuffle(ks.slice());if(bag.length>1&&bag[bag.length-1]===last)[bag[0],bag[bag.length-1]]=[bag[bag.length-1],bag[0]]}
+    const k=bag.pop(),arr=by[k];let i=arr.length-1;
     while(i>=0&&recent.includes(artOf(arr[i])))i--;
     const x=i>=0?arr.splice(i,1)[0]:arr.pop();
     out.push(x);last=k;recent.push(artOf(x));if(recent.length>gapA)recent.shift();
@@ -1304,6 +1303,12 @@ let used=new Set(store.get("used",[]));
 const saveUsed=()=>store.set("used",[...used]);
 function freshCount(){const ks=new Set(cfg.genres.flatMap(g=>SONGS[g].map(x=>{const[a,t]=x.split("|");return skey({a,t})})));let f=0;ks.forEach(k=>{if(!used.has(k))f++});return{fresh:f,tot:ks.size}}
 /* ---------- jolly ---------- */
+// jolly giocato ma senza nessuna risposta, né giusta né sbagliata: a fine canzone torna in mano e si può rigiocare
+function jollyBack(){
+  const back=[];
+  for(const id of [...jollyOn]){if(jAns.has(id)||jolly[id]!==2||!team(id))continue;jolly[id]=0;jollyOn.delete(id);back.push(team(id).name);log(`${team(id).name}: jolly non usato, torna in mano`)}
+  return back;
+}
 const jollyWindow=()=>step===6&&!fin&&!tb&&["idle","revealed"].includes(phase);
 function toggleJolly(id){if(!jollyWindow()||!team(id))return;const v=jolly[id]||0;if(v===2)return;jolly[id]=v?0:1;if(jolly[id])FX.sting("double");log(team(id).name+(jolly[id]?": jolly pronto per la prossima canzone":": jolly annullato"));ui()}
 
@@ -1403,7 +1408,8 @@ async function next(){
   cur.lyr=roll&&cfg.pts.bonus&&!forceYear?fetchLyrics(cur).catch(()=>null):null;
   cur.yr=roll&&cfg.pts.bonus&&!forceVerse&&cur.iy?fetchYear(cur).catch(()=>null):null;
   cur.pref=forceYear?"y":forceVerse?"v":Math.random()<.5?"v":"y";
-  jollyOn=new Set();
+  // jolly giocato ma senza nessuna risposta, né giusta né sbagliata: torna in mano e si può rigiocare
+  jollyBack();jollyOn=new Set();jAns=new Set();
   if(!special)for(const t of teams)if(jolly[t.id]===1){jolly[t.id]=2;jollyOn.add(t.id)}
   stageTheme();ui();phase="loading";
   if(!tb)await manIntro();
@@ -1503,6 +1509,7 @@ function judge(res,info={}){
   }
   if(special?.type==="double")pts*=2;
   const jx=jollyOn.has(tm.id);if(jx)pts*=2;
+  if(jx&&cls!=="pass")jAns.add(tm.id);
   pts=Math.round(pts*100)/100;
   if(pts){tm.score=Math.round((tm.score+pts)*100)/100;hist.push({id:tm.id,pts})}
   last={team:tm.id,kind:cls,pts,lbl};
@@ -1525,7 +1532,8 @@ function drawFound(){
 function reveal(extra="",winner=null){
   if(!cur)return;
   stopAudio();clearInterval(tAns);ring(0);phase="revealed";answering=null;queue=[];$("found").innerHTML="";
-  $("answer").innerHTML=`<div class="t">${esc(cur.t)}</div><div class="a">${esc(cur.a||"")}</div>${extra}`;
+  const jb=tb?[]:jollyBack();
+  $("answer").innerHTML=`<div class="t">${esc(cur.t)}</div><div class="a">${esc(cur.a||"")}</div>${extra}${jb.length?`<div class="small" style="margin-top:8px;color:var(--sun);font-weight:800">🃏 Jolly non usato, torna in mano: ${jb.map(esc).join(", ")}</div>`:""}`;
   if(cur.art){$("art").src=cur.art;$("disc").classList.add("rev")}
   // indovinata o rivelata: la musica va avanti finché il conduttore non passa alla prossima
   const long=!tb;
